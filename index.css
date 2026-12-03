@@ -718,8 +718,8 @@ portfoliopage__image-box{
     display: flex;
     align-items: center;
 }
-@media(max-width: 900px) {
-    .about__content {
+@media(max-width: 1500px) {
+    .about__content 
         flex-direction: column-reverse;
         align-self: flex-start;
         align-items: initial;
