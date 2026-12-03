@@ -737,7 +737,7 @@ portfoliopage__image-box{
 .aboutmepage__photo-container {
     margin-bottom: var(--gutter-normal);
     }
-@media(min-width: 901px) {
+@media(min-width: 1250px) {
     .about__text {
         font-size: 2rem;
         text-align: justify;
