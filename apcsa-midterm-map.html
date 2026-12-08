@@ -2249,7 +2249,7 @@ function renderAuth(msg) {
         <button class="btn primary" type="submit" id="authSubmit" style="width:100%">${create ? "Create account" : "Log in"}</button>
       </form>
       ${MODE === "remote"
-        ? `<p class="fine">${create ? "Your results go to your teacher, and you can log in from any device." : "Forgot your password? Ask your teacher to reset it."}</p>`
+        ? `<p class="fine">${create ? "Your results go to your teacher, and you can log in from any device." : "Forgot your password?<br>Ask your teacher to reset it."}</p>`
         : `${!create ? `<p class="fine"><button class="linkish" id="forgot" type="button">Forgot your password?</button></p>
           <div id="forgotBox" hidden class="fine">
             <p>Passwords can't be recovered. If it's your profile, you can delete it from this device and start over. Type the username to confirm.</p>
