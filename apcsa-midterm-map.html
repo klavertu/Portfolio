@@ -1,0 +1,2321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APCSA Midterm Map</title>
+<meta name="description" content="Diagnostic midterm review for AP Computer Science A, Units 1 and 2: check each topic, find blind spots, and build a study plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     TEACHER NOTES
+     - Questions, topics and unit weights are just below this note
+       (search for "QUESTION BANK"). Edit, save, re-upload.
+     - Study-plan "next step" choices: search for NEXT_STEPS.
+     - Accounts and results are stored in each student's browser
+       (localStorage) on that device only. Passwords keep classmates on a
+       shared computer out of each other's profiles; they are not real
+       security, and you can't see students' results from here.
+     - Open the browser console to see warnings about any question that
+       has a problem (bad answer letter, too few questions per topic...).
+     ===================================================================== -->
+
+<script>
+/* =====================================================================
+   QUESTION BANK  —  edit freely
+   ---------------------------------------------------------------------
+   TOPICS: one tile per entry. `unit` must match a key in UNITS.
+   QUESTIONS: each question belongs to a topic by its id (e.g. "1.3").
+     type    : "concept"  (concept check)  or  "applied" (code / scenario)
+               Each check shows 1 concept + 1 applied, picking the ones
+               the student has seen least. Write 2+ of each per topic.
+     skill   : "Concept" | "Tracing" | "Writing code" | "Finding errors" | "Scenario"
+     prompt  : the question. Wrap inline code in `backticks`.
+     code    : (optional) a code block shown under the prompt.
+     choices : 2–5 answer choices, written in any order (they are shuffled
+               for students). Inline code in `backticks`; use \n inside a
+               choice for multi-line code.
+     answer  : letter of the correct choice as written: "A", "B", "C"...
+     hint    : optional nudge (using it = half credit).
+     explain : shown after the student answers.
+   Tip: keep the correct choice from being the longest one. It's fine to
+   always write the correct choice first and mark it "A": students see the
+   choices in a random order every time.
+   ===================================================================== */
+
+const UNITS = {
+  U1:  { name: "Unit 1: Using Objects and Methods", note: "15–25% of the AP exam MC", weight: 1.0 },
+  U2:  { name: "Unit 2: Selection and Iteration",   note: "25–35% of the AP exam MC", weight: 1.5 },
+  EXT: { name: "Class extensions",                  note: "Tested in class, not on the AP exam", weight: 0.5 }
+};
+
+const TOPICS = [
+  { id: "1.1",  unit: "U1", title: "Algorithms, Programming & Compilers" },
+  { id: "1.2",  unit: "U1", title: "Variables and Data Types" },
+  { id: "1.3",  unit: "U1", title: "Expressions and Output" },
+  { id: "1.4",  unit: "U1", title: "Assignment Statements and Input" },
+  { id: "1.5",  unit: "U1", title: "Casting and Range of Variables" },
+  { id: "1.6",  unit: "U1", title: "Compound Assignment Operators" },
+  { id: "1.7",  unit: "U1", title: "APIs and Libraries" },
+  { id: "1.8",  unit: "U1", title: "Documentation with Comments" },
+  { id: "1.9",  unit: "U1", title: "Method Signatures" },
+  { id: "1.10", unit: "U1", title: "Calling Class Methods" },
+  { id: "1.11", unit: "U1", title: "Math Class" },
+  { id: "1.12", unit: "U1", title: "Objects: Instances of Classes" },
+  { id: "1.13", unit: "U1", title: "Object Creation and Storage" },
+  { id: "1.14", unit: "U1", title: "Calling Instance Methods" },
+  { id: "1.15", unit: "U1", title: "String Manipulation" },
+  { id: "2.1",  unit: "U2", title: "Algorithms with Selection and Repetition" },
+  { id: "2.2",  unit: "U2", title: "Boolean Expressions" },
+  { id: "2.3",  unit: "U2", title: "if Statements" },
+  { id: "2.4",  unit: "U2", title: "Nested if Statements" },
+  { id: "2.5",  unit: "U2", title: "Compound Boolean Expressions" },
+  { id: "2.6",  unit: "U2", title: "Comparing Boolean Expressions" },
+  { id: "2.7",  unit: "U2", title: "while Loops" },
+  { id: "2.8",  unit: "U2", title: "for Loops" },
+  { id: "2.9",  unit: "U2", title: "Selection and Iteration Algorithms" },
+  { id: "2.10", unit: "U2", title: "String Algorithms" },
+  { id: "2.11", unit: "U2", title: "Nested Iteration" },
+  { id: "2.12", unit: "U2", title: "Informal Run-Time Analysis" },
+  { id: "X.1",  unit: "EXT", title: "switch Statements" },
+  { id: "X.2",  unit: "EXT", title: "do-while Loops" },
+  { id: "X.3",  unit: "EXT", title: "break and continue" }
+];
+
+const QUESTIONS = [
+
+/* ---------------- 1.1 Algorithms, Programming & Compilers ---------------- */
+{ topic: "1.1", type: "concept", skill: "Concept",
+  prompt: "Which kind of error is caught by the compiler before the program can run?",
+  choices: ["A syntax error", "A logic error", "A run-time error", "An exception"],
+  answer: "A",
+  hint: "Which error breaks the rules of the Java language itself?",
+  explain: "Syntax errors break the language's rules, so the compiler finds them and the program can't run until they're fixed. Logic errors and run-time errors (including exceptions) only show up while the program runs." },
+
+{ topic: "1.1", type: "concept", skill: "Concept",
+  prompt: "What does sequencing mean in an algorithm?",
+  choices: ["Steps happen one at a time, in order", "Steps repeat until a condition becomes false", "Steps run only when a condition is true", "Steps are all completed at the same moment"],
+  answer: "A",
+  hint: "Sequencing, selection, iteration: this is the first building block.",
+  explain: "Sequencing defines the order of steps, and each step is completed one at a time. Repeating is iteration; running only when a condition is true is selection." },
+
+{ topic: "1.1", type: "applied", skill: "Scenario",
+  prompt: "A program compiles and runs without crashing, but it reports the average of the scores 80, 85 and 85 as 250. What kind of error is this?",
+  choices: ["Logic error", "Syntax error", "Run-time exception", "Compiler error"],
+  answer: "A",
+  hint: "It compiled and it didn't crash. What's left?",
+  explain: "The program runs but gives the wrong answer, which is a logic error (here, it probably forgot to divide by 3). You find logic errors by testing with data whose answer you already know." },
+
+{ topic: "1.1", type: "applied", skill: "Finding errors",
+  prompt: "Which statement about this code is true?",
+  code: `int total = 10
+int count = 0;
+System.out.println(total / count);`,
+  choices: ["It does not compile (missing semicolon)", "It compiles, then throws an ArithmeticException", "It compiles and prints 0", "It compiles and prints Infinity"],
+  answer: "A",
+  hint: "Look closely at the end of every line. Which check happens first: compiling or running?",
+  explain: "The first line is missing a semicolon, so the compiler stops before anything runs. If you fixed that, dividing an int by the int 0 would then throw an ArithmeticException at run time." },
+
+/* ---------------- 1.2 Variables and Data Types ---------------- */
+{ topic: "1.2", type: "concept", skill: "Concept",
+  prompt: "Which of these is a reference type rather than a primitive type?",
+  choices: ["String", "int", "double", "boolean"],
+  answer: "A",
+  hint: "Primitive type names start with a lowercase letter.",
+  explain: "int, double and boolean are primitive types. String is a class, so a String variable holds a reference to an object." },
+
+{ topic: "1.2", type: "concept", skill: "Concept",
+  prompt: "Which statement about a primitive variable is true?",
+  choices: ["It stores its value directly", "It stores the address of an object", "It can be assigned the value null", "It can switch to a new type later"],
+  answer: "A",
+  hint: "Think about what's actually in the box labeled with the variable name.",
+  explain: "A primitive variable (like an int) holds the value itself. Reference variables hold the address of an object, and only reference variables can be null. A variable's type never changes after it's declared." },
+
+{ topic: "1.2", type: "applied", skill: "Scenario",
+  prompt: "A program needs to track whether a student has turned in a permission slip. Which declaration fits best?",
+  choices: ["`boolean turnedIn = false;`", "`int turnedIn = 0;`", "`double turnedIn = 0.0;`", "`String turnedIn = \"false\";`"],
+  answer: "A",
+  hint: "The value only ever has two possible states.",
+  explain: "A yes/no fact is exactly what boolean is for: it can only be true or false. The other choices compile, but they let in values that make no sense, like 7 or \"maybe\"." },
+
+{ topic: "1.2", type: "applied", skill: "Finding errors",
+  prompt: "Which declaration will NOT compile?",
+  choices: ["`int count = 3.0;`", "`double rate = 3;`", "`boolean done = true;`", "`String s = \"3\";`"],
+  answer: "A",
+  hint: "Java will widen a value automatically, but it won't narrow one without a cast.",
+  explain: "3.0 is a double, and Java won't put a double into an int without an explicit cast because information could be lost. Going the other way (int to double) is automatic, so `double rate = 3;` is fine." },
+
+/* ---------------- 1.3 Expressions and Output ---------------- */
+{ topic: "1.3", type: "concept", skill: "Concept",
+  prompt: "Why does `7 / 2` evaluate to 3 in Java?",
+  choices: ["Both operands are int, so integer division truncates", "Java rounds every division result to the nearest whole number", "The / operator returns the remainder", "Java stores all division results as int"],
+  answer: "A",
+  hint: "Look at the types of 7 and 2. What would `7.0 / 2` give?",
+  explain: "When both operands are ints, Java does integer division and drops (truncates) the decimal part: 3.5 becomes 3. If either operand is a double, you get 3.5." },
+
+{ topic: "1.3", type: "concept", skill: "Concept",
+  prompt: "Which escape sequence puts a double quote character inside a string literal?",
+  choices: ['`\\"`', '`\\\\`', '`\\n`', '`""`'],
+  answer: "A",
+  hint: "Escape sequences start with a backslash.",
+  explain: '\\" prints a double quote, \\\\ prints a backslash, and \\n starts a new line. Two quotes in a row ("") just end one string and start another.' },
+
+{ topic: "1.3", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `System.out.println(3 + 4 * 2 % 3 - 1);`,
+  choices: ["4", "1", "10", "6"],
+  answer: "A",
+  hint: "*, / and % come before + and -. Operators with the same precedence go left to right.",
+  explain: "4 * 2 = 8, then 8 % 3 = 2 (same precedence, left to right). Then 3 + 2 - 1 = 4." },
+
+{ topic: "1.3", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `System.out.print("A" + 1 + 2);
+System.out.println(1 + 2 + "B");`,
+  choices: ["A123B", "A33B", "A312B", "A12 on one line, then 3B on the next"],
+  answer: "A",
+  hint: "+ works left to right. Once a String is involved, + means join.",
+  explain: "\"A\" + 1 is \"A1\", then + 2 gives \"A12\". In the second line, 1 + 2 is 3 (both ints), then + \"B\" gives \"3B\". print doesn't add a new line, so the output is A123B." },
+
+/* ---------------- 1.4 Assignment Statements and Input ---------------- */
+{ topic: "1.4", type: "concept", skill: "Concept",
+  prompt: "What does it mean for a variable to be initialized?",
+  choices: ["It received its first value", "It has been declared with a type", "It has been printed at least once", "It has been declared as final"],
+  answer: "A",
+  hint: "You can declare a variable without doing this.",
+  explain: "A variable is initialized the first time it's assigned a value. Declaring `int x;` creates the variable, but it isn't initialized until something like `x = 5;`." },
+
+{ topic: "1.4", type: "concept", skill: "Concept",
+  prompt: "What does it mean when a reference variable holds `null`?",
+  choices: ["It refers to no object at all", "It refers to the empty String \"\"", "It holds the int value 0", "It refers to an object that was deleted"],
+  answer: "A",
+  hint: "null is a special value that only reference variables can hold.",
+  explain: "null means the variable isn't associated with any object. That's different from \"\", which is a real String object that just has no characters." },
+
+{ topic: "1.4", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int a = 5;
+int b = a;
+a = a + 3;
+b = b * 2;
+System.out.println(a + " " + b);`,
+  choices: ["8 10", "8 16", "16 16", "5 10"],
+  answer: "A",
+  hint: "`b = a` copies a's value at that moment. Does changing a later change b?",
+  explain: "b gets a copy of 5. Then a becomes 8 and b becomes 10. For primitives, assignment copies the value, so the two variables are independent afterward." },
+
+{ topic: "1.4", type: "applied", skill: "Finding errors",
+  prompt: "What happens when this code is compiled?",
+  code: `int x;
+int y = x + 2;`,
+  choices: ["Compile error: x has no value yet", "y is 2, since x defaults to 0", "y is null", "It compiles but throws an exception"],
+  answer: "A",
+  hint: "Every variable must be assigned a value before it's used in an expression.",
+  explain: "x is declared but never initialized, so the compiler refuses to use it in an expression. Local variables don't get a default value." },
+
+/* ---------------- 1.5 Casting and Range ---------------- */
+{ topic: "1.5", type: "concept", skill: "Concept",
+  prompt: "What happens when a double is cast to an int, as in `(int) 7.9`?",
+  choices: ["The decimal part is cut off", "It rounds to the nearest whole number", "It always rounds up to the next int", "It won't compile without Math.round"],
+  answer: "A",
+  hint: "Casting to int doesn't look at the decimal part at all.",
+  explain: "Casting a double to int truncates: (int) 7.9 is 7, and (int) -7.9 is -7. To round a positive value, add 0.5 first: (int) (7.9 + 0.5) is 8." },
+
+{ topic: "1.5", type: "concept", skill: "Concept",
+  prompt: "What happens when an int calculation goes past `Integer.MAX_VALUE`?",
+  choices: ["It overflows and gives an incorrect value", "Java automatically switches it to a double", "The result stays fixed at Integer.MAX_VALUE", "The compiler refuses to run the program"],
+  answer: "A",
+  hint: "An int has a fixed amount of memory. What happens when a value doesn't fit?",
+  explain: "An int is stored in a fixed amount of memory. Going past the maximum causes integer overflow, and the result wraps around to a wrong (often negative) value. Java doesn't warn you." },
+
+{ topic: "1.5", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `double avg = 17 / 4;
+System.out.println(avg);`,
+  choices: ["4.0", "4.25", "4", "5.0"],
+  answer: "A",
+  hint: "The division happens before the result is stored. What types are 17 and 4?",
+  explain: "17 / 4 is integer division, which gives 4. That int is then widened to the double 4.0 when it's stored. To get 4.25, write 17.0 / 4 or (double) 17 / 4." },
+
+{ topic: "1.5", type: "applied", skill: "Writing code",
+  prompt: "Which expression rounds a positive double `price` to the nearest int?",
+  choices: ["`(int) (price + 0.5)`", "`(int) price + 0.5`", "`(int) (price) + 1`", "`(double) (int) price`"],
+  answer: "A",
+  hint: "Casting truncates. How can you shift the value so truncating gives the rounded answer?",
+  explain: "Adding 0.5 before truncating rounds correctly: 3.4 + 0.5 = 3.9 becomes 3, and 3.6 + 0.5 = 4.1 becomes 4. In `(int) price + 0.5` the cast happens first and the result is a double." },
+
+/* ---------------- 1.6 Compound Assignment ---------------- */
+{ topic: "1.6", type: "concept", skill: "Concept",
+  prompt: "Which statement does the same thing as `x -= 4;`?",
+  choices: ["`x = x - 4;`", "`x = 4 - x;`", "`x - 4;`", "`x = -4;`"],
+  answer: "A",
+  hint: "The operation happens between the variable on the left and the value on the right.",
+  explain: "A compound operator does the operation using the variable's current value and the value on the right, then stores the result in the variable: x -= 4 means x = x - 4." },
+
+{ topic: "1.6", type: "concept", skill: "Concept",
+  prompt: "What does `count++;` do?",
+  choices: ["Adds 1 to the value stored in count", "Prints count, then adds 1 to it", "Doubles the value stored in count", "Gives count + 1 without changing count"],
+  answer: "A",
+  hint: "++ is shorthand for a compound assignment.",
+  explain: "count++ adds 1 and stores the new value back in count, the same as count += 1 or count = count + 1." },
+
+{ topic: "1.6", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int n = 10;
+n += 5;
+n /= 4;
+n *= 3;
+n %= 5;
+System.out.println(n);`,
+  choices: ["4", "1", "9", "0"],
+  answer: "A",
+  hint: "Track n line by line, and remember that n is an int.",
+  explain: "10 + 5 = 15. Then 15 / 4 = 3 (integer division). Then 3 * 3 = 9, and 9 % 5 = 4." },
+
+{ topic: "1.6", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int a = 7;
+int b = 2;
+a %= b + 1;
+b *= a;
+System.out.println(a + " " + b);`,
+  choices: ["1 2", "2 4", "1 3", "3 6"],
+  answer: "A",
+  hint: "The whole right side is evaluated first, then combined with the variable.",
+  explain: "`a %= b + 1` means a = a % (b + 1) = 7 % 3 = 1. Then b = 2 * 1 = 2." },
+
+/* ---------------- 1.7 APIs and Libraries ---------------- */
+{ topic: "1.7", type: "concept", skill: "Concept",
+  prompt: "In a class's API documentation, what are its attributes?",
+  choices: ["Data about the object, stored in variables", "Actions the object can do, defined by methods", "The package the class is grouped into", "Comments that explain how to use the class"],
+  answer: "A",
+  hint: "Attributes vs. behaviors: one is data, one is actions.",
+  explain: "Attributes are the data related to a class, stored in variables. Behaviors are what objects can do (or what can be done to them), defined by methods." },
+
+{ topic: "1.7", type: "concept", skill: "Concept",
+  prompt: "What is a library in Java?",
+  choices: ["A collection of classes", "A single method you can call", "A list of reserved keywords", "The compiler's error log"],
+  answer: "A",
+  hint: "The API documentation describes what's inside one.",
+  explain: "A library is a collection of classes. The API specification tells programmers how to use those classes, and classes are grouped into packages." },
+
+{ topic: "1.7", type: "applied", skill: "Scenario",
+  prompt: "Based on this API excerpt, which is a behavior of a Thermostat?",
+  code: `class Thermostat
+  // Attributes
+  double currentTemp
+  double targetTemp
+  // Behaviors
+  void raise(double degrees)
+  boolean isHeating()`,
+  choices: ["`isHeating()`", "`targetTemp`", "`currentTemp`", "`double`"],
+  answer: "A",
+  hint: "Behaviors are defined by methods. How can you tell a method from a variable?",
+  explain: "isHeating() is a method, so it's a behavior. currentTemp and targetTemp are attributes (data), and double is just a type." },
+
+{ topic: "1.7", type: "applied", skill: "Scenario",
+  prompt: "`Scanner` is in the `java.util` package and needs an import statement, but `String` doesn't. Why?",
+  choices: ["java.lang classes like String are available by default", "String is a primitive type, so it never needs to be imported", "Scanner is not part of the Java API, so it must be imported", "Every class needs an import except ones you write yourself"],
+  answer: "A",
+  hint: "Which package is String in?",
+  explain: "String is in the java.lang package, and classes in java.lang are available automatically. Classes in other packages, like java.util.Scanner, have to be imported." },
+
+/* ---------------- 1.8 Documentation with Comments ---------------- */
+{ topic: "1.8", type: "concept", skill: "Concept",
+  prompt: "Which comment style is used to generate Javadoc API documentation?",
+  choices: ["`/** ... */`", "`// ...`", "`/* ... */`", "`<!-- ... -->`"],
+  answer: "A",
+  hint: "It looks like a block comment with one extra character.",
+  explain: "/** */ comments are Javadoc comments, used to create API documentation. // is a single-line comment and /* */ is a block comment. <!-- --> is HTML, not Java." },
+
+{ topic: "1.8", type: "concept", skill: "Concept",
+  prompt: "What is a precondition?",
+  choices: ["What must be true before the method is called", "What the method guarantees will be true afterward", "An if statement that validates every parameter", "A comment the compiler verifies before running"],
+  answer: "A",
+  hint: "\"Pre\" means before.",
+  explain: "A precondition must be true just before a method runs for it to behave as expected. The method isn't expected to check it; that's the caller's job. What's guaranteed afterward is the postcondition." },
+
+{ topic: "1.8", type: "applied", skill: "Scenario",
+  prompt: "A student calls `fullBoxes(20, 0)`. Which statement is most accurate?",
+  code: `/**
+ * Returns the number of full boxes needed.
+ * Precondition: items >= 0, perBox > 0
+ * Postcondition: returns items / perBox
+ */
+public static int fullBoxes(int items, int perBox)`,
+  choices: ["The caller broke the precondition; no result is promised", "The method is required to check perBox and return 0 instead", "The method will print a helpful error message and return -1", "The postcondition still guarantees that it returns exactly 20"],
+  answer: "A",
+  hint: "Whose job is it to make sure the precondition is true?",
+  explain: "perBox > 0 is a precondition, so the caller must make sure it's true. When it isn't, the method makes no promises. (Here, 20 / 0 would actually throw an ArithmeticException.)" },
+
+{ topic: "1.8", type: "applied", skill: "Scenario",
+  prompt: "Which call and result match the postcondition?",
+  code: `/**
+ * Precondition: word is not null and has at least 1 character
+ * Postcondition: returns the first character of word as a String
+ */
+public static String firstLetter(String word)`,
+  choices: ["`firstLetter(\"java\")` returns `\"j\"`", "`firstLetter(\"java\")` returns `\"a\"`", "`firstLetter(\"\")` returns `\"\"`", "`firstLetter(\"java\")` returns `\"java\"`"],
+  answer: "A",
+  hint: "The first character is at index 0. Also check the precondition.",
+  explain: "The postcondition says the method returns the first character as a String, so \"java\" gives \"j\". Calling it with \"\" breaks the precondition, so no result is guaranteed." },
+
+/* ---------------- 1.9 Method Signatures ---------------- */
+{ topic: "1.9", type: "concept", skill: "Concept",
+  prompt: "What makes up a method's signature?",
+  choices: ["The name plus the ordered parameter types", "The return type, name, and parameter names", "The access modifier, return type, and name", "The method name and its return type"],
+  answer: "A",
+  hint: "Overloaded methods share a name but must have different signatures. What has to differ?",
+  explain: "A signature is the method name and the ordered list of parameter types. The return type and parameter names aren't part of it." },
+
+{ topic: "1.9", type: "concept", skill: "Concept",
+  prompt: "A class has two methods named `area`: `area(int side)` and `area(int w, int h)`. What is this called?",
+  choices: ["Overloading", "Overriding", "Casting", "Encapsulation"],
+  answer: "A",
+  hint: "Same name, different parameter lists.",
+  explain: "Methods are overloaded when they have the same name but different signatures. Java picks which one to run based on the arguments in the call." },
+
+{ topic: "1.9", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `public static void addTen(int n) {
+    n = n + 10;
+}
+
+// in main:
+int score = 5;
+addTen(score);
+System.out.println(score);`,
+  choices: ["5", "15", "10", "0"],
+  answer: "A",
+  hint: "Java passes arguments by value. What does the parameter n receive?",
+  explain: "Call by value: n gets a copy of 5. Changing n inside the method doesn't affect score, so 5 is printed. The method also returns nothing." },
+
+{ topic: "1.9", type: "applied", skill: "Writing code",
+  prompt: "Given `public static double average(int a, int b, int c)`, which statement compiles?",
+  choices: ["`double m = average(90, 85, 77);`", "`int avg = average(90, 85, 77);`", "`double avg = average(90.5, 85, 77);`", "`average(90, 85, 77) = avg;`"],
+  answer: "A",
+  hint: "Check the number and types of the arguments, and the return type.",
+  explain: "The call has three int arguments and stores the double result in a double. Storing a double in an int needs a cast, 90.5 can't be passed to an int parameter, and you can't assign to a method call." },
+
+/* ---------------- 1.10 Calling Class Methods ---------------- */
+{ topic: "1.10", type: "concept", skill: "Concept",
+  prompt: "How is a static (class) method from another class usually called?",
+  choices: ["With the class name and the dot operator", "With an object created using new", "With the keyword static before the call", "With the method name only, from any class"],
+  answer: "A",
+  hint: "Think about how you call Math.sqrt.",
+  explain: "Class methods belong to the class, not to any object, so you call them as ClassName.method(...), for example Math.sqrt(9)." },
+
+{ topic: "1.10", type: "concept", skill: "Concept",
+  prompt: "A method has the header `public static void printBanner(String msg)`. Which is true?",
+  choices: ["It can't be used inside an expression", "It returns a String to the caller", "It must be called on a String object", "It can only be called inside its own class"],
+  answer: "A",
+  hint: "What does void tell you?",
+  explain: "void means the method returns no value, so it can't be part of an expression like `String s = printBanner(\"hi\");`. It's called as its own statement." },
+
+{ topic: "1.10", type: "applied", skill: "Writing code",
+  prompt: "Class `Grader` has the method `public static int curve(int score)`. Which statement calls it correctly from another class?",
+  choices: ["`int c = Grader.curve(82);`", "`int c = curve(Grader, 82);`", "`int c = new curve(82);`", "`int c = Grader(82).curve;`"],
+  answer: "A",
+  hint: "ClassName.methodName(arguments)",
+  explain: "From outside its class, a static method is called with the class name, a dot, the method name, and the arguments in parentheses." },
+
+{ topic: "1.10", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `public class Util {
+    public static int triple(int x) {
+        return x * 3;
+    }
+    public static int addOne(int x) {
+        return x + 1;
+    }
+}
+
+// in another class:
+System.out.println(Util.triple(Util.addOne(4)));`,
+  choices: ["15", "13", "12", "5"],
+  answer: "A",
+  hint: "Work from the inside out.",
+  explain: "The inner call runs first: Util.addOne(4) returns 5. Then Util.triple(5) returns 15." },
+
+/* ---------------- 1.11 Math Class ---------------- */
+{ topic: "1.11", type: "concept", skill: "Concept",
+  prompt: "What range of values can `Math.random()` return?",
+  choices: ["A double in the range [0.0, 1.0)", "A double in the range [0.0, 1.0]", "An int that is either 0 or 1", "A double in the range (0.0, 1.0]"],
+  answer: "A",
+  hint: "Square bracket = included, parenthesis = not included. Can it ever return exactly 1.0?",
+  explain: "Math.random() returns a double that is at least 0.0 and less than 1.0. It can return 0.0 but never 1.0." },
+
+{ topic: "1.11", type: "concept", skill: "Concept",
+  prompt: "What does `Math.pow(2, 3)` return?",
+  choices: ["8.0, a double", "8, an int", "6, an int", "9.0, a double"],
+  answer: "A",
+  hint: "Check the return type of Math.pow in the Java Quick Reference.",
+  explain: "Math.pow(base, exponent) always returns a double, so 2 to the 3rd power is 8.0. Storing it in an int needs a cast." },
+
+{ topic: "1.11", type: "applied", skill: "Writing code",
+  prompt: "Which expression gives a random int from 5 to 12, inclusive?",
+  choices: ["`(int) (Math.random() * 8) + 5`", "`(int) (Math.random() * 12) + 5`", "`(int) (Math.random() * 7) + 5`", "`(int) Math.random() * 8 + 5`"],
+  answer: "A",
+  hint: "How many different values are there from 5 to 12? That count is what you multiply by.",
+  explain: "5 through 12 is 8 values (12 - 5 + 1). (int) (Math.random() * 8) gives 0 to 7, and adding 5 shifts that to 5 to 12. In the last choice, (int) Math.random() is always 0." },
+
+{ topic: "1.11", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `System.out.println(Math.abs(-7) + Math.sqrt(16));`,
+  choices: ["11.0", "11", "3.0", "-3.0"],
+  answer: "A",
+  hint: "What type does Math.sqrt return? What happens when you add an int and a double?",
+  explain: "Math.abs(-7) is 7 (an int) and Math.sqrt(16) is 4.0 (a double). int + double gives a double, so 11.0 is printed." },
+
+/* ---------------- 1.12 Objects: Instances of Classes ---------------- */
+{ topic: "1.12", type: "concept", skill: "Concept",
+  prompt: "What is the relationship between a class and an object?",
+  choices: ["An object is a specific instance of a class", "A class is a specific instance of an object", "A class and an object are two names for the same thing", "An object is the blueprint; a class is built from it"],
+  answer: "A",
+  hint: "Which one is the blueprint?",
+  explain: "A class is the blueprint that defines attributes and behaviors. An object is one specific instance built from that blueprint, with its own attribute values." },
+
+{ topic: "1.12", type: "concept", skill: "Concept",
+  prompt: "What does a variable of a reference type store?",
+  choices: ["A reference to where the object is", "A complete copy of every value in the object", "The name of the class the object was made from", "The object's first attribute value"],
+  answer: "A",
+  hint: "Think of it like a memory address.",
+  explain: "A reference variable holds an object reference, which you can think of as the memory address of the object. It doesn't hold the object's data itself." },
+
+{ topic: "1.12", type: "concept", skill: "Concept",
+  prompt: "Which class is a superclass of every class in Java, including String?",
+  choices: ["`Object`", "`Main`", "`System`", "`Class`"],
+  answer: "A",
+  hint: "Its name is as general as it gets.",
+  explain: "All classes in Java are subclasses of the Object class, either directly or further down the hierarchy." },
+
+{ topic: "1.12", type: "applied", skill: "Scenario",
+  prompt: "In a game, the classes `Dragon` and `Goblin` both extend `Enemy`. Which statement is true?",
+  choices: ["Enemy is their superclass", "Dragon and Goblin are both superclasses of Enemy", "Enemy is an object of the Dragon class", "Dragon can't use any of Enemy's behaviors"],
+  answer: "A",
+  hint: "The class being extended holds the shared attributes and behaviors.",
+  explain: "Classes that extend a superclass are subclasses. Dragon and Goblin can use Enemy's attributes and behaviors without rewriting them. That's the inheritance relationship." },
+
+{ topic: "1.12", type: "applied", skill: "Scenario",
+  prompt: "How many Student objects and how many Student classes are involved here?",
+  code: `Student s1 = new Student("Ana", 11);
+Student s2 = new Student("Ben", 12);`,
+  choices: ["2 objects, 1 class", "1 object, 2 classes", "2 objects, 2 classes", "2 objects, 0 classes"],
+  answer: "A",
+  hint: "Count the uses of new. How many blueprints are there?",
+  explain: "There's one Student class (the blueprint), and each `new` creates a separate object from it, so there are 2 objects." },
+
+/* ---------------- 1.13 Object Creation and Storage ---------------- */
+{ topic: "1.13", type: "concept", skill: "Concept",
+  prompt: "Which keyword is used with a constructor call to create a new object?",
+  choices: ["`new`", "`this`", "`class`", "`create`"],
+  answer: "A",
+  hint: "Scanner sc = ___ Scanner(System.in);",
+  explain: "Objects are created with the keyword new followed by a call to one of the class's constructors." },
+
+{ topic: "1.13", type: "concept", skill: "Concept",
+  prompt: "What is true about a constructor's name?",
+  choices: ["It is the same as the class name", "It always starts with the word new", "It can be any valid identifier", "It matches the first attribute's name"],
+  answer: "A",
+  hint: "Look at `new Scanner(...)` or `new String(...)`.",
+  explain: "A constructor always has the same name as its class. Its signature is that name plus the ordered list of parameter types." },
+
+{ topic: "1.13", type: "applied", skill: "Finding errors",
+  prompt: "Class `Pet` has two constructors: `Pet(String name)` and `Pet(String name, int age)`. Which statement will NOT compile?",
+  choices: ["`Pet p = new Pet(3, \"Rex\");`", "`Pet p = new Pet(\"Rex\");`", "`Pet q = new Pet(\"Rexie\", 3);`", "`Pet p = null;`"],
+  answer: "A",
+  hint: "Arguments must match a constructor's parameter types in order and number.",
+  explain: "There's no constructor that takes (int, String). Arguments have to match a parameter list in order. Assigning null to a reference variable is fine." },
+
+{ topic: "1.13", type: "applied", skill: "Tracing",
+  prompt: "`Counter` objects start with a count of 0, and `increment()` adds 1. What is printed?",
+  code: `Counter a = new Counter();
+Counter b = a;
+b.increment();
+a.increment();
+System.out.println(a.getCount());`,
+  choices: ["2", "1", "0", "It throws a NullPointerException"],
+  answer: "A",
+  hint: "How many times is new used? What does `b = a` copy?",
+  explain: "There's only one Counter object. `b = a` copies the reference, so a and b refer to the same object. It's incremented twice, so the count is 2." },
+
+/* ---------------- 1.14 Calling Instance Methods ---------------- */
+{ topic: "1.14", type: "concept", skill: "Concept",
+  prompt: "What happens when a method is called on a reference variable that holds `null`?",
+  choices: ["A NullPointerException is thrown", "The method returns null", "The compiler reports a syntax error", "Nothing happens; the call is skipped"],
+  answer: "A",
+  hint: "There's no object to run the method on, and the compiler can't know that ahead of time.",
+  explain: "Calling a method on a null reference causes a NullPointerException at run time, because there's no object to call it on." },
+
+{ topic: "1.14", type: "concept", skill: "Concept",
+  prompt: "Which is true about calling an instance method?",
+  choices: ["You call it on an object with a dot", "You call it using only the class name", "You can call it before any object exists", "It must always return a value to the caller"],
+  answer: "A",
+  hint: "Instance methods belong to individual objects.",
+  explain: "Instance methods are called on objects of the class, using the object name and the dot operator, like `str.length()`." },
+
+{ topic: "1.14", type: "applied", skill: "Writing code",
+  prompt: "Using this class, which code deposits 50 and then stores the balance?",
+  code: `public class BankAccount
+  public BankAccount(double initial)
+  public void deposit(double amt)
+  public double getBalance()`,
+  choices: [
+    "BankAccount acct = new BankAccount(100);\nacct.deposit(50);\ndouble b = acct.getBalance();",
+    "BankAccount acct = new BankAccount(100);\ndouble b = acct.deposit(50);",
+    "BankAccount acct = new BankAccount(100);\nBankAccount.deposit(50);\ndouble b = acct.getBalance();",
+    "BankAccount acct = new BankAccount(100);\nacct.deposit(50);\ndouble b = getBalance(acct);"
+  ],
+  answer: "A",
+  hint: "Which methods return a value? Which ones need an object?",
+  explain: "deposit is void, so it's its own statement, called on the object. getBalance returns a double, so its result can be stored. Calling BankAccount.deposit would only work for a static method." },
+
+{ topic: "1.14", type: "applied", skill: "Finding errors",
+  prompt: "What happens when this runs?",
+  code: `String name = null;
+int len = name.length();`,
+  choices: ["A NullPointerException at run time", "len is 0", "len is 4 (the length of \"null\")", "Compile error: name was never initialized"],
+  answer: "A",
+  hint: "name was initialized, just not to an object.",
+  explain: "name is initialized to null, so it compiles. But calling length() on null throws a NullPointerException when the program runs." },
+
+/* ---------------- 1.15 String Manipulation ---------------- */
+{ topic: "1.15", type: "concept", skill: "Concept",
+  prompt: "What does it mean that String objects are immutable?",
+  choices: ["Methods never change the original String", "A String variable can never be reassigned", "Strings can't be compared with each other", "They can store letters but not digits"],
+  answer: "A",
+  hint: "Think about `s.substring(1);` on a line by itself. Does s change?",
+  explain: "Once a String object is created it can't be changed. Methods like substring return a new String. The variable can still be reassigned to refer to a different String." },
+
+{ topic: "1.15", type: "concept", skill: "Concept",
+  prompt: "Why should you use `equals` instead of `==` to compare the contents of two Strings?",
+  choices: ["`==` compares references, not characters", "`==` only works on Strings of equal length", "`equals` is faster, but both give the same result", "`==` does not compile when used on Strings"],
+  answer: "A",
+  hint: "Two different objects can hold the same characters.",
+  explain: "== checks whether two variables refer to the same object. equals checks whether the characters are the same. Two separate String objects can have identical text but different references." },
+
+{ topic: "1.15", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `String s = "COMPUTER";
+System.out.println(s.substring(2, 5) + s.indexOf("T"));`,
+  choices: ["MPU5", "MPUT5", "OMP5", "MPU6"],
+  answer: "A",
+  hint: "Index from 0. substring(from, to) stops before index to.",
+  explain: "C=0, O=1, M=2, P=3, U=4, T=5. substring(2, 5) gives indexes 2, 3, 4: \"MPU\". indexOf(\"T\") is 5. Joined: MPU5." },
+
+{ topic: "1.15", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `String a = "apple";
+String b = "banana";
+a.substring(1);
+System.out.println(a.compareTo(b) < 0);
+System.out.println(a);`,
+  choices: ["true, then apple", "true, then pple", "false, then apple", "false, then pple"],
+  answer: "A",
+  hint: "Was the result of substring stored anywhere? Which word comes first alphabetically?",
+  explain: "\"apple\" comes before \"banana\", so compareTo returns a negative number and the comparison is true. a.substring(1) creates a new String but nothing stores it, so a is still \"apple\"." },
+
+{ topic: "1.15", type: "applied", skill: "Finding errors",
+  prompt: "What happens when this runs?",
+  code: `String pet = "cat";
+System.out.println(pet.substring(1, 4));`,
+  choices: ["A StringIndexOutOfBoundsException", "It prints at, the last two letters", "It prints cat, the whole word", "It prints t, then stops at the end"],
+  answer: "A",
+  hint: "What are the valid indexes for a 3-character String? Can `to` be bigger than length()?",
+  explain: "\"cat\" has length 3, so the end index can be at most 3. substring(1, 4) asks for more than the String has and throws a StringIndexOutOfBoundsException. substring(1, 3) would print \"at\"." },
+
+/* ---------------- 2.1 Algorithms with Selection and Repetition ---------------- */
+{ topic: "2.1", type: "concept", skill: "Concept",
+  prompt: "Which algorithm building block lets a program choose between different paths?",
+  choices: ["Selection", "Sequencing", "Iteration", "Compilation"],
+  answer: "A",
+  hint: "if statements are this building block.",
+  explain: "Selection uses a condition to decide which steps run. Sequencing runs steps in order, and iteration repeats steps." },
+
+{ topic: "2.1", type: "concept", skill: "Concept",
+  prompt: "What is iteration?",
+  choices: ["Repeating a set of steps", "Choosing between steps", "Doing steps in a fixed order once", "Converting code to bytecode"],
+  answer: "A",
+  hint: "while and for loops are this building block.",
+  explain: "Iteration repeats a segment of code, usually until a condition is no longer true. It changes the flow of control." },
+
+{ topic: "2.1", type: "applied", skill: "Scenario",
+  prompt: "A recipe says: \"Stir the sauce. Taste it. If it needs salt, add a pinch. Repeat until it tastes right.\" Which building blocks does it use?",
+  choices: ["Sequencing, selection, and iteration", "Sequencing and selection, but no iteration", "Selection and iteration, but no sequencing", "Only iteration, because of the word repeat"],
+  answer: "A",
+  hint: "Look for steps in order, a decision, and a repeat.",
+  explain: "Steps in order (stir, then taste) are sequencing. \"If it needs salt\" is selection. \"Repeat until\" is iteration. Most real algorithms combine all three." },
+
+{ topic: "2.1", type: "applied", skill: "Scenario",
+  prompt: "Follow this flowchart. How many times is \"Hi\" printed?",
+  code: `START
+set count to 0
+CHECK: is count < 3?
+   no  -> END
+   yes -> print "Hi"
+          add 1 to count
+          go back to CHECK`,
+  choices: ["3", "2", "4", "It never stops"],
+  answer: "A",
+  hint: "Trace count: 0, 1, 2, ... When does the check fail?",
+  explain: "\"Hi\" prints when count is 0, 1 and 2. When count reaches 3 the check fails and the algorithm ends, so it prints 3 times." },
+
+/* ---------------- 2.2 Boolean Expressions ---------------- */
+{ topic: "2.2", type: "concept", skill: "Concept",
+  prompt: "Which operator tests whether two primitive values are NOT equal?",
+  choices: ["`!=`", "`=!`", "`<>`", "`!==`"],
+  answer: "A",
+  hint: "! means not, and it comes first.",
+  explain: "!= means \"not equal to\". The other choices are either from other languages or don't compile in Java." },
+
+{ topic: "2.2", type: "concept", skill: "Concept",
+  prompt: "What is the difference between `=` and `==`?",
+  choices: ["`=` assigns a value; `==` compares two values", "`=` compares two values; `==` assigns a value", "They do the same thing, but `==` runs faster", "`==` is for Strings, and `=` is for numbers"],
+  answer: "A",
+  hint: "Which one gives you a boolean?",
+  explain: "= is the assignment operator: it stores a value in a variable. == is a relational operator: it compares two values and gives true or false." },
+
+{ topic: "2.2", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int a = 6;
+int b = 9;
+boolean c = (a % 3 == 0) == (b % 2 == 0);
+System.out.println(c);`,
+  choices: ["false", "true", "0", "Nothing; it does not compile"],
+  answer: "A",
+  hint: "Evaluate each parenthesized part to true or false first.",
+  explain: "6 % 3 == 0 is true, and 9 % 2 == 0 is false. Comparing true == false gives false. Comparing two booleans with == is allowed." },
+
+{ topic: "2.2", type: "applied", skill: "Scenario",
+  prompt: "Riders must be at least 48 inches tall. Which expression is true exactly when `height` (in inches) meets the rule?",
+  choices: ["`height >= 48`", "`height > 48`", "`height => 48`", "`48 > height`"],
+  answer: "A",
+  hint: "Should a rider who is exactly 48 inches be allowed?",
+  explain: "\"At least 48\" includes 48, so you need >=. height > 48 wrongly leaves out someone who is exactly 48, and => isn't a Java operator." },
+
+/* ---------------- 2.3 if Statements ---------------- */
+{ topic: "2.3", type: "concept", skill: "Concept",
+  prompt: "In a two-way selection (`if` / `else`), how many of the two blocks run?",
+  choices: ["Exactly one", "Both, in order", "At most one; sometimes neither", "It depends on how many conditions are true"],
+  answer: "A",
+  hint: "The condition is either true or false.",
+  explain: "If the condition is true, the if block runs. Otherwise the else block runs. One of the two always runs, and never both." },
+
+{ topic: "2.3", type: "concept", skill: "Concept",
+  prompt: "An `if` statement is written without braces. Which statements does it control?",
+  choices: ["Only the next statement", "Every indented line below it", "The rest of the method", "None; it won't compile without braces"],
+  answer: "A",
+  hint: "Java ignores indentation.",
+  explain: "Without braces, an if controls only the single statement right after it. Indentation is just for people to read; the compiler ignores it." },
+
+{ topic: "2.3", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int temp = 75;
+if (temp > 80)
+    System.out.print("hot ");
+    System.out.print("swim ");
+System.out.print("done");`,
+  choices: ["swim done", "hot swim done", "done", "hot done"],
+  answer: "A",
+  hint: "No braces, so which line does the if actually control?",
+  explain: "The if controls only `print(\"hot \")`. The \"swim \" line runs no matter what, even though it's indented. Since 75 > 80 is false, the output is \"swim done\"." },
+
+{ topic: "2.3", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int x = 4;
+if (x > 2) {
+    x = x * 2;
+}
+if (x > 6) {
+    x = x - 5;
+} else {
+    x = x + 1;
+}
+System.out.println(x);`,
+  choices: ["3", "9", "8", "5"],
+  answer: "A",
+  hint: "The second if uses x's value after the first if finishes.",
+  explain: "4 > 2, so x becomes 8. Then 8 > 6, so x becomes 8 - 5 = 3. The else doesn't run." },
+
+/* ---------------- 2.4 Nested if Statements ---------------- */
+{ topic: "2.4", type: "concept", skill: "Concept",
+  prompt: "In an `if / else if / else` chain, which block runs if several conditions are true?",
+  choices: ["The first true one, and no others", "Every block whose condition is true", "Only the last block whose condition is true", "None; it is a compile error"],
+  answer: "A",
+  hint: "Once a branch runs, the rest of the chain is skipped.",
+  explain: "In a multiway selection, conditions are checked top to bottom. The first true one runs and the rest of the chain is skipped. The else runs only if none are true." },
+
+{ topic: "2.4", type: "concept", skill: "Concept",
+  prompt: "When is the inner `if` of a nested if statement evaluated?",
+  choices: ["Only when the outer condition is true", "Always, before the outer condition", "Only when the outer condition is false", "After the else block finishes"],
+  answer: "A",
+  hint: "The inner if sits inside the outer if's block.",
+  explain: "The inner if is part of the outer if's body, so it's only reached when the outer condition is true." },
+
+{ topic: "2.4", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int score = 85;
+String grade;
+if (score >= 90)
+    grade = "A";
+else if (score >= 80)
+    grade = "B";
+else if (score >= 70)
+    grade = "C";
+else
+    grade = "F";
+System.out.println(grade);`,
+  choices: ["B", "C", "F", "A"],
+  answer: "A",
+  hint: "Check from the top. Stop at the first true condition.",
+  explain: "85 >= 90 is false. 85 >= 80 is true, so grade is \"B\" and the rest of the chain is skipped. 85 >= 70 is also true, but it's never checked." },
+
+{ topic: "2.4", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int score = 95;
+String grade = "F";
+if (score >= 90)
+    grade = "A";
+if (score >= 80)
+    grade = "B";
+if (score >= 70)
+    grade = "C";
+System.out.println(grade);`,
+  choices: ["C", "A", "B", "ABC"],
+  answer: "A",
+  hint: "There's no else here. How many of these ifs run?",
+  explain: "These are three separate if statements, not an else-if chain. All three conditions are true for 95, so grade is set to A, then B, then C. The last assignment wins." },
+
+/* ---------------- 2.5 Compound Boolean Expressions ---------------- */
+{ topic: "2.5", type: "concept", skill: "Concept",
+  prompt: "When is `p || q` false?",
+  choices: ["Only when both p and q are false", "When at least one of them is false", "Only when both p and q are true", "When exactly one of them is true"],
+  answer: "A",
+  hint: "|| is true if either side is true.",
+  explain: "|| (or) is true when at least one side is true, so it's false only when both sides are false." },
+
+{ topic: "2.5", type: "concept", skill: "Concept",
+  prompt: "In the expression `a && b`, when is `b` NOT evaluated?",
+  choices: ["When a is false", "When a is true", "When b is false", "Never; both sides are always evaluated"],
+  answer: "A",
+  hint: "If a is false, can the && ever be true?",
+  explain: "Short-circuit evaluation: if a is false, a && b must be false, so Java skips b. For ||, Java skips the right side when the left side is true." },
+
+{ topic: "2.5", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int x = 0;
+int y = 10;
+if (x != 0 && y / x > 2)
+    System.out.println("big");
+else
+    System.out.println("safe");`,
+  choices: ["safe", "big", "An ArithmeticException is thrown", "Nothing is printed"],
+  answer: "A",
+  hint: "Evaluate the left side of && first. Does Java need the right side?",
+  explain: "x != 0 is false, so && short-circuits and y / x is never evaluated. No division by zero happens, and the else prints \"safe\"." },
+
+{ topic: "2.5", type: "applied", skill: "Scenario",
+  prompt: "A theater discounts tickets for customers under 12 or 65 and older. Which expression is true exactly when `age` qualifies?",
+  choices: ["`age < 12 || age >= 65`", "`age < 12 && age >= 65`", "`age <= 12 || age > 65`", "`!(age < 12) || age >= 65`"],
+  answer: "A",
+  hint: "Can one age be both under 12 and 65 or older? Check the boundaries 12 and 65.",
+  explain: "A customer qualifies if either condition is true, so use ||. With &&, nobody could qualify. The third choice wrongly includes 12 and leaves out 65." },
+
+/* ---------------- 2.6 Comparing Boolean Expressions ---------------- */
+{ topic: "2.6", type: "concept", skill: "Concept",
+  prompt: "Which expression is equivalent to `!(a && b)`?",
+  choices: ["`!a || !b`", "`!a && !b`", "`a || b`", "`!a && b`"],
+  answer: "A",
+  hint: "De Morgan's law: distribute the !, and flip the operator.",
+  explain: "De Morgan's law: !(a && b) is the same as !a || !b. The ! applies to each part and && flips to ||." },
+
+{ topic: "2.6", type: "concept", skill: "Concept",
+  prompt: "String variables `s1` and `s2` refer to the same object. Which is true?",
+  choices: ["Both `s1 == s2` and `s1.equals(s2)` are true", "`s1 == s2` is false but `s1.equals(s2)` is true", "`s1 == s2` is true but `s1.equals(s2)` is false", "Neither comparison compiles for Strings"],
+  answer: "A",
+  hint: "If they refer to the same object, do they have the same characters?",
+  explain: "== is true because both references point to the same object (they're aliases). An object always has the same contents as itself, so equals is also true." },
+
+{ topic: "2.6", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int x = 7;
+boolean p = !(x > 5 || x % 2 == 0);
+System.out.println(p);`,
+  choices: ["false", "true", "Nothing; it does not compile", "7"],
+  answer: "A",
+  hint: "Evaluate inside the parentheses first, then apply !.",
+  explain: "7 > 5 is true, so the || is true no matter what the right side is. !true is false." },
+
+{ topic: "2.6", type: "applied", skill: "Writing code",
+  prompt: "Which expression is equivalent to `!(x < 3 || x > 9)`?",
+  choices: ["`x >= 3 && x <= 9`", "`x >= 3 || x <= 9`", "`x > 3 && x < 9`", "`x < 3 && x > 9`"],
+  answer: "A",
+  hint: "Negate each comparison carefully (the opposite of < is >=), then flip || to &&.",
+  explain: "By De Morgan's law it's !(x < 3) && !(x > 9), which is x >= 3 && x <= 9. That means x is between 3 and 9, inclusive." },
+
+{ topic: "2.6", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `String a = new String("hi");
+String b = new String("hi");
+String c = a;
+System.out.println((a == b) + " " + a.equals(b) + " " + (a == c));`,
+  choices: ["false true true", "true true true", "false true false", "false false true"],
+  answer: "A",
+  hint: "How many String objects are created with new? Which variables are aliases?",
+  explain: "a and b are two different objects with the same text, so a == b is false but a.equals(b) is true. c = a makes c an alias of a, so a == c is true." },
+
+/* ---------------- 2.7 while Loops ---------------- */
+{ topic: "2.7", type: "concept", skill: "Concept",
+  prompt: "When is the condition of a `while` loop checked?",
+  choices: ["Before each iteration, including the first", "After each iteration, so it runs at least once", "Only once, before the loop starts", "Only when the body changes a variable"],
+  answer: "A",
+  hint: "Can a while loop's body run zero times?",
+  explain: "A while loop checks its condition before every iteration. If the condition is false at the start, the body never runs." },
+
+{ topic: "2.7", type: "concept", skill: "Concept",
+  prompt: "What causes an infinite loop?",
+  choices: ["The condition never becomes false", "The loop body has more than one line", "The loop variable starts at 0", "The condition is false at the start"],
+  answer: "A",
+  hint: "What has to happen for a loop to stop?",
+  explain: "A loop stops when its condition is false. If nothing in the body ever makes it false, the loop runs forever." },
+
+{ topic: "2.7", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int n = 1;
+int count = 0;
+while (n < 50) {
+    n = n * 3;
+    count++;
+}
+System.out.println(n + " " + count);`,
+  choices: ["81 4", "27 3", "81 3", "243 5"],
+  answer: "A",
+  hint: "Make a trace table with columns for n and count.",
+  explain: "n goes 1, 3, 9, 27, 81 and count goes 0, 1, 2, 3, 4. When n is 81, 81 < 50 is false and the loop ends. Prints \"81 4\"." },
+
+{ topic: "2.7", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int k = 10;
+while (k > 0) {
+    k -= 3;
+}
+System.out.println(k);`,
+  choices: ["-2", "1", "0", "Nothing; it is an infinite loop"],
+  answer: "A",
+  hint: "Keep subtracting 3 until the condition fails. What value makes it fail?",
+  explain: "k goes 10, 7, 4, 1, -2. When k is 1, the condition is still true, so it subtracts once more to get -2. Then -2 > 0 is false." },
+
+/* ---------------- 2.8 for Loops ---------------- */
+{ topic: "2.8", type: "concept", skill: "Concept",
+  prompt: "In `for (init; condition; update)`, which part runs exactly once?",
+  choices: ["init", "condition", "update", "The loop body"],
+  answer: "A",
+  hint: "Which part sets up the loop variable?",
+  explain: "The initialization runs once, before the loop starts. The condition is checked before every iteration, and the update runs after every iteration." },
+
+{ topic: "2.8", type: "concept", skill: "Concept",
+  prompt: "For n > 0, how many times does `for (int i = 0; i < n; i++)` run its body?",
+  choices: ["n times", "n + 1 times", "n - 1 times", "It depends on the body"],
+  answer: "A",
+  hint: "Try a small value, like n = 3. Which values does i take?",
+  explain: "i takes the values 0, 1, ..., n - 1, which is n values. Starting at 0 and using < n is the standard pattern for running n times." },
+
+{ topic: "2.8", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int sum = 0;
+for (int i = 2; i <= 10; i += 3) {
+    sum += i;
+}
+System.out.println(sum);`,
+  choices: ["15", "26", "25", "13"],
+  answer: "A",
+  hint: "List the values of i. Does i ever equal 10?",
+  explain: "i takes the values 2, 5, 8. The next value, 11, fails i <= 10. sum = 2 + 5 + 8 = 15." },
+
+{ topic: "2.8", type: "applied", skill: "Writing code",
+  prompt: "Which while loop prints the same output as `for (int i = 5; i > 0; i--) System.out.print(i);`?",
+  choices: [
+    "int i = 5;\nwhile (i > 0) {\n    System.out.print(i);\n    i--;\n}",
+    "int i = 5;\nwhile (i > 0) {\n    i--;\n    System.out.print(i);\n}",
+    "int i = 5;\nwhile (i >= 0) {\n    System.out.print(i);\n    i--;\n}",
+    "int i = 0;\nwhile (i < 5) {\n    System.out.print(i);\n    i++;\n}"
+  ],
+  answer: "A",
+  hint: "In a for loop, the update happens at the end of each iteration.",
+  explain: "The for loop prints 54321. The matching while loop initializes before the loop, checks i > 0, and updates at the end of the body. Updating first would print 43210." },
+
+/* ---------------- 2.9 Selection and Iteration Algorithms ---------------- */
+{ topic: "2.9", type: "concept", skill: "Concept",
+  prompt: "You're finding the minimum of a list of values. What's a safe starting value for `min`?",
+  choices: ["The first value in the list", "0, since it's a neutral starting point", "-1", "`Integer.MIN_VALUE`"],
+  answer: "A",
+  hint: "What goes wrong if every value is larger than the starting min?",
+  explain: "Starting with the first value always works. Starting at 0 or -1 fails if every value is larger, and Integer.MIN_VALUE is smaller than everything. (Integer.MAX_VALUE would also work for a minimum.)" },
+
+{ topic: "2.9", type: "concept", skill: "Concept",
+  prompt: "When you compute the average of some ints as a decimal, what bug should you watch for?",
+  choices: ["Integer division when dividing sum by count", "Using a for loop instead of a while loop", "Declaring the loop variable inside the loop", "Printing the result with println"],
+  answer: "A",
+  hint: "What type are sum and count?",
+  explain: "If sum and count are both ints, sum / count truncates. Cast one of them first: (double) sum / count." },
+
+{ topic: "2.9", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int num = 4072;
+int total = 0;
+while (num > 0) {
+    total += num % 10;
+    num /= 10;
+}
+System.out.println(total);`,
+  choices: ["13", "4", "12", "2"],
+  answer: "A",
+  hint: "% 10 gets the last digit and / 10 removes it.",
+  explain: "This adds up the digits: 2 + 7 + 0 + 4 = 13. num goes 4072, 407, 40, 4, 0." },
+
+{ topic: "2.9", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int count = 0;
+for (int i = 1; i <= 30; i++) {
+    if (i % 4 == 0 && i % 6 != 0) {
+        count++;
+    }
+}
+System.out.println(count);`,
+  choices: ["5", "7", "2", "10"],
+  answer: "A",
+  hint: "List the multiples of 4 up to 30, then remove the ones that are also multiples of 6.",
+  explain: "Multiples of 4: 4, 8, 12, 16, 20, 24, 28 (7 numbers). 12 and 24 are also multiples of 6, so they're removed. That leaves 5." },
+
+/* ---------------- 2.10 String Algorithms ---------------- */
+{ topic: "2.10", type: "concept", skill: "Concept",
+  prompt: "Which loop header visits every index of String `s` exactly once?",
+  choices: ["`for (int i = 0; i < s.length(); i++)`", "`for (int i = 0; i <= s.length(); i++)`", "`for (int i = 1; i <= s.length(); i++)`", "`for (int i = 1; i < s.length(); i++)`"],
+  answer: "A",
+  hint: "Valid indexes go from 0 to length() - 1.",
+  explain: "Indexes run from 0 to s.length() - 1, so start at 0 and use < s.length(). Using <= goes one past the end and causes a StringIndexOutOfBoundsException." },
+
+{ topic: "2.10", type: "concept", skill: "Concept",
+  prompt: "What does `s.substring(i, i + 1)` return?",
+  choices: ["The character at index i, as a String", "Everything from index i to the end of s", "The one character located at index i + 1", "The two characters starting at index i"],
+  answer: "A",
+  hint: "substring stops before its second argument.",
+  explain: "substring(i, i + 1) starts at i and stops before i + 1, so it returns the single character at index i as a String. It's the standard way to look at one character at a time." },
+
+{ topic: "2.10", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `String word = "banana";
+int count = 0;
+for (int i = 0; i < word.length(); i++) {
+    if (word.substring(i, i + 1).equals("a")) {
+        count++;
+    }
+}
+System.out.println(count);`,
+  choices: ["3", "2", "6", "4"],
+  answer: "A",
+  hint: "The loop checks one letter at a time.",
+  explain: "The loop looks at each letter: b, a, n, a, n, a. Three of them are \"a\"." },
+
+{ topic: "2.10", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `String s = "stressed";
+String r = "";
+for (int i = s.length() - 1; i >= 0; i--) {
+    r += s.substring(i, i + 1);
+}
+System.out.println(r);`,
+  choices: ["desserts", "stressed", "dessert", "esserts"],
+  answer: "A",
+  hint: "Where does i start, and which direction does it go?",
+  explain: "The loop starts at the last index and moves backward to 0, adding each character to r. That reverses the String: \"stressed\" becomes \"desserts\"." },
+
+{ topic: "2.10", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `String s = "mississippi";
+int found = 0;
+int pos = s.indexOf("ss");
+while (pos >= 0) {
+    found++;
+    s = s.substring(pos + 2);
+    pos = s.indexOf("ss");
+}
+System.out.println(found);`,
+  choices: ["2", "1", "4", "3"],
+  answer: "A",
+  hint: "Each time \"ss\" is found, everything up to and including it is chopped off.",
+  explain: "\"ss\" is found at index 2, so s becomes \"issippi\". \"ss\" is found again, so s becomes \"ippi\". Then indexOf returns -1 and the loop stops. found is 2." },
+
+/* ---------------- 2.11 Nested Iteration ---------------- */
+{ topic: "2.11", type: "concept", skill: "Concept",
+  prompt: "In nested loops, what happens each time the outer loop runs once?",
+  choices: ["The inner loop runs completely", "The inner loop runs exactly one time", "The inner loop picks up where it left off", "The inner loop is skipped if it already ran"],
+  answer: "A",
+  hint: "Think of a clock: how far does the minute hand go for each hour?",
+  explain: "The inner loop must finish all of its iterations before the outer loop moves on to its next iteration." },
+
+{ topic: "2.11", type: "concept", skill: "Concept",
+  prompt: "Nested loops are often used to print a rectangle of `*` characters. What does each loop usually do?",
+  choices: ["The outer loop handles rows; the inner loop prints each row", "The outer loop prints characters; the inner loop picks rows", "Each loop prints half of the rectangle at the same time", "The inner loop runs once, then the outer loop repeats it"],
+  answer: "A",
+  hint: "When does the program move to a new line?",
+  explain: "The outer loop runs once per row. For each row, the inner loop prints that row's characters, then the program moves to a new line." },
+
+{ topic: "2.11", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= i; j++) {
+        System.out.print(j);
+    }
+    System.out.print(" ");
+}`,
+  choices: ["1 12 123", "1 22 333", "123 123 123", "1 2 3"],
+  answer: "A",
+  hint: "The inner loop's stopping point depends on i. What does it print: i or j?",
+  explain: "For i = 1 it prints 1, for i = 2 it prints 12, and for i = 3 it prints 123, with a space after each group." },
+
+{ topic: "2.11", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int count = 0;
+for (int r = 0; r < 4; r++) {
+    for (int c = r; c < 4; c++) {
+        count++;
+    }
+}
+System.out.println(count);`,
+  choices: ["10", "16", "6", "4"],
+  answer: "A",
+  hint: "The inner loop starts at r. Count how many times it runs for r = 0, 1, 2, 3.",
+  explain: "The inner loop runs 4 times when r = 0, then 3, 2 and 1. 4 + 3 + 2 + 1 = 10." },
+
+/* ---------------- 2.12 Informal Run-Time Analysis ---------------- */
+{ topic: "2.12", type: "concept", skill: "Concept",
+  prompt: "What is a statement execution count?",
+  choices: ["How many times a statement runs", "How many statements a program has", "How long a statement takes, in seconds", "How many lines a loop body contains"],
+  answer: "A",
+  hint: "It's found by tracing loops.",
+  explain: "A statement execution count is the number of times a statement is executed while the program runs. You usually find it by tracing or analyzing the loops." },
+
+{ topic: "2.12", type: "concept", skill: "Concept",
+  prompt: "Loop A runs its body n times. Loop B is a nested loop that runs its body n × n times. Which is true as n gets large?",
+  choices: ["Loop B does far more work", "Both loops do the same amount of work", "Loop A does more work because it is simpler", "Loop B is faster because it uses two loops"],
+  answer: "A",
+  hint: "Compare n and n × n when n is 1,000.",
+  explain: "When n is 1,000, Loop A runs 1,000 times but Loop B runs 1,000,000 times. Nested loops grow much faster as n increases." },
+
+{ topic: "2.12", type: "applied", skill: "Tracing",
+  prompt: "How many times does the println statement execute?",
+  code: `for (int i = 0; i < 10; i += 2) {
+    System.out.println(i);
+}`,
+  choices: ["5", "10", "6", "4"],
+  answer: "A",
+  hint: "List the values of i.",
+  explain: "i takes the values 0, 2, 4, 6, 8. At 10, the condition is false. That's 5 executions." },
+
+{ topic: "2.12", type: "applied", skill: "Tracing",
+  prompt: "How many times does `total++` execute?",
+  code: `int total = 0;
+for (int i = 1; i <= 5; i++) {
+    for (int j = 1; j <= 3; j++) {
+        total++;
+    }
+}`,
+  choices: ["15", "8", "18", "12"],
+  answer: "A",
+  hint: "Multiply how many times each loop runs.",
+  explain: "The outer loop runs 5 times. Each time, the inner loop runs 3 times. 5 × 3 = 15." },
+
+/* ---------------- X.1 switch (class extension) ---------------- */
+{ topic: "X.1", type: "concept", skill: "Concept",
+  prompt: "In a `switch` statement, what happens if the matching `case` has no `break`?",
+  choices: ["Execution falls through into the next case", "Only that case runs, and then the switch ends automatically", "The program will not compile", "The default case runs instead"],
+  answer: "A",
+  hint: "What does break do?",
+  explain: "Without break, execution falls through and keeps running the statements in the following cases until it reaches a break or the end of the switch." },
+
+{ topic: "X.1", type: "concept", skill: "Concept",
+  prompt: "When does the `default` case of a switch run?",
+  choices: ["When no case matches", "Always, after the matching case", "Only when the value is 0", "Before any case is checked"],
+  answer: "A",
+  hint: "It works like the else at the end of an if chain.",
+  explain: "default runs when none of the cases match. It can also run through fall-through if a case before it has no break." },
+
+{ topic: "X.1", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int day = 2;
+switch (day) {
+    case 1: System.out.print("Mon ");
+    case 2: System.out.print("Tue ");
+    case 3: System.out.print("Wed ");
+            break;
+    default: System.out.print("Other");
+}`,
+  choices: ["Tue Wed", "Tue", "Tue Wed Other", "Mon Tue Wed"],
+  answer: "A",
+  hint: "Start at the matching case. Where is the first break?",
+  explain: "It jumps to case 2 and prints \"Tue \". There's no break, so it falls through to case 3 and prints \"Wed \". Then break ends the switch." },
+
+{ topic: "X.1", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `char grade = 'B';
+switch (grade) {
+    case 'A':
+    case 'B': System.out.println("Pass"); break;
+    case 'C': System.out.println("Retry"); break;
+    default:  System.out.println("Fail");
+}`,
+  choices: ["Pass", "Pass, then Retry", "Fail", "Nothing is printed"],
+  answer: "A",
+  hint: "case 'A' and case 'B' share the same statements.",
+  explain: "grade matches case 'B', which prints \"Pass\" and then breaks. Stacking case 'A': and case 'B': lets both values share the same code." },
+
+/* ---------------- X.2 do-while (class extension) ---------------- */
+{ topic: "X.2", type: "concept", skill: "Concept",
+  prompt: "What is the key difference between a `do-while` loop and a `while` loop?",
+  choices: ["A do-while body always runs at least once", "A do-while checks its condition before the first pass", "A do-while loop can only be used for counting upward", "There is no difference except the syntax"],
+  answer: "A",
+  hint: "Where is the condition written?",
+  explain: "A do-while checks its condition after the body, so the body always runs at least once. A while loop checks first and might run zero times." },
+
+{ topic: "X.2", type: "concept", skill: "Concept",
+  prompt: "Where is the condition of a do-while loop written?",
+  choices: ["After the body, followed by a semicolon", "Before the body, like a while loop", "Inside the loop body, inside an if statement", "In parentheses right after the word do"],
+  answer: "A",
+  hint: "do { ... } ____",
+  explain: "The syntax is do { body } while (condition); and the semicolon at the end is required." },
+
+{ topic: "X.2", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int n = 10;
+do {
+    System.out.print(n + " ");
+    n++;
+} while (n < 5);`,
+  choices: ["10", "Nothing is printed", "10 11 12 13 14", "It loops forever"],
+  answer: "A",
+  hint: "The condition isn't checked until after the first pass.",
+  explain: "The body runs once and prints 10. Then 11 < 5 is false, so the loop ends. A while loop with the same condition would print nothing." },
+
+{ topic: "X.2", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int x = 1;
+int steps = 0;
+do {
+    x *= 2;
+    steps++;
+} while (x < 20);
+System.out.println(x + " " + steps);`,
+  choices: ["32 5", "16 4", "32 4", "64 6"],
+  answer: "A",
+  hint: "Trace x and steps together. The check happens after each doubling.",
+  explain: "x goes 2, 4, 8, 16, 32 and steps goes 1 to 5. After x becomes 32, 32 < 20 is false and the loop ends. Prints \"32 5\"." },
+
+/* ---------------- X.3 break and continue (class extension) ---------------- */
+{ topic: "X.3", type: "concept", skill: "Concept",
+  prompt: "What does `break` do inside a loop?",
+  choices: ["Exits the loop immediately", "Skips to the next iteration", "Ends the whole program", "Restarts the loop from the beginning"],
+  answer: "A",
+  hint: "Compare it with continue.",
+  explain: "break exits the nearest enclosing loop right away. Execution continues with the first statement after the loop." },
+
+{ topic: "X.3", type: "concept", skill: "Concept",
+  prompt: "What does `continue` do inside a loop?",
+  choices: ["Skips the rest of this iteration", "Exits the loop immediately", "Pauses the loop until the user presses a key", "Repeats the current iteration a second time"],
+  answer: "A",
+  hint: "The loop keeps going, but not with this pass.",
+  explain: "continue skips the rest of the current iteration and goes to the next one. In a for loop, the update still runs." },
+
+{ topic: "X.3", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `for (int i = 1; i <= 6; i++) {
+    if (i % 3 == 0) {
+        continue;
+    }
+    System.out.print(i + " ");
+}`,
+  choices: ["1 2 4 5", "1 2", "3 6", "1 2 3 4 5 6"],
+  answer: "A",
+  hint: "continue skips only the current pass.",
+  explain: "When i is 3 or 6, continue skips the print. Every other value is printed: 1 2 4 5." },
+
+{ topic: "X.3", type: "applied", skill: "Tracing",
+  prompt: "What is printed?",
+  code: `int sum = 0;
+for (int i = 1; i <= 10; i++) {
+    if (sum > 10) {
+        break;
+    }
+    sum += i;
+}
+System.out.println(sum);`,
+  choices: ["15", "10", "55", "21"],
+  answer: "A",
+  hint: "The check happens before the add on each pass.",
+  explain: "sum goes 1, 3, 6, 10, 15. At the start of the next pass, 15 > 10 is true, so the loop breaks. Prints 15." }
+
+];
+
+
+/* Study-plan menu: what a student can pick as their next step for a topic. */
+const NEXT_STEPS = [
+  "Redo examples from my notes",
+  "Trace 3 practice problems by hand",
+  "Write and run a short program to test it",
+  "Do AP Classroom practice questions on it",
+  "Make flashcards for the vocabulary",
+  "Ask my teacher or a classmate to explain it",
+  "Re-check this topic on the map tomorrow"
+];
+</script>
+
+<style>
+:root {
+  --bg: #E8EDF2;
+  --surface: #FFFFFF;
+  --surface-2: #F4F7FA;
+  --ink: #15233F;
+  --muted: #56667E;
+  --line: #C9D3DF;
+  --accent: #2C4C9C;
+  --accent-ink: #FFFFFF;
+  --strong: #1C7F66;  --strong-bg: #D3EFE5;
+  --shaky: #9A6A00;   --shaky-edge: #D69E1B; --shaky-bg: #FBEAC0;
+  --notyet: #B42F45;  --notyet-bg: #F8D6DC;
+  --blind: #7A3E9D;   --blind-bg: #EFE3F6;
+  --code-bg: #EEF2F7;
+  --focus: #2C4C9C;
+  --radius-tile: 14px;
+  --radius-ctl: 10px;
+  --shadow: 0 1px 0 rgba(21,35,63,.06), 0 8px 24px -12px rgba(21,35,63,.25);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1422; --surface: #162136; --surface-2: #1B2840; --ink: #E6ECF5; --muted: #9AA8BF;
+    --line: #2B3A57; --accent: #8EA8F2; --accent-ink: #0D1422;
+    --strong: #4CC9A3; --strong-bg: #11352C; --shaky: #EDBE4E; --shaky-edge: #EDBE4E; --shaky-bg: #3A2D0E;
+    --notyet: #F27C8F; --notyet-bg: #3D1922; --blind: #C79BE6; --blind-bg: #2E1D3B;
+    --code-bg: #0F1829; --focus: #8EA8F2; --shadow: 0 8px 24px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1422; --surface: #162136; --surface-2: #1B2840; --ink: #E6ECF5; --muted: #9AA8BF;
+  --line: #2B3A57; --accent: #8EA8F2; --accent-ink: #0D1422;
+  --strong: #4CC9A3; --strong-bg: #11352C; --shaky: #EDBE4E; --shaky-edge: #EDBE4E; --shaky-bg: #3A2D0E;
+  --notyet: #F27C8F; --notyet-bg: #3D1922; --blind: #C79BE6; --blind-bg: #2E1D3B;
+  --code-bg: #0F1829; --focus: #8EA8F2; --shadow: 0 8px 24px -12px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.55 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif; letter-spacing: -0.01em; }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .55rem 1.1rem; border-radius: var(--radius-ctl);
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.quiet { border-color: transparent; background: transparent; }
+.btn.quiet:hover { background: var(--surface-2); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.danger { color: var(--notyet); border-color: var(--notyet); }
+
+/* ---------- login ---------- */
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-mark { margin-bottom: 1.5rem; }
+.auth-mark .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; max-width: 220px; margin-bottom: 1.1rem; }
+.auth-mark .tiles span { aspect-ratio: 1; border-radius: 5px; }
+.auth h1 { font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 800; }
+.auth .sub { color: var(--muted); margin-top: .35rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: var(--radius-ctl); padding: 4px; margin-bottom: 1.1rem; }
+.seg button { border: 0; background: transparent; min-height: 40px; border-radius: 8px; font-weight: 700; cursor: pointer; color: var(--muted); }
+.seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.field { display: grid; gap: .3rem; margin-bottom: .9rem; }
+.field label { font-weight: 700; font-size: .92rem; }
+.field input { min-height: 46px; padding: .5rem .75rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--line); background: var(--surface); }
+.field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.form-msg { min-height: 1.4em; font-size: .92rem; color: var(--notyet); margin-bottom: .6rem; }
+.fine { font-size: .86rem; color: var(--muted); margin-top: 1rem; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: .9rem; }
+
+/* ---------- app shell ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.25rem; margin-right: auto; display: flex; align-items: center; gap: .55rem; }
+.brand i { display: grid; grid-template-columns: repeat(3, 7px); gap: 2px; }
+.brand i b { width: 7px; height: 7px; border-radius: 2px; }
+.tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: var(--radius-ctl); }
+.tabs button { border: 0; background: transparent; min-height: 38px; padding: 0 .9rem; border-radius: 8px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.usermenu { position: relative; }
+.usermenu > button { min-height: 42px; }
+.menu { position: absolute; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; min-width: 240px; z-index: 30; }
+.menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: .65rem .75rem; border-radius: 8px; cursor: pointer; }
+.menu button:hover { background: var(--surface-2); }
+.menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 64px; }
+.banner { background: var(--shaky-bg); border: 1px solid var(--shaky-edge); border-radius: 12px; padding: .7rem 1rem; margin-bottom: 1rem; }
+
+/* ---------- map ---------- */
+.map-head { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 24px; margin-bottom: 1.4rem; }
+.map-head h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; }
+.map-head .lede { color: var(--muted); margin-top: .3rem; max-width: 52ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 700; border: 1.5px solid currentColor; white-space: nowrap; }
+.chip svg { width: 14px; height: 14px; flex: none; }
+.chip.strong { color: var(--strong); background: var(--strong-bg); }
+.chip.shaky { color: var(--shaky); background: var(--shaky-bg); border-color: var(--shaky-edge); }
+.chip.notyet { color: var(--notyet); background: var(--notyet-bg); }
+.chip.none { color: var(--muted); background: var(--surface); border-style: dashed; }
+.chip.blind { color: var(--blind); background: var(--blind-bg); }
+
+.unit { margin-top: 1.8rem; }
+.unit-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .8rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.unit-head h2 { font-size: 1.3rem; font-weight: 800; }
+.unit-head .note { color: var(--muted); font-size: .9rem; }
+.unit-head .progress { margin-left: auto; font-size: .9rem; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+
+.tile {
+  position: relative; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: .35rem;
+  min-height: 132px; padding: 12px 12px 10px; border-radius: var(--radius-tile);
+  background: var(--surface); border: 2px dashed var(--line); color: var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.tile .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.75rem; line-height: 1; letter-spacing: -0.02em; }
+.tile .ttl { font-size: .88rem; line-height: 1.3; font-weight: 700; }
+.tile .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .4rem; font-size: .78rem; font-weight: 700; }
+.tile .foot .st { display: inline-flex; align-items: center; gap: .25rem; }
+.tile .foot svg { width: 14px; height: 14px; }
+.tile .foot .n { color: var(--muted); font-weight: 400; }
+.tile.strong { background: var(--strong-bg); border: 2px solid var(--strong); }
+.tile.strong .num, .tile.strong .st { color: var(--strong); }
+.tile.shaky { background: var(--shaky-bg); border: 2px solid var(--shaky-edge); }
+.tile.shaky .num, .tile.shaky .st { color: var(--shaky); }
+.tile.notyet { background: var(--notyet-bg); border: 2px solid var(--notyet); }
+.tile.notyet .num, .tile.notyet .st { color: var(--notyet); }
+.tile.none .st { color: var(--muted); }
+.tile.blindspot { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--blind); }
+.tile .eye { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 3px; color: var(--blind); background: var(--blind-bg); border-radius: 999px; padding: 2px 7px 2px 5px; font-size: .72rem; font-weight: 700; border: 1.5px solid var(--blind); }
+.tile .eye svg { width: 13px; height: 13px; }
+.tile.ext .num { font-size: 1.35rem; }
+.how { margin-top: 2.4rem; color: var(--muted); font-size: .92rem; max-width: 70ch; }
+.how strong { color: var(--ink); }
+
+/* ---------- check dialog ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(9,15,28,.55); z-index: 50; display: grid; place-items: center; padding: 16px; }
+.sheet { width: 100%; max-width: 720px; max-height: calc(100vh - 32px); overflow: auto; background: var(--surface); border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+.sheet-head { position: sticky; top: 0; background: var(--surface); z-index: 2; display: flex; align-items: center; gap: .75rem; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.sheet-head .tnum { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.4rem; }
+.sheet-head .tname { font-weight: 700; line-height: 1.25; }
+.sheet-head .step { color: var(--muted); font-size: .85rem; }
+.sheet-head .close { margin-left: auto; flex: none; }
+.dots { display: flex; gap: 6px; padding: 0 18px; margin-top: 14px; }
+.dots span { height: 5px; flex: 1; border-radius: 3px; background: var(--line); }
+.dots span.on { background: var(--accent); }
+.sheet-body { padding: 18px 18px 22px; }
+.sheet-body h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: .9rem; }
+.conf { display: grid; gap: 10px; }
+.conf button { text-align: left; min-height: 64px; padding: .8rem 1rem; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; display: grid; grid-template-columns: 2.2rem 1fr; align-items: center; gap: .6rem; }
+.conf button:hover { border-color: var(--ink); }
+.conf .big { font-size: 1.4rem; text-align: center; }
+.conf b { display: block; }
+.conf small { color: var(--muted); font-size: .88rem; }
+.qkind { display: inline-block; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: .4rem; }
+.prompt { font-size: 1.08rem; font-weight: 700; margin-bottom: .8rem; }
+.prompt code, .explain code, .choice code, .hintbox code { background: var(--code-bg); padding: .05rem .3rem; border-radius: 5px; font-size: .9em; }
+pre.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: .8rem .9rem; overflow-x: auto; font-size: .88rem; line-height: 1.5; margin: 0 0 1rem; tab-size: 4; }
+.choices { display: grid; gap: 8px; }
+.choice { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .6rem; text-align: left; min-height: 52px; padding: .6rem .8rem; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; }
+.choice:hover:not([disabled]) { border-color: var(--ink); }
+.choice .letter { width: 2rem; height: 2rem; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; font-family: "Bricolage Grotesque", sans-serif; }
+.choice pre { margin: 0; font-size: .84rem; white-space: pre; overflow-x: auto; }
+.choice .mark { font-weight: 700; font-size: .85rem; }
+.choice[disabled] { cursor: default; }
+.choice.right { border-color: var(--strong); background: var(--strong-bg); }
+.choice.right .letter { background: var(--strong); color: var(--surface); }
+.choice.wrong { border-color: var(--notyet); background: var(--notyet-bg); }
+.choice.wrong .letter { background: var(--notyet); color: var(--surface); }
+.choice.dim { opacity: .55; }
+.hintrow { margin-top: .9rem; }
+.hintbox { margin-top: .7rem; padding: .7rem .9rem; border-left: 4px solid var(--shaky-edge); background: var(--shaky-bg); border-radius: 0 10px 10px 0; }
+.feedback { margin-top: 1.1rem; padding: .9rem 1rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.feedback .verdict { font-weight: 800; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.1rem; margin-bottom: .25rem; }
+.feedback .verdict.ok { color: var(--strong); }
+.feedback .verdict.no { color: var(--notyet); }
+.tagask { margin-top: 1rem; }
+.tagask p { font-weight: 700; margin-bottom: .5rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags button { min-height: 40px; padding: .35rem .85rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 700; font-size: .9rem; }
+.tags button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 1.2rem; }
+.result-tile { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: var(--radius-tile); margin-bottom: 1rem; }
+.result-tile .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 2.4rem; line-height: 1; }
+.result-tile.strong { background: var(--strong-bg); border: 2px solid var(--strong); color: var(--strong); }
+.result-tile.shaky { background: var(--shaky-bg); border: 2px solid var(--shaky-edge); color: var(--shaky); }
+.result-tile.notyet { background: var(--notyet-bg); border: 2px solid var(--notyet); color: var(--notyet); }
+.result-tile .lbl { font-weight: 800; font-size: 1.15rem; }
+.result-tile .sc { color: var(--ink); }
+.callout { padding: .8rem 1rem; border-radius: 12px; border: 2px solid var(--blind); background: var(--blind-bg); margin-bottom: 1rem; }
+.callout b { color: var(--blind); }
+.recap { list-style: none; padding: 0; margin: 0 0 .5rem; display: grid; gap: 6px; }
+.recap li { display: flex; gap: .6rem; align-items: baseline; font-size: .95rem; }
+.recap .r { font-weight: 800; min-width: 4.5rem; }
+
+/* ---------- plan ---------- */
+.plan-head h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; }
+.plan-head p { color: var(--muted); margin-top: .3rem; max-width: 60ch; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 1.3rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: .8rem; }
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: baseline; margin-bottom: .75rem; }
+.meter .name { font-weight: 700; font-size: .95rem; }
+.meter .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.meter .sub { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); margin-top: -.1rem; }
+.bar { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 4px; }
+.empty { color: var(--muted); font-size: .92rem; }
+.section { margin-top: 2rem; }
+.section > h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: .3rem; }
+.section > p.lede { color: var(--muted); margin-bottom: 1rem; max-width: 64ch; }
+.rlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: r; }
+.ritem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .4rem .8rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.ritem.starred { border: 2px solid var(--accent); }
+.ritem .rank { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--muted); text-align: center; }
+.ritem .info { min-width: 0; }
+.ritem .t { font-weight: 700; }
+.ritem .t span { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; margin-right: .35rem; }
+.ritem .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .35rem; align-items: center; font-size: .85rem; color: var(--muted); }
+.ritem .why { font-size: .85rem; color: var(--muted); margin-top: .25rem; }
+.star { width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
+.star svg { width: 22px; height: 22px; }
+.star[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ritem .stepsel { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.ritem select { min-height: 42px; max-width: 100%; padding: .35rem .6rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--line); background: var(--surface); }
+.ritem .recheck { font-size: .88rem; }
+.notchecked { display: flex; flex-wrap: wrap; gap: 8px; }
+.notchecked button { min-height: 40px; border-radius: 999px; border: 1.5px dashed var(--line); background: var(--surface); padding: .3rem .8rem; cursor: pointer; font-weight: 700; }
+.notchecked button:hover { border-color: var(--ink); }
+.reflect { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.reflect label { font-weight: 700; display: block; margin-bottom: .4rem; }
+.reflect textarea { width: 100%; min-height: 130px; padding: .7rem .8rem; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); resize: vertical; line-height: 1.5; }
+.reflect textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.copyrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 1.6rem; }
+.status { font-size: .92rem; color: var(--strong); font-weight: 700; }
+.manualcopy { width: 100%; min-height: 220px; margin-top: .8rem; font-family: "JetBrains Mono", monospace; font-size: .82rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); padding: .6rem; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: .6rem 1rem; border-radius: 10px; z-index: 60; font-weight: 700; max-width: calc(100vw - 32px); }
+
+@media (max-width: 640px) {
+  .overlay { padding: 0; place-items: stretch; }
+  .sheet { max-height: 100vh; height: 100%; border-radius: 0; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tile { min-height: 120px; padding: 10px; }
+  .tile .num { font-size: 1.5rem; }
+  .tile .eye span { display: none; }
+  .tile .eye { padding: 3px; }
+  .legend { margin-left: 0; }
+  .brand { font-size: 1.1rem; }
+  .usermenu { order: 2; }
+  .tabs { order: 3; width: 100%; }
+  .tabs button { flex: 1; }
+  .ritem { grid-template-columns: 1.8rem minmax(0, 1fr) auto; padding: 12px; }
+  .ritem .rank { font-size: 1.2rem; }
+  .ritem .stepsel { grid-column: 1 / -1; }
+  .ritem select { width: 100%; }
+  .actions .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="restoreFile" accept="application/json,.json" hidden>
+
+<script>
+(function () {
+"use strict";
+
+/* ================= icons ================= */
+const ICON = {
+  strong: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
+  shaky: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 9c2-3 4-3 6 0s4 3 6 0"/></svg>',
+  notyet: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v6"/><path d="M8 12.5v.2"/></svg>',
+  none: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5" stroke-dasharray="2.5 2"/></svg>',
+  blind: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/><path d="M2.5 2.5l11 11"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
+  starOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>'
+};
+const STATUS_LABEL = { strong: "Strong", shaky: "Shaky", notyet: "Not yet", none: "Not checked" };
+const CONF = {
+  teach:  { label: "I could teach it", sub: "I'd be comfortable explaining this to a classmate.", icon: "🎓" },
+  mostly: { label: "Mostly", sub: "I get the main idea, with a few gaps.", icon: "👍" },
+  not:    { label: "Not yet", sub: "This one still feels fuzzy.", icon: "🌱" }
+};
+const MISS_TAGS = [
+  { id: "misread", label: "Misread" },
+  { id: "vocab", label: "Vocabulary" },
+  { id: "concept", label: "Concept gap" },
+  { id: "calc", label: "Calculation slip" },
+  { id: "guess", label: "Guessed" }
+];
+const SKILLS = ["Concept", "Tracing", "Writing code", "Finding errors", "Scenario"];
+
+/* ================= helpers ================= */
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const inline = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+function dedent(s) {
+  const lines = String(s).replace(/\t/g, "    ").split("\n");
+  while (lines.length && !lines[0].trim()) lines.shift();
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  const ind = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  return lines.map(l => l.slice(isFinite(ind) ? ind : 0)).join("\n");
+}
+function strHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const pct = x => Math.round(x * 100) + "%";
+const topicById = id => TOPICS.find(t => t.id === id);
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+
+/* ================= question bank prep + teacher validation ================= */
+const BANK = QUESTIONS.map(q => {
+  const id = q.topic + "-" + strHash(q.prompt + "|" + (q.code || ""));
+  return Object.assign({}, q, { id, answerIndex: String(q.answer || "A").trim().toUpperCase().charCodeAt(0) - 65 });
+});
+(function validateBank() {
+  const warn = [];
+  const plain = s => String(s).replace(/`/g, "");
+  BANK.forEach(q => {
+    const where = `[${q.topic}] "${q.prompt.slice(0, 60)}"`;
+    if (!topicById(q.topic)) warn.push(`${where}: topic "${q.topic}" is not in TOPICS.`);
+    if (!Array.isArray(q.choices) || q.choices.length < 2) warn.push(`${where}: needs at least 2 choices.`);
+    else if (!(q.answerIndex >= 0 && q.answerIndex < q.choices.length)) warn.push(`${where}: answer "${q.answer}" doesn't match a choice.`);
+    else {
+      const L = q.choices.map(c => plain(c).length), m = Math.max(...L);
+      if (L[q.answerIndex] === m && L.filter(x => x === m).length === 1) warn.push(`${where}: the correct choice is the longest one.`);
+    }
+    if (q.type !== "concept" && q.type !== "applied") warn.push(`${where}: type should be "concept" or "applied".`);
+    if (!SKILLS.includes(q.skill)) warn.push(`${where}: skill "${q.skill}" isn't one of ${SKILLS.join(", ")}.`);
+  });
+  TOPICS.forEach(t => {
+    const qs = BANK.filter(q => q.topic === t.id);
+    if (!UNITS[t.unit]) warn.push(`Topic ${t.id}: unit "${t.unit}" is not in UNITS.`);
+    if (qs.length < 3) warn.push(`Topic ${t.id}: only ${qs.length} question(s); write 3 or more so re-checks show new ones.`);
+    if (!qs.some(q => q.type === "concept")) warn.push(`Topic ${t.id}: no concept question.`);
+    if (!qs.some(q => q.type === "applied")) warn.push(`Topic ${t.id}: no applied question (a second concept question will be used).`);
+  });
+  if (warn.length) console.warn("Midterm Map question bank:\n- " + warn.join("\n- "));
+  else console.info(`Midterm Map: ${BANK.length} questions across ${TOPICS.length} topics look good.`);
+})();
+
+/* ================= storage ================= */
+const STORE_KEY = "apcsaMidtermMap.v1";
+const SESSION_KEY = "apcsaMidtermMap.session";
+let storageOK = true;
+let memoryStore = { users: {} };
+function readStore() {
+  try { const raw = localStorage.getItem(STORE_KEY); const s = raw ? JSON.parse(raw) : null; return s && s.users ? s : { users: {} }; }
+  catch (e) { storageOK = false; return memoryStore; }
+}
+function writeStore(s) {
+  memoryStore = s;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); storageOK = true; }
+  catch (e) { storageOK = false; }
+}
+function sessionGet() { try { return sessionStorage.getItem(SESSION_KEY); } catch (e) { return null; } }
+function sessionSet(v) { try { v ? sessionStorage.setItem(SESSION_KEY, v) : sessionStorage.removeItem(SESSION_KEY); } catch (e) {} }
+
+async function hashPw(salt, pw) {
+  const text = salt + ":" + pw;
+  try {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return "s:" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+  } catch (e) {}
+  let h = text; for (let i = 0; i < 500; i++) h = strHash(h + i + text);
+  return "f:" + h;
+}
+function newSalt() {
+  try { const a = new Uint8Array(12); crypto.getRandomValues(a); return Array.from(a).map(b => b.toString(16).padStart(2, "0")).join(""); }
+  catch (e) { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+}
+function blankData() { return { created: Date.now(), checks: [], seen: {}, plan: { steps: {}, stars: [], pattern: "", next48: "" } }; }
+
+/* ================= state ================= */
+let user = null;       // { key, display, data }
+let view = "map";
+let check = null;      // active check-in state
+let menuOpen = false;
+
+function saveUser() {
+  const s = readStore();
+  if (!s.users[user.key]) return;
+  s.users[user.key].data = user.data;
+  writeStore(s);
+}
+
+/* ================= scoring ================= */
+function latestCheck(topicId) {
+  const cs = user.data.checks.filter(c => c.topic === topicId);
+  return cs.length ? cs[cs.length - 1] : null;
+}
+function itemPoints(it) { return it.correct ? (it.hint ? 0.5 : 1) : 0; }
+function topicState(topicId) {
+  const c = latestCheck(topicId);
+  const count = user.data.checks.filter(x => x.topic === topicId).length;
+  if (!c) return { status: "none", pct: null, blind: false, count, check: null };
+  const p = c.items.reduce((a, it) => a + itemPoints(it), 0) / c.items.length;
+  const misses = c.items.filter(it => !it.correct).length;
+  const status = p >= 0.75 ? "strong" : p >= 0.5 ? "shaky" : "notyet";
+  const blind = (c.conf === "teach" && misses >= 1) || (c.conf === "mostly" && misses === c.items.length);
+  return { status, pct: p, blind, count, check: c };
+}
+
+/* ================= rendering: auth ================= */
+function render() {
+  if (!user) return renderAuth();
+  renderApp();
+}
+
+let authMode = "login";
+function renderAuth(msg) {
+  const app = $("#app");
+  const colors = ["strong", "shaky", "notyet", "none", "strong", "strong", "shaky", "strong", "none", "notyet", "strong", "shaky"];
+  app.innerHTML = `
+  <div class="auth"><div class="auth-card">
+    <div class="auth-mark">
+      <div class="tiles" aria-hidden="true">${colors.map(c => `<span style="background:var(--${c === "none" ? "line" : c === "shaky" ? "shaky-edge" : c})"></span>`).join("")}</div>
+      <h1>Midterm Map</h1>
+      <p class="sub">AP Computer Science A, Units 1 and 2. Check each topic, find your blind spots, and leave with a plan.</p>
+    </div>
+    <div class="panel">
+      <div class="seg" role="tablist" aria-label="Account">
+        <button role="tab" id="tabLogin" aria-selected="${authMode === "login"}">Log in</button>
+        <button role="tab" id="tabCreate" aria-selected="${authMode === "create"}">Create account</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="field"><label for="un">Username</label>
+          <input id="un" name="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required></div>
+        <div class="field"><label for="pw">Password</label>
+          <input id="pw" name="pw" type="password" autocomplete="${authMode === "login" ? "current-password" : "new-password"}" required></div>
+        ${authMode === "create" ? `<div class="field"><label for="pw2">Confirm password</label>
+          <input id="pw2" name="pw2" type="password" autocomplete="new-password" required></div>` : ""}
+        <p class="form-msg" id="authMsg" role="alert">${msg ? esc(msg) : ""}</p>
+        <button class="btn primary" type="submit" style="width:100%">${authMode === "login" ? "Log in" : "Create account"}</button>
+      </form>
+      ${authMode === "login" ? `<p class="fine"><button class="linkish" id="forgot" type="button">Forgot your password?</button></p>
+      <div id="forgotBox" hidden class="fine">
+        <p>Passwords can't be recovered. If it's your profile, you can delete it from this device and start over. Type the username to confirm.</p>
+        <div class="field" style="margin-top:.6rem"><label for="delun">Username to delete</label><input id="delun" autocapitalize="none" spellcheck="false"></div>
+        <button class="btn danger" id="delBtn" type="button">Delete this profile</button>
+      </div>` : ""}
+      <p class="fine">Your account and results are saved only in this browser on this device. Use the same device and browser each time, or download a backup from the menu after you log in.</p>
+      ${storageOK ? "" : `<p class="fine" style="color:var(--notyet)">This browser is blocking saved data (private browsing?). You can still practice, but nothing will be kept after you close the page.</p>`}
+    </div>
+  </div></div>`;
+  $("#tabLogin").onclick = () => { authMode = "login"; renderAuth(); };
+  $("#tabCreate").onclick = () => { authMode = "create"; renderAuth(); };
+  $("#authForm").onsubmit = onAuthSubmit;
+  const f = $("#forgot");
+  if (f) f.onclick = () => { $("#forgotBox").hidden = !$("#forgotBox").hidden; };
+  const d = $("#delBtn");
+  if (d) d.onclick = () => {
+    const key = ($("#delun").value || "").trim().toLowerCase();
+    const s = readStore();
+    if (!key || !s.users[key]) { $("#authMsg").textContent = "No profile with that username on this device."; return; }
+    delete s.users[key]; writeStore(s);
+    $("#forgotBox").hidden = true; $("#authMsg").textContent = "";
+    toast(`Deleted the profile "${key}" from this device.`);
+  };
+  setTimeout(() => { const u = $("#un"); if (u) u.focus(); }, 0);
+}
+
+async function onAuthSubmit(e) {
+  e.preventDefault();
+  const msg = $("#authMsg");
+  const display = $("#un").value.trim();
+  const key = display.toLowerCase();
+  const pw = $("#pw").value;
+  if (!/^[a-z0-9._-]{3,24}$/.test(key)) { msg.textContent = "Use 3–24 letters, numbers, dots, dashes or underscores for your username."; return; }
+  const s = readStore();
+  if (authMode === "create") {
+    if (pw.length < 4) { msg.textContent = "Use a password with at least 4 characters."; return; }
+    if (pw !== $("#pw2").value) { msg.textContent = "The two passwords don't match."; return; }
+    if (s.users[key]) { msg.textContent = "That username is already taken on this device. Log in, or pick another name."; return; }
+    const salt = newSalt();
+    s.users[key] = { display, salt, hash: await hashPw(salt, pw), data: blankData() };
+    writeStore(s);
+    login(key, s.users[key]);
+  } else {
+    const rec = s.users[key];
+    if (!rec) { msg.textContent = "No account with that username on this device. Check the spelling, or create an account."; return; }
+    if (await hashPw(rec.salt, pw) !== rec.hash) { msg.textContent = "That password doesn't match this username."; return; }
+    login(key, rec);
+  }
+}
+function login(key, rec) {
+  const data = Object.assign(blankData(), rec.data || {});
+  data.plan = Object.assign(blankData().plan, data.plan || {});
+  user = { key, display: rec.display || key, data };
+  sessionSet(key);
+  view = "map";
+  render();
+}
+function logout() { user = null; check = null; sessionSet(null); authMode = "login"; menuOpen = false; render(); }
+
+/* ================= rendering: app shell ================= */
+function renderApp() {
+  const app = $("#app");
+  app.innerHTML = `
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><i aria-hidden="true"><b style="background:var(--strong)"></b><b style="background:var(--shaky-edge)"></b><b style="background:var(--strong)"></b><b style="background:var(--notyet)"></b><b style="background:var(--strong)"></b><b style="background:var(--line)"></b></i>Midterm Map</div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="vMap" aria-selected="${view === "map"}">Topic map</button>
+      <button role="tab" id="vPlan" aria-selected="${view === "plan"}">Study plan</button>
+    </nav>
+    <div class="usermenu">
+      <button class="btn quiet" id="userBtn" aria-haspopup="true" aria-expanded="${menuOpen}">${esc(user.display)} ▾</button>
+      <div class="menu" id="menu" ${menuOpen ? "" : "hidden"}>
+        <button id="mBackup">Download a backup of my progress</button>
+        <button id="mRestore">Restore from a backup file</button>
+        <hr>
+        <button id="mReset">Clear all my results</button>
+        <button id="mLogout">Log out</button>
+      </div>
+    </div>
+  </div></header>
+  <main id="main">
+    ${storageOK ? "" : `<p class="banner">This browser is blocking saved data, so your results will be lost when you close the page. Try a regular (not private) window.</p>`}
+    <div id="view"></div>
+  </main>`;
+  $("#vMap").onclick = () => { view = "map"; menuOpen = false; renderApp(); };
+  $("#vPlan").onclick = () => { view = "plan"; menuOpen = false; renderApp(); };
+  $("#userBtn").onclick = (e) => { e.stopPropagation(); menuOpen = !menuOpen; $("#menu").hidden = !menuOpen; $("#userBtn").setAttribute("aria-expanded", menuOpen); };
+  $("#mLogout").onclick = logout;
+  $("#mBackup").onclick = downloadBackup;
+  $("#mRestore").onclick = () => { menuOpen = false; $("#menu").hidden = true; $("#restoreFile").click(); };
+  $("#mReset").onclick = () => { menuOpen = false; $("#menu").hidden = true; confirmReset(); };
+  if (view === "map") renderMap(); else renderPlan();
+  if (check) renderCheck();
+}
+document.addEventListener("click", (e) => {
+  if (menuOpen && !e.target.closest(".usermenu")) { menuOpen = false; const m = $("#menu"); if (m) m.hidden = true; const b = $("#userBtn"); if (b) b.setAttribute("aria-expanded", "false"); }
+});
+
+/* ================= map ================= */
+function statusChip(st, text) { return `<span class="chip ${st}">${ICON[st]}${esc(text || STATUS_LABEL[st])}</span>`; }
+
+function renderMap() {
+  const states = Object.fromEntries(TOPICS.map(t => [t.id, topicState(t.id)]));
+  const counts = { strong: 0, shaky: 0, notyet: 0, none: 0, blind: 0 };
+  TOPICS.forEach(t => { counts[states[t.id].status]++; if (states[t.id].blind) counts.blind++; });
+  const checked = TOPICS.length - counts.none;
+  const v = $("#view");
+  v.innerHTML = `
+  <div class="map-head">
+    <div>
+      <h1>${checked === 0 ? `Welcome, ${esc(user.display)}` : `${checked} of ${TOPICS.length} topics checked`}</h1>
+      <p class="lede">${checked === 0 ? "Tap any topic to check yourself. Each check takes about two minutes: rate your confidence, then answer two questions." : "Tap a topic to check it, or check it again for new questions. Tiles show your most recent result."}</p>
+    </div>
+    <div class="legend" aria-label="Summary">
+      ${statusChip("strong", `Strong ${counts.strong}`)}
+      ${statusChip("shaky", `Shaky ${counts.shaky}`)}
+      ${statusChip("notyet", `Not yet ${counts.notyet}`)}
+      ${statusChip("none", `Not checked ${counts.none}`)}
+      ${counts.blind ? `<span class="chip blind">${ICON.blind}Blind spots ${counts.blind}</span>` : ""}
+    </div>
+  </div>
+  ${Object.keys(UNITS).map(uk => {
+    const ts = TOPICS.filter(t => t.unit === uk);
+    if (!ts.length) return "";
+    const done = ts.filter(t => states[t.id].status !== "none").length;
+    return `<section class="unit" aria-labelledby="u-${uk}">
+      <div class="unit-head"><h2 id="u-${uk}">${esc(UNITS[uk].name)}</h2><span class="note">${esc(UNITS[uk].note)}</span><span class="progress">${done}/${ts.length} checked</span></div>
+      <div class="grid">${ts.map(t => tileHTML(t, states[t.id])).join("")}</div>
+    </section>`;
+  }).join("")}
+  <p class="how"><strong>How tiles are colored.</strong> Each check has two questions worth 1 point each, or ½ point if you used the hint. 75% or more is Strong, 50% is Shaky, below that is Not yet. A <strong>blind spot</strong> means you said "I could teach it" and missed a question, or said "Mostly" and missed both. Those are the topics most worth a second look.</p>`;
+  v.querySelectorAll(".tile").forEach(b => b.onclick = () => startCheck(b.dataset.topic));
+}
+function tileHTML(t, s) {
+  const label = `${t.id} ${t.title}. ${STATUS_LABEL[s.status]}${s.pct != null ? ", " + pct(s.pct) : ""}${s.blind ? ". Blind spot" : ""}. ${s.count} check${s.count === 1 ? "" : "s"}.`;
+  return `<button class="tile ${s.status}${s.blind ? " blindspot" : ""}${t.unit === "EXT" ? " ext" : ""}" data-topic="${esc(t.id)}" aria-label="${esc(label)}">
+    ${s.blind ? `<span class="eye" aria-hidden="true">${ICON.blind}<span>Blind spot</span></span>` : ""}
+    <span class="num" aria-hidden="true">${esc(t.id)}</span>
+    <span class="ttl" aria-hidden="true">${esc(t.title)}</span>
+    <span class="foot" aria-hidden="true"><span class="st">${ICON[s.status]}${STATUS_LABEL[s.status]}</span>${s.count ? `<span class="n">${s.count}×</span>` : ""}</span>
+  </button>`;
+}
+
+/* ================= check flow ================= */
+function pickQuestion(topicId, type, exclude) {
+  let pool = BANK.filter(q => q.topic === topicId && q.type === type && q.id !== exclude);
+  if (!pool.length) pool = BANK.filter(q => q.topic === topicId && q.id !== exclude);
+  if (!pool.length) return null;
+  const seen = user.data.seen;
+  const min = Math.min(...pool.map(q => seen[q.id] || 0));
+  const fresh = pool.filter(q => (seen[q.id] || 0) === min);
+  return fresh[Math.floor(Math.random() * fresh.length)];
+}
+function startCheck(topicId) {
+  const q1 = pickQuestion(topicId, "concept");
+  const q2 = q1 ? pickQuestion(topicId, "applied", q1.id) : null;
+  const qs = [q1, q2].filter(Boolean);
+  if (!qs.length) { toast("This topic doesn't have any questions yet."); return; }
+  check = {
+    topic: topicId, step: 0, conf: null, leaveArmed: false,
+    qs: qs.map(q => ({ q, order: shuffle(q.choices.map((_, i) => i)), picked: null, hint: false, tag: null }))
+  };
+  lastFocus = document.activeElement;
+  renderCheck();
+}
+let lastFocus = null;
+function closeCheck() {
+  check = null;
+  const o = $(".overlay"); if (o) o.remove();
+  document.body.style.overflow = "";
+  renderApp();
+  if (lastFocus && lastFocus.dataset && lastFocus.dataset.topic) {
+    const b = document.querySelector(`.tile[data-topic="${CSS.escape(lastFocus.dataset.topic)}"]`); if (b) b.focus();
+  }
+}
+
+function renderCheck() {
+  let o = $(".overlay");
+  if (!o) {
+    o = document.createElement("div"); o.className = "overlay";
+    o.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>`;
+    document.body.appendChild(o);
+    document.body.style.overflow = "hidden";
+    o.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); requestClose(); } trapTab(e, o); });
+  }
+  const t = topicById(check.topic);
+  const total = check.qs.length + 2; // confidence + questions + summary
+  const sheet = $(".sheet", o);
+  const stepName = check.step === 0 ? "Confidence" : check.step <= check.qs.length ? `Question ${check.step} of ${check.qs.length}` : "Result";
+  const inProgress = check.step > 0 && check.step <= check.qs.length;
+  sheet.innerHTML = `
+    <div class="sheet-head">
+      <span class="tnum">${esc(t.id)}</span>
+      <div><div class="tname" id="sheetTitle">${esc(t.title)}</div><div class="step">${stepName}</div></div>
+      <button class="btn ${check.leaveArmed ? "danger" : "quiet"} close" id="closeBtn">${check.leaveArmed ? "Leave? Answers won't save" : "Close"}</button>
+    </div>
+    <div class="dots" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<span class="${i <= check.step ? "on" : ""}"></span>`).join("")}</div>
+    <div class="sheet-body" id="sheetBody"></div>`;
+  $("#closeBtn").onclick = requestClose;
+  const body = $("#sheetBody", sheet);
+  if (check.step === 0) renderConfidence(body, t);
+  else if (inProgress) renderQuestion(body, check.qs[check.step - 1]);
+  else renderSummary(body, t);
+  sheet.scrollTop = 0;
+}
+function requestClose() {
+  const inProgress = check && (check.step > 0 && check.step <= check.qs.length);
+  if (inProgress && !check.leaveArmed) { check.leaveArmed = true; renderCheck(); $("#closeBtn").focus(); return; }
+  closeCheck();
+}
+function trapTab(e, root) {
+  if (e.key !== "Tab") return;
+  const f = Array.from(root.querySelectorAll("button:not([disabled]), select, textarea, input, [tabindex]:not([tabindex='-1'])")).filter(el => el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+function renderConfidence(body, t) {
+  body.innerHTML = `
+    <h3 tabindex="-1" id="stepFocus">How well do you know this topic right now?</h3>
+    <div class="conf">${Object.entries(CONF).map(([k, c]) => `
+      <button data-conf="${k}"><span class="big" aria-hidden="true">${c.icon}</span><span><b>${esc(c.label)}</b><small>${esc(c.sub)}</small></span></button>`).join("")}
+    </div>
+    <p class="fine">Be honest. Comparing how sure you feel with how you actually do is what finds your blind spots.</p>`;
+  body.querySelectorAll("[data-conf]").forEach(b => b.onclick = () => { check.conf = b.dataset.conf; check.step = 1; check.leaveArmed = false; renderCheck(); focusStep(); });
+  focusStep();
+}
+function focusStep() { setTimeout(() => { const h = $("#stepFocus"); if (h) h.focus(); }, 0); }
+
+function choiceHTML(text) {
+  return text.includes("\n") ? `<pre>${esc(text)}</pre>` : `<span>${inline(text)}</span>`;
+}
+function renderQuestion(body, item) {
+  const q = item.q;
+  const answered = item.picked !== null;
+  const correct = answered && item.picked === q.answerIndex;
+  const kind = q.type === "concept" ? "Concept check" : (q.skill === "Scenario" ? "Scenario" : "Apply it: " + q.skill.toLowerCase());
+  body.innerHTML = `
+    <span class="qkind">${esc(kind)}</span>
+    <p class="prompt" tabindex="-1" id="stepFocus">${inline(q.prompt)}</p>
+    ${q.code ? `<pre class="code"><code>${esc(dedent(q.code))}</code></pre>` : ""}
+    <div class="choices" role="group" aria-label="Answer choices">
+      ${item.order.map((ci, pos) => {
+        let cls = "", mark = "";
+        if (answered) {
+          if (ci === q.answerIndex) { cls = "right"; mark = "Correct"; }
+          else if (ci === item.picked) { cls = "wrong"; mark = "Your answer"; }
+          else cls = "dim";
+        }
+        return `<button class="choice ${cls}" data-ci="${ci}" ${answered ? "disabled" : ""}>
+          <span class="letter" aria-hidden="true">${String.fromCharCode(65 + pos)}</span>${choiceHTML(q.choices[ci])}<span class="mark">${mark}</span></button>`;
+      }).join("")}
+    </div>
+    <div class="hintrow">
+      ${q.hint && !item.hint && !answered ? `<button class="btn quiet" id="hintBtn">Show a hint (counts as half credit)</button>` : ""}
+      ${q.hint && item.hint ? `<div class="hintbox"><b>Hint:</b> ${inline(q.hint)}</div>` : ""}
+    </div>
+    ${answered ? `
+      <div class="feedback" role="status">
+        <p class="verdict ${correct ? "ok" : "no"}">${correct ? (item.hint ? "Correct, with the hint: ½ point" : "Correct: 1 point") : "Not quite: 0 points"}</p>
+        <p class="explain">${inline(q.explain || "")}</p>
+      </div>
+      ${correct ? "" : `<div class="tagask">
+        <p id="tagLbl">Why did you miss it?</p>
+        <div class="tags" role="group" aria-labelledby="tagLbl">${MISS_TAGS.map(tg => `<button data-tag="${tg.id}" aria-pressed="${item.tag === tg.id}">${esc(tg.label)}</button>`).join("")}</div>
+      </div>`}
+      <div class="actions"><button class="btn primary" id="nextBtn" ${!correct && !item.tag ? "disabled" : ""}>${check.step < check.qs.length ? "Next question" : "See my result"}</button></div>
+      ${!correct && !item.tag ? `<p class="fine" style="text-align:right" id="tagNote">Pick a reason to continue.</p>` : ""}` : ""}`;
+  body.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+    item.picked = +b.dataset.ci; check.leaveArmed = false;
+    user.data.seen[q.id] = (user.data.seen[q.id] || 0) + 1;
+    renderCheck();
+    setTimeout(() => { const fb = $(".feedback"); if (fb) fb.scrollIntoView({ block: "nearest", behavior: "smooth" }); const n = $("#nextBtn"); if (n && !n.disabled) n.focus(); else { const tg = $(".tags button"); if (tg) tg.focus(); } }, 0);
+  });
+  const hb = $("#hintBtn");
+  if (hb) hb.onclick = () => { item.hint = true; renderCheck(); };
+  body.querySelectorAll("[data-tag]").forEach(b => b.onclick = () => {
+    item.tag = b.dataset.tag;
+    body.querySelectorAll("[data-tag]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const n = $("#nextBtn"); n.disabled = false; const note = $("#tagNote"); if (note) note.remove();
+  });
+  const nb = $("#nextBtn");
+  if (nb) nb.onclick = () => {
+    check.step++;
+    if (check.step > check.qs.length) finishCheck();
+    renderCheck(); focusStep();
+  };
+  if (!answered) focusStep();
+}
+function finishCheck() {
+  const rec = {
+    topic: check.topic, ts: Date.now(), conf: check.conf,
+    items: check.qs.map(it => ({ qid: it.q.id, type: it.q.type, skill: it.q.skill, correct: it.picked === it.q.answerIndex, hint: it.hint, tag: it.picked === it.q.answerIndex ? null : it.tag }))
+  };
+  user.data.checks.push(rec);
+  saveUser();
+}
+function renderSummary(body, t) {
+  const s = topicState(t.id);
+  const pts = s.check.items.reduce((a, it) => a + itemPoints(it), 0);
+  const prev = user.data.checks.filter(c => c.topic === t.id);
+  const before = prev.length > 1 ? prev[prev.length - 2] : null;
+  let compare = "";
+  if (before) {
+    const bp = before.items.reduce((a, it) => a + itemPoints(it), 0);
+    compare = bp === pts ? "Same score as your last check." : pts > bp ? `Up from ${fmtPts(bp)} last time.` : `Down from ${fmtPts(bp)} last time.`;
+  }
+  body.innerHTML = `
+    <div class="result-tile ${s.status}" tabindex="-1" id="stepFocus">
+      <span class="num">${esc(t.id)}</span>
+      <div><div class="lbl">${STATUS_LABEL[s.status]}</div><div class="sc">${fmtPts(pts)} of ${s.check.items.length} points (${pct(s.pct)}). ${esc(compare)}</div></div>
+    </div>
+    ${s.blind ? `<div class="callout"><b>Blind spot.</b> You rated yourself "${esc(CONF[s.check.conf].label)}" but missed ${s.check.items.filter(i => !i.correct).length === 1 ? "a question" : "both questions"}. This topic moves to the top of your study plan.</div>` : ""}
+    <ul class="recap">${s.check.items.map((it, i) => `<li><span class="r" style="color:var(${it.correct ? "--strong" : "--notyet"})">${it.correct ? (it.hint ? "½ point" : "1 point") : "0 points"}</span><span>Question ${i + 1} (${esc(it.type === "concept" ? "concept" : it.skill.toLowerCase())})${it.tag ? `: you tagged it "${esc(MISS_TAGS.find(m => m.id === it.tag).label.toLowerCase())}"` : it.hint && it.correct ? ", used the hint" : ""}</span></li>`).join("")}</ul>
+    <p class="fine">You rated yourself "${esc(CONF[s.check.conf].label)}." ${storageOK ? "Saved to your profile on this device." : "Not saved: this browser is blocking storage."}</p>
+    <div class="actions">
+      <button class="btn" id="againBtn">Check again with new questions</button>
+      <button class="btn primary" id="doneBtn">Back to the map</button>
+    </div>`;
+  $("#doneBtn").onclick = closeCheck;
+  $("#againBtn").onclick = () => { const id = check.topic; check = null; startCheck(id); };
+  renderApp.skipCheck = true;
+  refreshBackground();
+}
+function refreshBackground() {
+  // redraw the view under the overlay so the tile color updates live
+  if (view === "map") renderMap(); else renderPlan();
+}
+const fmtPts = p => (p % 1 ? (Math.floor(p) ? Math.floor(p) + "½" : "½") : String(p));
+
+/* ================= study plan ================= */
+function aggregate() {
+  const states = TOPICS.map(t => Object.assign({ t }, topicState(t.id)));
+  const units = Object.keys(UNITS).map(uk => {
+    const ss = states.filter(s => s.t.unit === uk);
+    const done = ss.filter(s => s.status !== "none");
+    return { uk, total: ss.length, done: done.length, avg: done.length ? done.reduce((a, s) => a + s.pct, 0) / done.length : null };
+  }).filter(u => u.total);
+  const skill = Object.fromEntries(SKILLS.map(k => [k, { pts: 0, n: 0 }]));
+  states.forEach(s => { if (s.check) s.check.items.forEach(it => { if (!skill[it.skill]) skill[it.skill] = { pts: 0, n: 0 }; skill[it.skill].pts += itemPoints(it); skill[it.skill].n++; }); });
+  const tags = Object.fromEntries(MISS_TAGS.map(m => [m.id, 0]));
+  let misses = 0, hints = 0, answered = 0;
+  user.data.checks.forEach(c => c.items.forEach(it => { answered++; if (it.hint) hints++; if (!it.correct) { misses++; if (it.tag) tags[it.tag]++; } }));
+  const calib = { teach: { n: 0, p: 0 }, mostly: { n: 0, p: 0 }, not: { n: 0, p: 0 } };
+  states.forEach(s => { if (s.check && calib[s.check.conf]) { calib[s.check.conf].n++; calib[s.check.conf].p += s.pct; } });
+  const review = states.filter(s => s.status !== "none" && (s.status !== "strong" || s.blind)).map(s => {
+    const w = (UNITS[s.t.unit] || {}).weight || 1;
+    return Object.assign(s, { priority: (s.blind ? 100 : 0) + (1 - s.pct) * w * 10 });
+  }).sort((a, b) => b.priority - a.priority || TOPICS.indexOf(a.t) - TOPICS.indexOf(b.t));
+  return { states, units, skill, tags, misses, hints, answered, calib, review,
+    strong: states.filter(s => s.status === "strong" && !s.blind), unchecked: states.filter(s => s.status === "none") };
+}
+function barColor(p) { return p >= 0.75 ? "var(--strong)" : p >= 0.5 ? "var(--shaky-edge)" : "var(--notyet)"; }
+function meter(name, p, sub) {
+  return `<div class="meter"><span class="name">${esc(name)}</span><span class="val">${p == null ? "–" : pct(p)}</span>
+    <span class="bar" role="img" aria-label="${esc(name)}: ${p == null ? "no data yet" : pct(p)}"><i style="width:${p == null ? 0 : Math.max(2, p * 100)}%;background:${p == null ? "transparent" : barColor(p)}"></i></span>
+    ${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</div>`;
+}
+function whyLine(s) {
+  const c = s.check, bits = [];
+  if (s.blind) bits.push(`rated "${CONF[c.conf].label}" but missed ${c.items.filter(i => !i.correct).length === 1 ? "one" : "both"}`);
+  const tags = c.items.filter(i => i.tag).map(i => MISS_TAGS.find(m => m.id === i.tag).label.toLowerCase());
+  if (tags.length) bits.push("missed: " + tags.join(", "));
+  if (c.items.some(i => i.hint)) bits.push("used a hint");
+  return bits.join("; ");
+}
+
+function renderPlan() {
+  const A = aggregate();
+  const plan = user.data.plan;
+  plan.stars = plan.stars.filter(id => A.review.some(r => r.t.id === id));
+  const v = $("#view");
+  if (!user.data.checks.length) {
+    v.innerHTML = `<div class="plan-head"><h1>Your study plan</h1><p>Your plan builds itself as you check topics. Start on the topic map: try a few topics from each unit.</p></div>
+      <div class="actions" style="justify-content:flex-start"><button class="btn primary" id="goMap">Go to the topic map</button></div>`;
+    $("#goMap").onclick = () => { view = "map"; renderApp(); };
+    return;
+  }
+  const tagMax = Math.max(1, ...Object.values(A.tags));
+  v.innerHTML = `
+  <div class="plan-head">
+    <h1>Your study plan</h1>
+    <p>Built from your most recent check on each topic. ${A.unchecked.length ? `${A.unchecked.length} topic${A.unchecked.length === 1 ? " isn't" : "s aren't"} checked yet, so the picture isn't complete.` : "You've checked every topic."}</p>
+  </div>
+
+  <div class="plan-grid">
+    <div class="card"><h2>By unit</h2>
+      ${A.units.map(u => meter(UNITS[u.uk].name.replace(/:.*/, "") + (u.uk !== "EXT" ? ": " + UNITS[u.uk].name.split(": ")[1] : ""), u.avg, `${u.done} of ${u.total} topics checked`)).join("")}
+    </div>
+    <div class="card"><h2>By skill type</h2>
+      ${SKILLS.map(k => A.skill[k].n ? meter(k, A.skill[k].pts / A.skill[k].n, `${A.skill[k].n} question${A.skill[k].n === 1 ? "" : "s"}`) : "").join("") || `<p class="empty">No answers yet.</p>`}
+    </div>
+    <div class="card"><h2>Why you missed questions</h2>
+      ${A.misses ? MISS_TAGS.map(m => `<div class="meter"><span class="name">${esc(m.label)}</span><span class="val">${A.tags[m.id]}</span>
+        <span class="bar" role="img" aria-label="${esc(m.label)}: ${A.tags[m.id]}"><i style="width:${A.tags[m.id] / tagMax * 100}%;background:var(--ink)"></i></span></div>`).join("") +
+        `<p class="sub fine" style="margin-top:0">Across all ${A.answered} questions you've answered: ${A.misses} missed, ${A.hints} hint${A.hints === 1 ? "" : "s"} used.</p>`
+      : `<p class="empty">No misses yet. Nice.</p>`}
+    </div>
+    <div class="card"><h2>Confidence vs. results</h2>
+      ${Object.entries(CONF).map(([k, c]) => A.calib[k].n ? meter(`When you said "${c.label}"`, A.calib[k].p / A.calib[k].n, `${A.calib[k].n} topic${A.calib[k].n === 1 ? "" : "s"}`) : "").join("") || `<p class="empty">No checks yet.</p>`}
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Topics to review</h2>
+    <p class="lede">Blind spots come first, then your weakest topics. Unit 2 counts more because it's a bigger share of the exam. Pick a next step for each topic, and star up to 3 to focus on first.</p>
+    ${A.review.length ? `<ol class="rlist">${A.review.map((s, i) => {
+      const starred = plan.stars.includes(s.t.id);
+      return `<li class="ritem${starred ? " starred" : ""}">
+        <span class="rank" aria-hidden="true">${i + 1}</span>
+        <div class="info">
+          <div class="t"><span>${esc(s.t.id)}</span>${esc(s.t.title)}</div>
+          <div class="meta">${s.blind ? `<span class="chip blind">${ICON.blind}Blind spot</span>` : ""}${statusChip(s.status, `${STATUS_LABEL[s.status]} ${pct(s.pct)}`)}</div>
+          ${whyLine(s) ? `<div class="why">${esc(whyLine(s))}</div>` : ""}
+        </div>
+        <button class="star" data-star="${esc(s.t.id)}" aria-pressed="${starred}" aria-label="${starred ? "Unstar" : "Star"} ${esc(s.t.id)} as a focus topic">${starred ? ICON.star : ICON.starOff}</button>
+        <div class="stepsel">
+          <label class="sr-only" for="step-${esc(s.t.id)}">Next step for ${esc(s.t.id)}</label>
+          <select id="step-${esc(s.t.id)}" data-step="${esc(s.t.id)}">
+            <option value="">Choose my next step…</option>
+            ${NEXT_STEPS.map(n => `<option ${plan.steps[s.t.id] === n ? "selected" : ""}>${esc(n)}</option>`).join("")}
+          </select>
+          <button class="btn quiet recheck" data-recheck="${esc(s.t.id)}">Re-check now</button>
+        </div>
+      </li>`; }).join("")}</ol>`
+    : `<p class="empty">Nothing to review from the topics you've checked: every one is Strong with no blind spots.</p>`}
+    ${A.strong.length ? `<p class="fine" style="margin-top:1rem">Strong: ${A.strong.map(s => esc(s.t.id)).join(", ")}.</p>` : ""}
+  </section>
+
+  ${A.unchecked.length ? `<section class="section"><h2>Not checked yet</h2><p class="lede">Check these so your plan covers everything on the midterm.</p>
+    <div class="notchecked">${A.unchecked.map(s => `<button data-recheck="${esc(s.t.id)}">${esc(s.t.id)} ${esc(s.t.title)}</button>`).join("")}</div></section>` : ""}
+
+  <section class="section">
+    <h2>Reflect</h2>
+    <div class="reflect">
+      <div><label for="rPattern">What pattern do you notice in your results?</label>
+        <textarea id="rPattern" placeholder="For example: I keep missing tracing questions when there's integer division.">${esc(plan.pattern)}</textarea></div>
+      <div><label for="rNext">What will you do in the next 48 hours?</label>
+        <textarea id="rNext" placeholder="Be specific: what, when, and for how long.">${esc(plan.next48)}</textarea></div>
+    </div>
+    <div class="copyrow">
+      <button class="btn primary" id="copyBtn">Copy my plan</button>
+      <span class="status" id="copyStatus" role="status"></span>
+    </div>
+    <div id="manualBox"></div>
+  </section>`;
+
+  v.querySelectorAll("[data-star]").forEach(b => b.onclick = () => {
+    const id = b.dataset.star, i = plan.stars.indexOf(id);
+    if (i >= 0) plan.stars.splice(i, 1);
+    else if (plan.stars.length >= 3) { toast("You can star up to 3 focus topics. Unstar one first."); return; }
+    else plan.stars.push(id);
+    saveUser(); renderPlan();
+    const nb = document.querySelector(`[data-star="${CSS.escape(id)}"]`); if (nb) nb.focus();
+  });
+  v.querySelectorAll("[data-step]").forEach(sel => sel.onchange = () => {
+    if (sel.value) plan.steps[sel.dataset.step] = sel.value; else delete plan.steps[sel.dataset.step];
+    saveUser();
+  });
+  v.querySelectorAll("[data-recheck]").forEach(b => b.onclick = () => startCheck(b.dataset.recheck));
+  let tmr;
+  const onType = () => { plan.pattern = $("#rPattern").value; plan.next48 = $("#rNext").value; clearTimeout(tmr); tmr = setTimeout(saveUser, 400); };
+  $("#rPattern").oninput = onType; $("#rNext").oninput = onType;
+  $("#copyBtn").onclick = () => copyPlan(A);
+}
+
+function planText(A) {
+  const plan = user.data.plan;
+  const d = new Date();
+  const L = [];
+  L.push(`APCSA Midterm Map: study plan for ${user.display}`);
+  L.push(d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
+  L.push("");
+  L.push("SCORES BY UNIT");
+  A.units.forEach(u => L.push(`- ${UNITS[u.uk].name}: ${u.avg == null ? "not checked" : pct(u.avg)} (${u.done}/${u.total} topics checked)`));
+  L.push("");
+  L.push("SCORES BY SKILL TYPE");
+  SKILLS.forEach(k => { if (A.skill[k].n) L.push(`- ${k}: ${pct(A.skill[k].pts / A.skill[k].n)} (${A.skill[k].n} questions)`); });
+  L.push("");
+  if (A.misses) {
+    L.push("WHY I MISSED QUESTIONS");
+    L.push("- " + MISS_TAGS.filter(m => A.tags[m.id]).map(m => `${m.label}: ${A.tags[m.id]}`).join(", "));
+    L.push("");
+  }
+  const stars = A.review.filter(s => plan.stars.includes(s.t.id));
+  if (stars.length) {
+    L.push("MY FOCUS TOPICS");
+    stars.forEach(s => L.push(`* ${s.t.id} ${s.t.title}${plan.steps[s.t.id] ? ": " + plan.steps[s.t.id] : ""}`));
+    L.push("");
+  }
+  L.push("TOPICS TO REVIEW (in priority order)");
+  if (A.review.length) A.review.forEach((s, i) => {
+    L.push(`${i + 1}. ${plan.stars.includes(s.t.id) ? "* " : ""}${s.t.id} ${s.t.title}: ${STATUS_LABEL[s.status]} ${pct(s.pct)}${s.blind ? ", BLIND SPOT" : ""}`);
+    L.push(`   Next step: ${plan.steps[s.t.id] || "(not chosen yet)"}`);
+  });
+  else L.push("- None. Everything I've checked is Strong.");
+  if (A.unchecked.length) { L.push(""); L.push("NOT CHECKED YET"); L.push("- " + A.unchecked.map(s => s.t.id).join(", ")); }
+  L.push("");
+  L.push("PATTERN I NOTICE");
+  L.push(plan.pattern.trim() || "(not written yet)");
+  L.push("");
+  L.push("WHAT I'LL DO IN THE NEXT 48 HOURS");
+  L.push(plan.next48.trim() || "(not written yet)");
+  return L.join("\n");
+}
+async function copyPlan(A) {
+  const text = planText(A);
+  const st = $("#copyStatus");
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); st.textContent = "Copied. Paste it wherever you keep notes."; return; }
+    throw new Error("no clipboard");
+  } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+    if (ok) { st.textContent = "Copied. Paste it wherever you keep notes."; return; }
+    st.textContent = "Your browser blocked copying. Select the text below and copy it.";
+    $("#manualBox").innerHTML = `<textarea class="manualcopy" readonly aria-label="Your plan as text">${esc(text)}</textarea>`;
+    $("#manualBox textarea").select();
+  }
+}
+
+/* ================= backup / reset ================= */
+function downloadBackup() {
+  menuOpen = false; const m = $("#menu"); if (m) m.hidden = true;
+  const payload = { app: "apcsa-midterm-map", version: 1, user: user.display, saved: new Date().toISOString(), data: user.data };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `midterm-map-${user.key}-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Backup downloaded. Restore it from this menu on any device.");
+}
+$("#restoreFile").addEventListener("change", (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f || !user) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const p = JSON.parse(r.result);
+      if (p.app !== "apcsa-midterm-map" || !p.data || !Array.isArray(p.data.checks)) throw new Error("bad");
+      showConfirm(`Replace your current results with the backup from ${p.saved ? new Date(p.saved).toLocaleString() : "that file"} (${p.data.checks.length} checks)?`, "Replace my results", () => {
+        user.data = Object.assign(blankData(), p.data); user.data.plan = Object.assign(blankData().plan, p.data.plan || {});
+        saveUser(); renderApp(); toast("Backup restored.");
+      });
+    } catch (err) { toast("That file isn't a Midterm Map backup."); }
+  };
+  r.readAsText(f);
+});
+function confirmReset() {
+  showConfirm("Clear every check, star, next step and reflection in your profile? Your account stays, but this can't be undone.", "Clear my results", () => {
+    user.data = blankData(); saveUser(); renderApp(); toast("Results cleared.");
+  });
+}
+function showConfirm(msg, okLabel, onOk) {
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfMsg" style="max-width:460px;height:auto;border-radius:18px;align-self:center;margin:16px">
+    <div class="sheet-body"><p id="cfMsg" style="font-weight:700;margin-bottom:1rem">${esc(msg)}</p>
+    <div class="actions"><button class="btn" id="cfNo">Cancel</button><button class="btn danger" id="cfYes">${esc(okLabel)}</button></div></div></div>`;
+  document.body.appendChild(o);
+  const close = () => o.remove();
+  $("#cfNo", o).onclick = close;
+  $("#cfYes", o).onclick = () => { close(); onOk(); };
+  o.addEventListener("keydown", e => { if (e.key === "Escape") close(); trapTab(e, o); });
+  $("#cfNo", o).focus();
+}
+
+/* ================= boot ================= */
+readStore();
+const remembered = sessionGet();
+if (remembered) { const s = readStore(); if (s.users[remembered]) login(remembered, s.users[remembered]); else render(); }
+else render();
+
+})();
+</script>
+</body>
+</html>
