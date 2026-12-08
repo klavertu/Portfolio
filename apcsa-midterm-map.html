@@ -11,18 +11,24 @@
 
 <!-- =====================================================================
      TEACHER NOTES
-     - Questions, topics and unit weights are just below this note
-       (search for "QUESTION BANK"). Edit, save, re-upload.
+     - SYNC_URL (just below): paste your Google Apps Script web app URL so
+       student accounts and results go to your Google Sheet and the class
+       dashboard works. Setup steps are at the top of Code.gs.
+       Left empty, the app still works, but accounts and results stay in
+       each student's browser and you can't see them.
+     - Questions, topics and unit weights: search for "QUESTION BANK".
      - Study-plan "next step" choices: search for NEXT_STEPS.
-     - Accounts and results are stored in each student's browser
-       (localStorage) on that device only. Passwords keep classmates on a
-       shared computer out of each other's profiles; they are not real
-       security, and you can't see students' results from here.
+     - Class dashboard: "Teacher dashboard" link at the bottom of the
+       login screen (uses the TEACHER_PASSWORD you set in Code.gs).
      - Open the browser console to see warnings about any question that
        has a problem (bad answer letter, too few questions per topic...).
      ===================================================================== -->
 
 <script>
+/* ===================== CLASS SYNC =====================
+   Paste your Apps Script web app URL (ends in /exec) between the quotes. */
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbxQxHuj2iLyMdhQqE3VfaAl8YPXrC6GA4so1hq4XHicgCmv6Y8fuBzJFSsA818M4_rE/exec";
+
 /* =====================================================================
    QUESTION BANK  —  edit freely
    ---------------------------------------------------------------------
@@ -1318,11 +1324,10 @@ body {
   font: 400 1rem/1.55 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   min-height: 100vh;
 }
-h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif; letter-spacing: -0.01em; }
-h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif; letter-spacing: -0.01em; margin: 0; line-height: 1.15; }
 p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
-code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
@@ -1356,31 +1361,38 @@ code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas,
 .seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .field { display: grid; gap: .3rem; margin-bottom: .9rem; }
 .field label { font-weight: 700; font-size: .92rem; }
-.field input { min-height: 46px; padding: .5rem .75rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--line); background: var(--surface); }
+.field .help { font-size: .84rem; color: var(--muted); margin-top: -.1rem; }
+.field input { min-height: 46px; padding: .5rem .75rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--line); background: var(--surface); width: 100%; }
 .field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .form-msg { min-height: 1.4em; font-size: .92rem; color: var(--notyet); margin-bottom: .6rem; }
 .fine { font-size: .86rem; color: var(--muted); margin-top: 1rem; }
 .linkish { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: .9rem; }
+.loading { min-height: 100vh; display: grid; place-items: center; color: var(--muted); font-weight: 700; }
 
 /* ---------- app shell ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
 }
-.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar-inner { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.25rem; margin-right: auto; display: flex; align-items: center; gap: .55rem; }
 .brand i { display: grid; grid-template-columns: repeat(3, 7px); gap: 2px; }
 .brand i b { width: 7px; height: 7px; border-radius: 2px; }
 .tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: var(--radius-ctl); }
 .tabs button { border: 0; background: transparent; min-height: 38px; padding: 0 .9rem; border-radius: 8px; font-weight: 700; color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-.usermenu { position: relative; }
+.usermenu { position: relative; display: flex; align-items: center; gap: 6px; }
 .usermenu > button { min-height: 42px; }
 .menu { position: absolute; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; min-width: 240px; z-index: 30; }
 .menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: .65rem .75rem; border-radius: 8px; cursor: pointer; }
 .menu button:hover { background: var(--surface-2); }
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
-main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 64px; }
+.sync { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.sync.saved { color: var(--strong); }
+.sync.offline { color: var(--shaky); }
+.sync.error { color: var(--notyet); }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 64px; }
 .banner { background: var(--shaky-bg); border: 1px solid var(--shaky-edge); border-radius: 12px; padding: .7rem 1rem; margin-bottom: 1rem; }
 
 /* ---------- map ---------- */
@@ -1430,9 +1442,11 @@ main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 64px; }
 .how { margin-top: 2.4rem; color: var(--muted); font-size: .92rem; max-width: 70ch; }
 .how strong { color: var(--ink); }
 
-/* ---------- check dialog ---------- */
+/* ---------- dialogs ---------- */
 .overlay { position: fixed; inset: 0; background: rgba(9,15,28,.55); z-index: 50; display: grid; place-items: center; padding: 16px; }
 .sheet { width: 100%; max-width: 720px; max-height: calc(100vh - 32px); overflow: auto; background: var(--surface); border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+.sheet.wide { max-width: 920px; }
+.sheet.small { max-width: 460px; height: auto; }
 .sheet-head { position: sticky; top: 0; background: var(--surface); z-index: 2; display: flex; align-items: center; gap: .75rem; padding: 14px 18px; border-bottom: 1px solid var(--line); }
 .sheet-head .tnum { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.4rem; }
 .sheet-head .tname { font-weight: 700; line-height: 1.25; }
@@ -1492,9 +1506,9 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
 
 /* ---------- plan ---------- */
 .plan-head h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; }
-.plan-head p { color: var(--muted); margin-top: .3rem; max-width: 60ch; }
+.plan-head p { color: var(--muted); margin-top: .3rem; max-width: 64ch; }
 .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 1.3rem; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
 .card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: .8rem; }
 .meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: baseline; margin-bottom: .75rem; }
 .meter .name { font-weight: 700; font-size: .95rem; }
@@ -1506,7 +1520,7 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
 .section { margin-top: 2rem; }
 .section > h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: .3rem; }
 .section > p.lede { color: var(--muted); margin-bottom: 1rem; max-width: 64ch; }
-.rlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: r; }
+.rlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .ritem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .4rem .8rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .ritem.starred { border: 2px solid var(--accent); }
 .ritem .rank { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--muted); text-align: center; }
@@ -1531,11 +1545,54 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
 .copyrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 1.6rem; }
 .status { font-size: .92rem; color: var(--strong); font-weight: 700; }
 .manualcopy { width: 100%; min-height: 220px; margin-top: .8rem; font-family: "JetBrains Mono", monospace; font-size: .82rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); padding: .6rem; }
-.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: .6rem 1rem; border-radius: 10px; z-index: 60; font-weight: 700; max-width: calc(100vw - 32px); }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: .6rem 1rem; border-radius: 10px; z-index: 70; font-weight: 700; max-width: calc(100vw - 32px); }
+
+/* ---------- teacher dashboard ---------- */
+.dash-head { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
+.dash-head h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; }
+.dash-head p { color: var(--muted); margin-top: .3rem; }
+.dash-tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dash-tools input { min-height: 44px; padding: .4rem .75rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--line); background: var(--surface); width: 210px; max-width: 100%; }
+.hm-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px 8px 10px 0; }
+.hm { border-collapse: separate; border-spacing: 3px; font-size: .8rem; }
+.hm th, .hm td { padding: 0; text-align: center; }
+.hm thead th { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: .72rem; color: var(--muted); padding: 2px 0; min-width: 32px; }
+.hm thead tr.ug th { color: var(--ink); font-size: .78rem; text-align: left; white-space: nowrap; padding: 4px 4px 2px; border-bottom: 2px solid var(--ink); }
+.hm .name { position: sticky; left: 0; background: var(--surface); z-index: 1; text-align: left; padding: 0 10px 0 12px; min-width: 130px; }
+.hm .name button { background: none; border: 0; padding: .3rem 0; cursor: pointer; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.hm td.c { width: 32px; height: 30px; border-radius: 6px; font-weight: 800; font-size: .78rem; }
+.hm td.c.strong { background: var(--strong-bg); color: var(--strong); }
+.hm td.c.shaky { background: var(--shaky-bg); color: var(--shaky); }
+.hm td.c.notyet { background: var(--notyet-bg); color: var(--notyet); }
+.hm td.c.none { background: var(--surface-2); color: var(--line); }
+.hm td.c.blind { box-shadow: inset 0 0 0 2.5px var(--blind); }
+.hm td.m { color: var(--muted); padding: 0 10px; white-space: nowrap; text-align: left; font-size: .82rem; }
+.hm tfoot td.c { font-weight: 700; font-size: .72rem; color: var(--muted); background: none; }
+.hm-key { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: .7rem; font-size: .84rem; color: var(--muted); align-items: center; }
+.hm-key span { display: inline-flex; align-items: center; gap: .35rem; }
+.hm-key i { display: inline-grid; place-items: center; width: 22px; height: 20px; border-radius: 5px; font-style: normal; font-weight: 800; font-size: .72rem; }
+.tablewrap { overflow-x: auto; }
+.dtable { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.dtable th { text-align: left; font-size: .8rem; color: var(--muted); font-weight: 700; padding: .4rem .5rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dtable td { padding: .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dtable td.num, .dtable th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dtable .tid { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; white-space: nowrap; }
+.dtable code { background: var(--code-bg); padding: .05rem .3rem; border-radius: 5px; font-size: .88em; }
+.mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; margin-bottom: .9rem; }
+.mini span { border-radius: 8px; padding: 6px 4px; text-align: center; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: .85rem; border: 1.5px dashed var(--line); color: var(--muted); }
+.mini span.strong { background: var(--strong-bg); color: var(--strong); border: 1.5px solid var(--strong); }
+.mini span.shaky { background: var(--shaky-bg); color: var(--shaky); border: 1.5px solid var(--shaky-edge); }
+.mini span.notyet { background: var(--notyet-bg); color: var(--notyet); border: 1.5px solid var(--notyet); }
+.mini span.blind { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--blind); }
+.subhead { font-size: 1rem; font-weight: 800; margin: 1.3rem 0 .5rem; font-family: "Bricolage Grotesque", sans-serif; }
+.quote { background: var(--surface-2); border-radius: 10px; padding: .6rem .8rem; white-space: pre-wrap; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.inline-form input { min-height: 44px; padding: .4rem .7rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--line); background: var(--surface); }
 
 @media (max-width: 640px) {
   .overlay { padding: 0; place-items: stretch; }
-  .sheet { max-height: 100vh; height: 100%; border-radius: 0; }
+  .sheet { max-height: 100vh; max-height: 100dvh; height: 100%; border-radius: 0; }
+  .sheet.small { height: auto; border-radius: 18px; align-self: center; margin: 16px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .tile { min-height: 120px; padding: 10px; }
   .tile .num { font-size: 1.5rem; }
@@ -1551,6 +1608,8 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
   .ritem .stepsel { grid-column: 1 / -1; }
   .ritem select { width: 100%; }
   .actions .btn { flex: 1 1 auto; }
+  .dash-tools { margin-left: 0; width: 100%; }
+  .dash-tools input { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -1565,7 +1624,9 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
 (function () {
 "use strict";
 
-/* ================= icons ================= */
+const MODE = (typeof SYNC_URL === "string" && SYNC_URL.trim()) ? "remote" : "local";
+
+/* ================= icons and labels ================= */
 const ICON = {
   strong: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
   shaky: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 9c2-3 4-3 6 0s4 3 6 0"/></svg>',
@@ -1576,6 +1637,7 @@ const ICON = {
   starOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>'
 };
 const STATUS_LABEL = { strong: "Strong", shaky: "Shaky", notyet: "Not yet", none: "Not checked" };
+const STATUS_SYM = { strong: "✓", shaky: "~", notyet: "!", none: "" };
 const CONF = {
   teach:  { label: "I could teach it", sub: "I'd be comfortable explaining this to a classmate.", icon: "🎓" },
   mostly: { label: "Mostly", sub: "I get the main idea, with a few gaps.", icon: "👍" },
@@ -1589,10 +1651,12 @@ const MISS_TAGS = [
   { id: "guess", label: "Guessed" }
 ];
 const SKILLS = ["Concept", "Tracing", "Writing code", "Finding errors", "Scenario"];
+const NAME_RE = /^[a-z][a-z'-]{1,29}[0-9]?$/;
+const NAME_HELP = "First initial + last name, all one word (Jane Smith → jsmith).";
 
 /* ================= helpers ================= */
 const $ = (s, el) => (el || document).querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const inline = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 function dedent(s) {
   const lines = String(s).replace(/\t/g, "    ").split("\n");
@@ -1603,11 +1667,22 @@ function dedent(s) {
 }
 function strHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
 const pct = x => Math.round(x * 100) + "%";
 const topicById = id => TOPICS.find(t => t.id === id);
+const cleanName = s => String(s || "").trim().toLowerCase().replace(/\s+/g, "");
+const fmtPts = p => (p % 1 ? (Math.floor(p) ? Math.floor(p) + "½" : "½") : String(p));
+function fmtDate(ts) { if (!ts) return "never"; const d = new Date(ts); return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); }
+function ago(ts) {
+  if (!ts) return "never";
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return "just now"; if (m < 60) return m + " min ago";
+  const h = Math.round(m / 60); if (h < 24) return h + " hr ago";
+  const d = Math.round(h / 24); return d === 1 ? "yesterday" : d + " days ago";
+}
 function toast(msg) {
   const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
 }
 
 /* ================= question bank prep + teacher validation ================= */
@@ -1615,6 +1690,7 @@ const BANK = QUESTIONS.map(q => {
   const id = q.topic + "-" + strHash(q.prompt + "|" + (q.code || ""));
   return Object.assign({}, q, { id, answerIndex: String(q.answer || "A").trim().toUpperCase().charCodeAt(0) - 65 });
 });
+const BANK_BY_ID = Object.fromEntries(BANK.map(q => [q.id, q]));
 (function validateBank() {
   const warn = [];
   const plain = s => String(s).replace(/`/g, "");
@@ -1638,10 +1714,30 @@ const BANK = QUESTIONS.map(q => {
     if (!qs.some(q => q.type === "applied")) warn.push(`Topic ${t.id}: no applied question (a second concept question will be used).`);
   });
   if (warn.length) console.warn("Midterm Map question bank:\n- " + warn.join("\n- "));
-  else console.info(`Midterm Map: ${BANK.length} questions across ${TOPICS.length} topics look good.`);
+  else console.info(`Midterm Map: ${BANK.length} questions across ${TOPICS.length} topics look good. Sync: ${MODE === "remote" ? "on" : "off (SYNC_URL is empty)"}.`);
 })();
 
-/* ================= storage ================= */
+/* ================= state ================= */
+let user = null;          // { key, display, token, data }
+let view = "map";
+let check = null;
+let menuOpen = false;
+let teacher = null;       // { pw, data, loadedAt, filter, showAllTopics }
+let syncState = MODE === "remote" ? "saved" : "local";
+
+function blankPlan() { return { steps: {}, stars: [], pattern: "", next48: "" }; }
+function blankData() { return { created: Date.now(), checks: [], plan: blankPlan() }; }
+function normalizeData(d) {
+  const out = blankData();
+  if (d) {
+    out.checks = (Array.isArray(d.checks) ? d.checks : []).filter(c => c && c.topic && Array.isArray(c.items)).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    out.plan = Object.assign(blankPlan(), d.plan || {});
+    if (d.created) out.created = d.created;
+  }
+  return out;
+}
+
+/* ================= local-only storage (when SYNC_URL is empty) ================= */
 const STORE_KEY = "apcsaMidtermMap.v1";
 const SESSION_KEY = "apcsaMidtermMap.session";
 let storageOK = true;
@@ -1657,7 +1753,6 @@ function writeStore(s) {
 }
 function sessionGet() { try { return sessionStorage.getItem(SESSION_KEY); } catch (e) { return null; } }
 function sessionSet(v) { try { v ? sessionStorage.setItem(SESSION_KEY, v) : sessionStorage.removeItem(SESSION_KEY); } catch (e) {} }
-
 async function hashPw(salt, pw) {
   const text = salt + ":" + pw;
   try {
@@ -1673,88 +1768,207 @@ function newSalt() {
   try { const a = new Uint8Array(12); crypto.getRandomValues(a); return Array.from(a).map(b => b.toString(16).padStart(2, "0")).join(""); }
   catch (e) { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
 }
-function blankData() { return { created: Date.now(), checks: [], seen: {}, plan: { steps: {}, stars: [], pattern: "", next48: "" } }; }
 
-/* ================= state ================= */
-let user = null;       // { key, display, data }
-let view = "map";
-let check = null;      // active check-in state
-let menuOpen = false;
+/* ================= class sync (when SYNC_URL is set) ================= */
+const SYNC_KEY = "apcsaMidtermMap.sync";
+let syncMem = {};
+function sLoad() {
+  try { const o = JSON.parse(localStorage.getItem(SYNC_KEY) || "null"); return o && typeof o === "object" ? o : {}; }
+  catch (e) { return syncMem; }
+}
+function sSave(o) { syncMem = o; try { localStorage.setItem(SYNC_KEY, JSON.stringify(o)); } catch (e) {} }
 
-function saveUser() {
+async function api(action, payload) {
+  let res;
+  try {
+    res = await fetch(SYNC_URL.trim(), {
+      method: "POST", redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ action }, payload || {}))
+    });
+  } catch (e) { const err = new Error("network"); err.network = true; throw err; }
+  let json = null;
+  try { json = await res.json(); } catch (e) {}
+  if (!json || typeof json !== "object") {
+    console.error("Midterm Map: the sync URL didn't return data. Check SYNC_URL, and that the web app is deployed with access set to \"Anyone\".");
+    const err = new Error("bad response"); err.network = true; throw err;
+  }
+  return json;
+}
+
+function outbox() { const st = sLoad(); return (st.outbox && user && st.outbox[user.key]) || []; }
+function cacheUser() {
+  if (MODE !== "remote" || !user) return;
+  const st = sLoad(); st.cache = st.cache || {}; st.cache[user.key] = user.data; sSave(st);
+}
+function enqueue(op) {
+  op.opId = uid();
+  const st = sLoad(); st.outbox = st.outbox || {};
+  let box = st.outbox[user.key] || [];
+  if (op.action === "savePlan") box = box.filter(o => o.action !== "savePlan");
+  box.push(op); st.outbox[user.key] = box;
+  st.cache = st.cache || {}; st.cache[user.key] = user.data;
+  sSave(st);
+  flush();
+}
+let flushing = false, retryTimer = null;
+async function flush() {
+  if (MODE !== "remote" || !user || flushing) return;
+  if (!outbox().length) { setSync("saved"); return; }
+  flushing = true; setSync("saving");
+  const me = user.key, token = user.token;
+  try {
+    for (;;) {
+      if (!user || user.key !== me) return;
+      const box = outbox(); if (!box.length) break;
+      const op = box[0];
+      const body = { username: me, token };
+      if (op.action === "saveCheck") body.check = op.check; else body.plan = op.plan;
+      const res = await api(op.action, body);
+      if (!res.ok && res.code === "auth") { setSync("error"); sessionExpired(); return; }
+      const st = sLoad();
+      st.outbox[me] = (st.outbox[me] || []).filter(o => o.opId !== op.opId);
+      sSave(st);
+      if (!res.ok) { console.warn("Midterm Map: the server didn't accept a result:", res.error); toast(res.error || "A result couldn't be saved."); }
+    }
+    setSync("saved");
+  } catch (e) {
+    setSync("offline");
+    clearTimeout(retryTimer); retryTimer = setTimeout(flush, 20000);
+  } finally {
+    flushing = false;
+    if (user && user.key === me && outbox().length && syncState === "saved") setTimeout(flush, 0);
+  }
+}
+window.addEventListener("online", () => flush());
+function setSync(s) {
+  syncState = s;
+  const b = $("#syncBadge"); if (!b) return;
+  const n = outbox().length;
+  const text = { saved: "Saved", saving: "Saving…", offline: `Offline: ${n} waiting`, error: "Not saved", local: "On this device" }[s];
+  b.className = "sync " + s; b.textContent = text;
+  b.title = s === "offline" ? "You're offline or the class server can't be reached. Your results are kept on this device and will send automatically." : s === "local" ? "Results are saved in this browser only." : "";
+}
+function sessionExpired() {
+  const st = sLoad(); st.session = null; if (st.cache && user) delete st.cache[user.key]; sSave(st);
+  user = null; check = null; closeOverlays();
+  authMode = "login";
+  renderAuth("Your login expired. Log in again and any unsent results will finish sending.");
+}
+function mergeServerData(server, box) {
+  const d = normalizeData(server || {});
+  const ids = new Set(d.checks.map(c => c.id));
+  box.filter(o => o.action === "saveCheck" && o.check && !ids.has(o.check.id)).forEach(o => d.checks.push(o.check));
+  const pendingPlan = box.filter(o => o.action === "savePlan").pop();
+  if (pendingPlan) d.plan = Object.assign(blankPlan(), pendingPlan.plan);
+  return d;
+}
+function startRemoteSession(username, token, serverData, keepView) {
+  const st = sLoad();
+  st.session = { username, token };
+  const box = (st.outbox && st.outbox[username]) || [];
+  const data = mergeServerData(serverData, box);
+  st.cache = st.cache || {}; st.cache[username] = data; sSave(st);
+  user = { key: username, display: username, token, data };
+  if (!keepView) view = "map";
+  render();
+  flush();
+}
+
+/* ================= saving (both modes) ================= */
+function saveLocalUser() {
   const s = readStore();
   if (!s.users[user.key]) return;
   s.users[user.key].data = user.data;
   writeStore(s);
 }
+function persistCheck(rec) {
+  user.data.checks.push(rec);
+  if (MODE === "remote") enqueue({ action: "saveCheck", check: rec }); else saveLocalUser();
+}
+function persistPlan() {
+  if (MODE === "remote") enqueue({ action: "savePlan", plan: user.data.plan }); else saveLocalUser();
+}
 
 /* ================= scoring ================= */
-function latestCheck(topicId) {
-  const cs = user.data.checks.filter(c => c.topic === topicId);
-  return cs.length ? cs[cs.length - 1] : null;
-}
 function itemPoints(it) { return it.correct ? (it.hint ? 0.5 : 1) : 0; }
-function topicState(topicId) {
-  const c = latestCheck(topicId);
-  const count = user.data.checks.filter(x => x.topic === topicId).length;
-  if (!c) return { status: "none", pct: null, blind: false, count, check: null };
+function topicState(topicId, checks) {
+  checks = checks || user.data.checks;
+  const cs = checks.filter(c => c.topic === topicId);
+  const c = cs.length ? cs[cs.length - 1] : null;
+  if (!c || !c.items.length) return { status: "none", pct: null, blind: false, count: cs.length, check: null };
   const p = c.items.reduce((a, it) => a + itemPoints(it), 0) / c.items.length;
   const misses = c.items.filter(it => !it.correct).length;
   const status = p >= 0.75 ? "strong" : p >= 0.5 ? "shaky" : "notyet";
   const blind = (c.conf === "teach" && misses >= 1) || (c.conf === "mostly" && misses === c.items.length);
-  return { status, pct: p, blind, count, check: c };
+  return { status, pct: p, blind, count: cs.length, check: c };
+}
+function seenCounts() {
+  const s = {};
+  user.data.checks.forEach(c => c.items.forEach(it => { s[it.qid] = (s[it.qid] || 0) + 1; }));
+  return s;
 }
 
-/* ================= rendering: auth ================= */
+/* ================= top-level render ================= */
 function render() {
+  if (teacher) return renderTeacher();
   if (!user) return renderAuth();
   renderApp();
 }
+function closeOverlays() { document.querySelectorAll(".overlay").forEach(o => o.remove()); document.body.style.overflow = ""; }
 
+/* ================= auth screens ================= */
 let authMode = "login";
-function renderAuth(msg) {
-  const app = $("#app");
+function authShell(inner) {
   const colors = ["strong", "shaky", "notyet", "none", "strong", "strong", "shaky", "strong", "none", "notyet", "strong", "shaky"];
-  app.innerHTML = `
-  <div class="auth"><div class="auth-card">
+  return `<div class="auth"><div class="auth-card">
     <div class="auth-mark">
       <div class="tiles" aria-hidden="true">${colors.map(c => `<span style="background:var(--${c === "none" ? "line" : c === "shaky" ? "shaky-edge" : c})"></span>`).join("")}</div>
       <h1>Midterm Map</h1>
       <p class="sub">AP Computer Science A, Units 1 and 2. Check each topic, find your blind spots, and leave with a plan.</p>
     </div>
-    <div class="panel">
+    <div class="panel">${inner}</div>
+  </div></div>`;
+}
+function renderAuth(msg) {
+  closeOverlays();
+  const create = authMode === "create";
+  $("#app").innerHTML = authShell(`
       <div class="seg" role="tablist" aria-label="Account">
-        <button role="tab" id="tabLogin" aria-selected="${authMode === "login"}">Log in</button>
-        <button role="tab" id="tabCreate" aria-selected="${authMode === "create"}">Create account</button>
+        <button role="tab" id="tabLogin" aria-selected="${!create}">Log in</button>
+        <button role="tab" id="tabCreate" aria-selected="${create}">Create account</button>
       </div>
       <form id="authForm" novalidate>
         <div class="field"><label for="un">Username</label>
-          <input id="un" name="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required></div>
+          ${create ? `<span class="help" id="unHelp">${esc(NAME_HELP)} If it's taken, add a 2.</span>` : ""}
+          <input id="un" name="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="31" placeholder="jsmith" ${create ? 'aria-describedby="unHelp"' : ""} required></div>
         <div class="field"><label for="pw">Password</label>
-          <input id="pw" name="pw" type="password" autocomplete="${authMode === "login" ? "current-password" : "new-password"}" required></div>
-        ${authMode === "create" ? `<div class="field"><label for="pw2">Confirm password</label>
+          <input id="pw" name="pw" type="password" autocomplete="${create ? "new-password" : "current-password"}" required></div>
+        ${create ? `<div class="field"><label for="pw2">Confirm password</label>
           <input id="pw2" name="pw2" type="password" autocomplete="new-password" required></div>` : ""}
         <p class="form-msg" id="authMsg" role="alert">${msg ? esc(msg) : ""}</p>
-        <button class="btn primary" type="submit" style="width:100%">${authMode === "login" ? "Log in" : "Create account"}</button>
+        <button class="btn primary" type="submit" id="authSubmit" style="width:100%">${create ? "Create account" : "Log in"}</button>
       </form>
-      ${authMode === "login" ? `<p class="fine"><button class="linkish" id="forgot" type="button">Forgot your password?</button></p>
-      <div id="forgotBox" hidden class="fine">
-        <p>Passwords can't be recovered. If it's your profile, you can delete it from this device and start over. Type the username to confirm.</p>
-        <div class="field" style="margin-top:.6rem"><label for="delun">Username to delete</label><input id="delun" autocapitalize="none" spellcheck="false"></div>
-        <button class="btn danger" id="delBtn" type="button">Delete this profile</button>
-      </div>` : ""}
-      <p class="fine">Your account and results are saved only in this browser on this device. Use the same device and browser each time, or download a backup from the menu after you log in.</p>
-      ${storageOK ? "" : `<p class="fine" style="color:var(--notyet)">This browser is blocking saved data (private browsing?). You can still practice, but nothing will be kept after you close the page.</p>`}
-    </div>
-  </div></div>`;
+      ${MODE === "remote"
+        ? `<p class="fine">${create ? "Your results go to your teacher, and you can log in from any device." : "Forgot your password? Ask your teacher to reset it."}</p>`
+        : `${!create ? `<p class="fine"><button class="linkish" id="forgot" type="button">Forgot your password?</button></p>
+          <div id="forgotBox" hidden class="fine">
+            <p>Passwords can't be recovered. If it's your profile, you can delete it from this device and start over. Type the username to confirm.</p>
+            <div class="field" style="margin-top:.6rem"><label for="delun">Username to delete</label><input id="delun" autocapitalize="none" spellcheck="false"></div>
+            <button class="btn danger" id="delBtn" type="button">Delete this profile</button>
+          </div>` : ""}
+          <p class="fine">Your account and results are saved only in this browser on this device.</p>
+          ${storageOK ? "" : `<p class="fine" style="color:var(--notyet)">This browser is blocking saved data (private browsing?). You can still practice, but nothing will be kept after you close the page.</p>`}`}
+      <p class="fine"><button class="linkish" id="teacherLink" type="button">Teacher dashboard</button></p>`);
   $("#tabLogin").onclick = () => { authMode = "login"; renderAuth(); };
   $("#tabCreate").onclick = () => { authMode = "create"; renderAuth(); };
   $("#authForm").onsubmit = onAuthSubmit;
+  $("#teacherLink").onclick = () => renderTeacherLogin();
   const f = $("#forgot");
   if (f) f.onclick = () => { $("#forgotBox").hidden = !$("#forgotBox").hidden; };
   const d = $("#delBtn");
   if (d) d.onclick = () => {
-    const key = ($("#delun").value || "").trim().toLowerCase();
+    const key = cleanName($("#delun").value);
     const s = readStore();
     if (!key || !s.users[key]) { $("#authMsg").textContent = "No profile with that username on this device."; return; }
     delete s.users[key]; writeStore(s);
@@ -1766,41 +1980,66 @@ function renderAuth(msg) {
 
 async function onAuthSubmit(e) {
   e.preventDefault();
-  const msg = $("#authMsg");
-  const display = $("#un").value.trim();
-  const key = display.toLowerCase();
+  const msg = $("#authMsg"), btn = $("#authSubmit");
+  const key = cleanName($("#un").value);
   const pw = $("#pw").value;
-  if (!/^[a-z0-9._-]{3,24}$/.test(key)) { msg.textContent = "Use 3–24 letters, numbers, dots, dashes or underscores for your username."; return; }
-  const s = readStore();
-  if (authMode === "create") {
+  const create = authMode === "create";
+  if (!NAME_RE.test(key)) { msg.textContent = "Use your username: " + NAME_HELP; return; }
+  if (create) {
     if (pw.length < 4) { msg.textContent = "Use a password with at least 4 characters."; return; }
     if (pw !== $("#pw2").value) { msg.textContent = "The two passwords don't match."; return; }
-    if (s.users[key]) { msg.textContent = "That username is already taken on this device. Log in, or pick another name."; return; }
+  } else if (!pw) { msg.textContent = "Enter your password."; return; }
+
+  if (MODE === "remote") {
+    btn.disabled = true; btn.textContent = create ? "Creating account…" : "Logging in…"; msg.textContent = "";
+    try {
+      const res = await api(create ? "register" : "login", { username: key, password: pw });
+      if (!res.ok) { msg.textContent = res.error || "That didn't work. Try again."; btn.disabled = false; btn.textContent = create ? "Create account" : "Log in"; return; }
+      startRemoteSession(res.username, res.token, res.data);
+    } catch (err) {
+      msg.textContent = "Can't reach the class server. Check your internet connection and try again.";
+      btn.disabled = false; btn.textContent = create ? "Create account" : "Log in";
+    }
+    return;
+  }
+
+  const s = readStore();
+  if (create) {
+    if (s.users[key]) { msg.textContent = "That username is already taken on this device. Log in, or add a 2 to the end."; return; }
     const salt = newSalt();
-    s.users[key] = { display, salt, hash: await hashPw(salt, pw), data: blankData() };
+    s.users[key] = { display: key, salt, hash: await hashPw(salt, pw), data: blankData() };
     writeStore(s);
-    login(key, s.users[key]);
+    loginLocal(key, s.users[key]);
   } else {
     const rec = s.users[key];
     if (!rec) { msg.textContent = "No account with that username on this device. Check the spelling, or create an account."; return; }
     if (await hashPw(rec.salt, pw) !== rec.hash) { msg.textContent = "That password doesn't match this username."; return; }
-    login(key, rec);
+    loginLocal(key, rec);
   }
 }
-function login(key, rec) {
-  const data = Object.assign(blankData(), rec.data || {});
-  data.plan = Object.assign(blankData().plan, data.plan || {});
-  user = { key, display: rec.display || key, data };
+function loginLocal(key, rec) {
+  user = { key, display: rec.display || key, data: normalizeData(rec.data) };
   sessionSet(key);
   view = "map";
   render();
 }
-function logout() { user = null; check = null; sessionSet(null); authMode = "login"; menuOpen = false; render(); }
+function logout() {
+  const doIt = () => {
+    if (MODE === "remote") {
+      const st = sLoad(); st.session = null; if (st.cache) delete st.cache[user.key]; sSave(st);
+    } else sessionSet(null);
+    user = null; check = null; menuOpen = false; authMode = "login"; syncState = MODE === "remote" ? "saved" : "local";
+    render();
+  };
+  const n = MODE === "remote" && user ? outbox().length : 0;
+  if (n) showConfirm(`${n} result${n === 1 ? " hasn't" : "s haven't"} reached your teacher yet because you're offline. ${n === 1 ? "It" : "They"}'ll send the next time you log in on this device. Log out anyway?`, "Log out", doIt);
+  else doIt();
+}
 
-/* ================= rendering: app shell ================= */
+/* ================= app shell ================= */
 function renderApp() {
-  const app = $("#app");
-  app.innerHTML = `
+  const remote = MODE === "remote";
+  $("#app").innerHTML = `
   <header class="topbar"><div class="topbar-inner">
     <div class="brand"><i aria-hidden="true"><b style="background:var(--strong)"></b><b style="background:var(--shaky-edge)"></b><b style="background:var(--strong)"></b><b style="background:var(--notyet)"></b><b style="background:var(--strong)"></b><b style="background:var(--line)"></b></i>Midterm Map</div>
     <nav class="tabs" role="tablist" aria-label="Views">
@@ -1808,27 +2047,34 @@ function renderApp() {
       <button role="tab" id="vPlan" aria-selected="${view === "plan"}">Study plan</button>
     </nav>
     <div class="usermenu">
+      <span id="syncBadge" class="sync" role="status"></span>
       <button class="btn quiet" id="userBtn" aria-haspopup="true" aria-expanded="${menuOpen}">${esc(user.display)} ▾</button>
       <div class="menu" id="menu" ${menuOpen ? "" : "hidden"}>
+        ${remote ? `<button id="mPw">Change my password</button>` : `
         <button id="mBackup">Download a backup of my progress</button>
         <button id="mRestore">Restore from a backup file</button>
+        <button id="mReset">Clear all my results</button>`}
         <hr>
-        <button id="mReset">Clear all my results</button>
         <button id="mLogout">Log out</button>
       </div>
     </div>
   </div></header>
   <main id="main">
-    ${storageOK ? "" : `<p class="banner">This browser is blocking saved data, so your results will be lost when you close the page. Try a regular (not private) window.</p>`}
+    ${!remote && !storageOK ? `<p class="banner">This browser is blocking saved data, so your results will be lost when you close the page. Try a regular (not private) window.</p>` : ""}
     <div id="view"></div>
   </main>`;
+  setSync(syncState);
   $("#vMap").onclick = () => { view = "map"; menuOpen = false; renderApp(); };
   $("#vPlan").onclick = () => { view = "plan"; menuOpen = false; renderApp(); };
   $("#userBtn").onclick = (e) => { e.stopPropagation(); menuOpen = !menuOpen; $("#menu").hidden = !menuOpen; $("#userBtn").setAttribute("aria-expanded", menuOpen); };
-  $("#mLogout").onclick = logout;
-  $("#mBackup").onclick = downloadBackup;
-  $("#mRestore").onclick = () => { menuOpen = false; $("#menu").hidden = true; $("#restoreFile").click(); };
-  $("#mReset").onclick = () => { menuOpen = false; $("#menu").hidden = true; confirmReset(); };
+  const hideMenu = () => { menuOpen = false; $("#menu").hidden = true; };
+  $("#mLogout").onclick = () => { hideMenu(); logout(); };
+  if (remote) $("#mPw").onclick = () => { hideMenu(); changePasswordDialog(); };
+  else {
+    $("#mBackup").onclick = () => { hideMenu(); downloadBackup(); };
+    $("#mRestore").onclick = () => { hideMenu(); $("#restoreFile").click(); };
+    $("#mReset").onclick = () => { hideMenu(); confirmReset(); };
+  }
   if (view === "map") renderMap(); else renderPlan();
   if (check) renderCheck();
 }
@@ -1844,8 +2090,7 @@ function renderMap() {
   const counts = { strong: 0, shaky: 0, notyet: 0, none: 0, blind: 0 };
   TOPICS.forEach(t => { counts[states[t.id].status]++; if (states[t.id].blind) counts.blind++; });
   const checked = TOPICS.length - counts.none;
-  const v = $("#view");
-  v.innerHTML = `
+  $("#view").innerHTML = `
   <div class="map-head">
     <div>
       <h1>${checked === 0 ? `Welcome, ${esc(user.display)}` : `${checked} of ${TOPICS.length} topics checked`}</h1>
@@ -1869,7 +2114,7 @@ function renderMap() {
     </section>`;
   }).join("")}
   <p class="how"><strong>How tiles are colored.</strong> Each check has two questions worth 1 point each, or ½ point if you used the hint. 75% or more is Strong, 50% is Shaky, below that is Not yet. A <strong>blind spot</strong> means you said "I could teach it" and missed a question, or said "Mostly" and missed both. Those are the topics most worth a second look.</p>`;
-  v.querySelectorAll(".tile").forEach(b => b.onclick = () => startCheck(b.dataset.topic));
+  document.querySelectorAll("#view .tile").forEach(b => b.onclick = () => startCheck(b.dataset.topic));
 }
 function tileHTML(t, s) {
   const label = `${t.id} ${t.title}. ${STATUS_LABEL[s.status]}${s.pct != null ? ", " + pct(s.pct) : ""}${s.blind ? ". Blind spot" : ""}. ${s.count} check${s.count === 1 ? "" : "s"}.`;
@@ -1882,49 +2127,48 @@ function tileHTML(t, s) {
 }
 
 /* ================= check flow ================= */
-function pickQuestion(topicId, type, exclude) {
+function pickQuestion(topicId, type, exclude, seen) {
   let pool = BANK.filter(q => q.topic === topicId && q.type === type && q.id !== exclude);
   if (!pool.length) pool = BANK.filter(q => q.topic === topicId && q.id !== exclude);
   if (!pool.length) return null;
-  const seen = user.data.seen;
   const min = Math.min(...pool.map(q => seen[q.id] || 0));
   const fresh = pool.filter(q => (seen[q.id] || 0) === min);
   return fresh[Math.floor(Math.random() * fresh.length)];
 }
+let lastFocus = null;
 function startCheck(topicId) {
-  const q1 = pickQuestion(topicId, "concept");
-  const q2 = q1 ? pickQuestion(topicId, "applied", q1.id) : null;
+  const seen = seenCounts();
+  const q1 = pickQuestion(topicId, "concept", null, seen);
+  const q2 = q1 ? pickQuestion(topicId, "applied", q1.id, seen) : null;
   const qs = [q1, q2].filter(Boolean);
   if (!qs.length) { toast("This topic doesn't have any questions yet."); return; }
   check = {
     topic: topicId, step: 0, conf: null, leaveArmed: false,
     qs: qs.map(q => ({ q, order: shuffle(q.choices.map((_, i) => i)), picked: null, hint: false, tag: null }))
   };
-  lastFocus = document.activeElement;
+  if (!$(".overlay.check")) lastFocus = document.activeElement;
   renderCheck();
 }
-let lastFocus = null;
 function closeCheck() {
   check = null;
-  const o = $(".overlay"); if (o) o.remove();
+  const o = $(".overlay.check"); if (o) o.remove();
   document.body.style.overflow = "";
   renderApp();
   if (lastFocus && lastFocus.dataset && lastFocus.dataset.topic) {
     const b = document.querySelector(`.tile[data-topic="${CSS.escape(lastFocus.dataset.topic)}"]`); if (b) b.focus();
   }
 }
-
 function renderCheck() {
-  let o = $(".overlay");
+  let o = $(".overlay.check");
   if (!o) {
-    o = document.createElement("div"); o.className = "overlay";
+    o = document.createElement("div"); o.className = "overlay check";
     o.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>`;
     document.body.appendChild(o);
     document.body.style.overflow = "hidden";
     o.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); requestClose(); } trapTab(e, o); });
   }
   const t = topicById(check.topic);
-  const total = check.qs.length + 2; // confidence + questions + summary
+  const total = check.qs.length + 2;
   const sheet = $(".sheet", o);
   const stepName = check.step === 0 ? "Confidence" : check.step <= check.qs.length ? `Question ${check.step} of ${check.qs.length}` : "Result";
   const inProgress = check.step > 0 && check.step <= check.qs.length;
@@ -1938,7 +2182,7 @@ function renderCheck() {
     <div class="sheet-body" id="sheetBody"></div>`;
   $("#closeBtn").onclick = requestClose;
   const body = $("#sheetBody", sheet);
-  if (check.step === 0) renderConfidence(body, t);
+  if (check.step === 0) renderConfidence(body);
   else if (inProgress) renderQuestion(body, check.qs[check.step - 1]);
   else renderSummary(body, t);
   sheet.scrollTop = 0;
@@ -1956,8 +2200,9 @@ function trapTab(e, root) {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
+function focusStep() { setTimeout(() => { const h = $("#stepFocus"); if (h) h.focus(); }, 0); }
 
-function renderConfidence(body, t) {
+function renderConfidence(body) {
   body.innerHTML = `
     <h3 tabindex="-1" id="stepFocus">How well do you know this topic right now?</h3>
     <div class="conf">${Object.entries(CONF).map(([k, c]) => `
@@ -1967,11 +2212,7 @@ function renderConfidence(body, t) {
   body.querySelectorAll("[data-conf]").forEach(b => b.onclick = () => { check.conf = b.dataset.conf; check.step = 1; check.leaveArmed = false; renderCheck(); focusStep(); });
   focusStep();
 }
-function focusStep() { setTimeout(() => { const h = $("#stepFocus"); if (h) h.focus(); }, 0); }
-
-function choiceHTML(text) {
-  return text.includes("\n") ? `<pre>${esc(text)}</pre>` : `<span>${inline(text)}</span>`;
-}
+function choiceHTML(text) { return text.includes("\n") ? `<pre>${esc(text)}</pre>` : `<span>${inline(text)}</span>`; }
 function renderQuestion(body, item) {
   const q = item.q;
   const answered = item.picked !== null;
@@ -2010,7 +2251,6 @@ function renderQuestion(body, item) {
       ${!correct && !item.tag ? `<p class="fine" style="text-align:right" id="tagNote">Pick a reason to continue.</p>` : ""}` : ""}`;
   body.querySelectorAll(".choice").forEach(b => b.onclick = () => {
     item.picked = +b.dataset.ci; check.leaveArmed = false;
-    user.data.seen[q.id] = (user.data.seen[q.id] || 0) + 1;
     renderCheck();
     setTimeout(() => { const fb = $(".feedback"); if (fb) fb.scrollIntoView({ block: "nearest", behavior: "smooth" }); const n = $("#nextBtn"); if (n && !n.disabled) n.focus(); else { const tg = $(".tags button"); if (tg) tg.focus(); } }, 0);
   });
@@ -2019,7 +2259,7 @@ function renderQuestion(body, item) {
   body.querySelectorAll("[data-tag]").forEach(b => b.onclick = () => {
     item.tag = b.dataset.tag;
     body.querySelectorAll("[data-tag]").forEach(x => x.setAttribute("aria-pressed", x === b));
-    const n = $("#nextBtn"); n.disabled = false; const note = $("#tagNote"); if (note) note.remove();
+    $("#nextBtn").disabled = false; const note = $("#tagNote"); if (note) note.remove();
   });
   const nb = $("#nextBtn");
   if (nb) nb.onclick = () => {
@@ -2030,12 +2270,21 @@ function renderQuestion(body, item) {
   if (!answered) focusStep();
 }
 function finishCheck() {
-  const rec = {
-    topic: check.topic, ts: Date.now(), conf: check.conf,
-    items: check.qs.map(it => ({ qid: it.q.id, type: it.q.type, skill: it.q.skill, correct: it.picked === it.q.answerIndex, hint: it.hint, tag: it.picked === it.q.answerIndex ? null : it.tag }))
-  };
-  user.data.checks.push(rec);
-  saveUser();
+  const t = topicById(check.topic);
+  const items = check.qs.map(it => {
+    const ok = it.picked === it.q.answerIndex;
+    return { qid: it.q.id, type: it.q.type, skill: it.q.skill, correct: ok, hint: it.hint, tag: ok ? null : it.tag };
+  });
+  const rec = { id: uid(), topic: check.topic, ts: Date.now(), conf: check.conf, items };
+  const pts = items.reduce((a, it) => a + itemPoints(it), 0);
+  const p = pts / items.length, misses = items.filter(i => !i.correct).length;
+  // extra fields make the Google Sheet readable; the app recomputes everything from items
+  Object.assign(rec, {
+    topicTitle: t.title, points: pts, pct: p,
+    status: STATUS_LABEL[p >= 0.75 ? "strong" : p >= 0.5 ? "shaky" : "notyet"],
+    blind: (check.conf === "teach" && misses >= 1) || (check.conf === "mostly" && misses === items.length)
+  });
+  persistCheck(rec);
 }
 function renderSummary(body, t) {
   const s = topicState(t.id);
@@ -2047,32 +2296,28 @@ function renderSummary(body, t) {
     const bp = before.items.reduce((a, it) => a + itemPoints(it), 0);
     compare = bp === pts ? "Same score as your last check." : pts > bp ? `Up from ${fmtPts(bp)} last time.` : `Down from ${fmtPts(bp)} last time.`;
   }
+  const saveNote = MODE === "remote" ? "Your result is sent to your teacher automatically." : (storageOK ? "Saved to your profile on this device." : "Not saved: this browser is blocking storage.");
   body.innerHTML = `
     <div class="result-tile ${s.status}" tabindex="-1" id="stepFocus">
       <span class="num">${esc(t.id)}</span>
       <div><div class="lbl">${STATUS_LABEL[s.status]}</div><div class="sc">${fmtPts(pts)} of ${s.check.items.length} points (${pct(s.pct)}). ${esc(compare)}</div></div>
     </div>
     ${s.blind ? `<div class="callout"><b>Blind spot.</b> You rated yourself "${esc(CONF[s.check.conf].label)}" but missed ${s.check.items.filter(i => !i.correct).length === 1 ? "a question" : "both questions"}. This topic moves to the top of your study plan.</div>` : ""}
-    <ul class="recap">${s.check.items.map((it, i) => `<li><span class="r" style="color:var(${it.correct ? "--strong" : "--notyet"})">${it.correct ? (it.hint ? "½ point" : "1 point") : "0 points"}</span><span>Question ${i + 1} (${esc(it.type === "concept" ? "concept" : it.skill.toLowerCase())})${it.tag ? `: you tagged it "${esc(MISS_TAGS.find(m => m.id === it.tag).label.toLowerCase())}"` : it.hint && it.correct ? ", used the hint" : ""}</span></li>`).join("")}</ul>
-    <p class="fine">You rated yourself "${esc(CONF[s.check.conf].label)}." ${storageOK ? "Saved to your profile on this device." : "Not saved: this browser is blocking storage."}</p>
+    <ul class="recap">${s.check.items.map((it, i) => `<li><span class="r" style="color:var(${it.correct ? "--strong" : "--notyet"})">${it.correct ? (it.hint ? "½ point" : "1 point") : "0 points"}</span><span>Question ${i + 1} (${esc(it.type === "concept" ? "concept" : it.skill.toLowerCase())})${it.tag ? `: you tagged it "${esc(tagLabel(it.tag).toLowerCase())}"` : it.hint && it.correct ? ", used the hint" : ""}</span></li>`).join("")}</ul>
+    <p class="fine">You rated yourself "${esc(CONF[s.check.conf].label)}." ${saveNote}</p>
     <div class="actions">
       <button class="btn" id="againBtn">Check again with new questions</button>
       <button class="btn primary" id="doneBtn">Back to the map</button>
     </div>`;
   $("#doneBtn").onclick = closeCheck;
   $("#againBtn").onclick = () => { const id = check.topic; check = null; startCheck(id); };
-  renderApp.skipCheck = true;
-  refreshBackground();
-}
-function refreshBackground() {
-  // redraw the view under the overlay so the tile color updates live
   if (view === "map") renderMap(); else renderPlan();
 }
-const fmtPts = p => (p % 1 ? (Math.floor(p) ? Math.floor(p) + "½" : "½") : String(p));
+const tagLabel = id => (MISS_TAGS.find(m => m.id === id) || { label: id }).label;
 
 /* ================= study plan ================= */
-function aggregate() {
-  const states = TOPICS.map(t => Object.assign({ t }, topicState(t.id)));
+function aggregate(checks) {
+  const states = TOPICS.map(t => Object.assign({ t }, topicState(t.id, checks)));
   const units = Object.keys(UNITS).map(uk => {
     const ss = states.filter(s => s.t.unit === uk);
     const done = ss.filter(s => s.status !== "none");
@@ -2082,7 +2327,7 @@ function aggregate() {
   states.forEach(s => { if (s.check) s.check.items.forEach(it => { if (!skill[it.skill]) skill[it.skill] = { pts: 0, n: 0 }; skill[it.skill].pts += itemPoints(it); skill[it.skill].n++; }); });
   const tags = Object.fromEntries(MISS_TAGS.map(m => [m.id, 0]));
   let misses = 0, hints = 0, answered = 0;
-  user.data.checks.forEach(c => c.items.forEach(it => { answered++; if (it.hint) hints++; if (!it.correct) { misses++; if (it.tag) tags[it.tag]++; } }));
+  checks.forEach(c => c.items.forEach(it => { answered++; if (it.hint) hints++; if (!it.correct) { misses++; if (it.tag && tags[it.tag] != null) tags[it.tag]++; } }));
   const calib = { teach: { n: 0, p: 0 }, mostly: { n: 0, p: 0 }, not: { n: 0, p: 0 } };
   states.forEach(s => { if (s.check && calib[s.check.conf]) { calib[s.check.conf].n++; calib[s.check.conf].p += s.pct; } });
   const review = states.filter(s => s.status !== "none" && (s.status !== "strong" || s.blind)).map(s => {
@@ -2098,17 +2343,40 @@ function meter(name, p, sub) {
     <span class="bar" role="img" aria-label="${esc(name)}: ${p == null ? "no data yet" : pct(p)}"><i style="width:${p == null ? 0 : Math.max(2, p * 100)}%;background:${p == null ? "transparent" : barColor(p)}"></i></span>
     ${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</div>`;
 }
+function countMeter(name, n, max) {
+  return `<div class="meter"><span class="name">${esc(name)}</span><span class="val">${n}</span>
+    <span class="bar" role="img" aria-label="${esc(name)}: ${n}"><i style="width:${n / Math.max(1, max) * 100}%;background:var(--ink)"></i></span></div>`;
+}
 function whyLine(s) {
   const c = s.check, bits = [];
   if (s.blind) bits.push(`rated "${CONF[c.conf].label}" but missed ${c.items.filter(i => !i.correct).length === 1 ? "one" : "both"}`);
-  const tags = c.items.filter(i => i.tag).map(i => MISS_TAGS.find(m => m.id === i.tag).label.toLowerCase());
+  const tags = c.items.filter(i => i.tag).map(i => tagLabel(i.tag).toLowerCase());
   if (tags.length) bits.push("missed: " + tags.join(", "));
   if (c.items.some(i => i.hint)) bits.push("used a hint");
   return bits.join("; ");
 }
+function scoreCards(A) {
+  const tagMax = Math.max(1, ...Object.values(A.tags));
+  return `<div class="plan-grid">
+    <div class="card"><h2>By unit</h2>
+      ${A.units.map(u => meter(UNITS[u.uk].name, u.avg, `${u.done} of ${u.total} topics checked`)).join("")}
+    </div>
+    <div class="card"><h2>By skill type</h2>
+      ${SKILLS.map(k => A.skill[k].n ? meter(k, A.skill[k].pts / A.skill[k].n, `${A.skill[k].n} question${A.skill[k].n === 1 ? "" : "s"}`) : "").join("") || `<p class="empty">No answers yet.</p>`}
+    </div>
+    <div class="card"><h2>Why questions were missed</h2>
+      ${A.misses ? MISS_TAGS.map(m => countMeter(m.label, A.tags[m.id], tagMax)).join("") +
+        `<p class="fine" style="margin-top:0">Across ${A.answered} answered questions: ${A.misses} missed, ${A.hints} hint${A.hints === 1 ? "" : "s"} used.</p>`
+      : `<p class="empty">No misses yet.</p>`}
+    </div>
+    <div class="card"><h2>Confidence vs. results</h2>
+      ${Object.entries(CONF).map(([k, c]) => A.calib[k].n ? meter(`When rated "${c.label}"`, A.calib[k].p / A.calib[k].n, `${A.calib[k].n} topic${A.calib[k].n === 1 ? "" : "s"}`) : "").join("") || `<p class="empty">No checks yet.</p>`}
+    </div>
+  </div>`;
+}
 
 function renderPlan() {
-  const A = aggregate();
+  const A = aggregate(user.data.checks);
   const plan = user.data.plan;
   plan.stars = plan.stars.filter(id => A.review.some(r => r.t.id === id));
   const v = $("#view");
@@ -2118,31 +2386,12 @@ function renderPlan() {
     $("#goMap").onclick = () => { view = "map"; renderApp(); };
     return;
   }
-  const tagMax = Math.max(1, ...Object.values(A.tags));
   v.innerHTML = `
   <div class="plan-head">
     <h1>Your study plan</h1>
     <p>Built from your most recent check on each topic. ${A.unchecked.length ? `${A.unchecked.length} topic${A.unchecked.length === 1 ? " isn't" : "s aren't"} checked yet, so the picture isn't complete.` : "You've checked every topic."}</p>
   </div>
-
-  <div class="plan-grid">
-    <div class="card"><h2>By unit</h2>
-      ${A.units.map(u => meter(UNITS[u.uk].name.replace(/:.*/, "") + (u.uk !== "EXT" ? ": " + UNITS[u.uk].name.split(": ")[1] : ""), u.avg, `${u.done} of ${u.total} topics checked`)).join("")}
-    </div>
-    <div class="card"><h2>By skill type</h2>
-      ${SKILLS.map(k => A.skill[k].n ? meter(k, A.skill[k].pts / A.skill[k].n, `${A.skill[k].n} question${A.skill[k].n === 1 ? "" : "s"}`) : "").join("") || `<p class="empty">No answers yet.</p>`}
-    </div>
-    <div class="card"><h2>Why you missed questions</h2>
-      ${A.misses ? MISS_TAGS.map(m => `<div class="meter"><span class="name">${esc(m.label)}</span><span class="val">${A.tags[m.id]}</span>
-        <span class="bar" role="img" aria-label="${esc(m.label)}: ${A.tags[m.id]}"><i style="width:${A.tags[m.id] / tagMax * 100}%;background:var(--ink)"></i></span></div>`).join("") +
-        `<p class="sub fine" style="margin-top:0">Across all ${A.answered} questions you've answered: ${A.misses} missed, ${A.hints} hint${A.hints === 1 ? "" : "s"} used.</p>`
-      : `<p class="empty">No misses yet. Nice.</p>`}
-    </div>
-    <div class="card"><h2>Confidence vs. results</h2>
-      ${Object.entries(CONF).map(([k, c]) => A.calib[k].n ? meter(`When you said "${c.label}"`, A.calib[k].p / A.calib[k].n, `${A.calib[k].n} topic${A.calib[k].n === 1 ? "" : "s"}`) : "").join("") || `<p class="empty">No checks yet.</p>`}
-    </div>
-  </div>
-
+  ${scoreCards(A)}
   <section class="section">
     <h2>Topics to review</h2>
     <p class="lede">Blind spots come first, then your weakest topics. Unit 2 counts more because it's a bigger share of the exam. Pick a next step for each topic, and star up to 3 to focus on first.</p>
@@ -2168,10 +2417,8 @@ function renderPlan() {
     : `<p class="empty">Nothing to review from the topics you've checked: every one is Strong with no blind spots.</p>`}
     ${A.strong.length ? `<p class="fine" style="margin-top:1rem">Strong: ${A.strong.map(s => esc(s.t.id)).join(", ")}.</p>` : ""}
   </section>
-
   ${A.unchecked.length ? `<section class="section"><h2>Not checked yet</h2><p class="lede">Check these so your plan covers everything on the midterm.</p>
     <div class="notchecked">${A.unchecked.map(s => `<button data-recheck="${esc(s.t.id)}">${esc(s.t.id)} ${esc(s.t.title)}</button>`).join("")}</div></section>` : ""}
-
   <section class="section">
     <h2>Reflect</h2>
     <div class="reflect">
@@ -2192,31 +2439,32 @@ function renderPlan() {
     if (i >= 0) plan.stars.splice(i, 1);
     else if (plan.stars.length >= 3) { toast("You can star up to 3 focus topics. Unstar one first."); return; }
     else plan.stars.push(id);
-    saveUser(); renderPlan();
+    persistPlan(); renderPlan();
     const nb = document.querySelector(`[data-star="${CSS.escape(id)}"]`); if (nb) nb.focus();
   });
   v.querySelectorAll("[data-step]").forEach(sel => sel.onchange = () => {
     if (sel.value) plan.steps[sel.dataset.step] = sel.value; else delete plan.steps[sel.dataset.step];
-    saveUser();
+    persistPlan();
   });
   v.querySelectorAll("[data-recheck]").forEach(b => b.onclick = () => startCheck(b.dataset.recheck));
   let tmr;
-  const onType = () => { plan.pattern = $("#rPattern").value; plan.next48 = $("#rNext").value; clearTimeout(tmr); tmr = setTimeout(saveUser, 400); };
+  const onType = () => {
+    plan.pattern = $("#rPattern").value; plan.next48 = $("#rNext").value;
+    cacheUser(); clearTimeout(tmr); tmr = setTimeout(persistPlan, 1200);
+  };
   $("#rPattern").oninput = onType; $("#rNext").oninput = onType;
+  $("#rPattern").onblur = $("#rNext").onblur = () => { clearTimeout(tmr); persistPlan(); };
   $("#copyBtn").onclick = () => copyPlan(A);
 }
 
 function planText(A) {
   const plan = user.data.plan;
-  const d = new Date();
   const L = [];
   L.push(`APCSA Midterm Map: study plan for ${user.display}`);
-  L.push(d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
-  L.push("");
-  L.push("SCORES BY UNIT");
+  L.push(new Date().toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
+  L.push("", "SCORES BY UNIT");
   A.units.forEach(u => L.push(`- ${UNITS[u.uk].name}: ${u.avg == null ? "not checked" : pct(u.avg)} (${u.done}/${u.total} topics checked)`));
-  L.push("");
-  L.push("SCORES BY SKILL TYPE");
+  L.push("", "SCORES BY SKILL TYPE");
   SKILLS.forEach(k => { if (A.skill[k].n) L.push(`- ${k}: ${pct(A.skill[k].pts / A.skill[k].n)} (${A.skill[k].n} questions)`); });
   L.push("");
   if (A.misses) {
@@ -2236,13 +2484,9 @@ function planText(A) {
     L.push(`   Next step: ${plan.steps[s.t.id] || "(not chosen yet)"}`);
   });
   else L.push("- None. Everything I've checked is Strong.");
-  if (A.unchecked.length) { L.push(""); L.push("NOT CHECKED YET"); L.push("- " + A.unchecked.map(s => s.t.id).join(", ")); }
-  L.push("");
-  L.push("PATTERN I NOTICE");
-  L.push(plan.pattern.trim() || "(not written yet)");
-  L.push("");
-  L.push("WHAT I'LL DO IN THE NEXT 48 HOURS");
-  L.push(plan.next48.trim() || "(not written yet)");
+  if (A.unchecked.length) L.push("", "NOT CHECKED YET", "- " + A.unchecked.map(s => s.t.id).join(", "));
+  L.push("", "PATTERN I NOTICE", plan.pattern.trim() || "(not written yet)");
+  L.push("", "WHAT I'LL DO IN THE NEXT 48 HOURS", plan.next48.trim() || "(not written yet)");
   return L.join("\n");
 }
 async function copyPlan(A) {
@@ -2263,10 +2507,52 @@ async function copyPlan(A) {
   }
 }
 
-/* ================= backup / reset ================= */
+/* ================= small dialogs ================= */
+function dialog(html, opts) {
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="sheet ${opts && opts.wide ? "wide" : "small"}" role="${opts && opts.alert ? "alertdialog" : "dialog"}" aria-modal="true" aria-labelledby="dlgTitle">${html}</div>`;
+  document.body.appendChild(o);
+  document.body.style.overflow = "hidden";
+  const close = () => { o.remove(); if (!document.querySelector(".overlay")) document.body.style.overflow = ""; };
+  o.addEventListener("keydown", e => { if (e.key === "Escape") close(); trapTab(e, o); });
+  return { o, close };
+}
+function showConfirm(msg, okLabel, onOk) {
+  const d = dialog(`<div class="sheet-body"><p id="dlgTitle" style="font-weight:700;margin-bottom:1rem">${esc(msg)}</p>
+    <div class="actions"><button class="btn" id="cfNo">Cancel</button><button class="btn danger" id="cfYes">${esc(okLabel)}</button></div></div>`, { alert: true });
+  $("#cfNo", d.o).onclick = d.close;
+  $("#cfYes", d.o).onclick = () => { d.close(); onOk(); };
+  $("#cfNo", d.o).focus();
+}
+function changePasswordDialog() {
+  const d = dialog(`<div class="sheet-body"><h3 id="dlgTitle">Change my password</h3>
+    <form id="pwForm" novalidate>
+      <div class="field"><label for="opw">Current password</label><input id="opw" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="npw">New password</label><input id="npw" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="npw2">Confirm new password</label><input id="npw2" type="password" autocomplete="new-password"></div>
+      <p class="form-msg" id="pwMsg" role="alert"></p>
+      <div class="actions"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn primary" type="submit" id="pwSave">Change password</button></div>
+    </form></div>`);
+  $("#pwCancel", d.o).onclick = d.close;
+  $("#opw", d.o).focus();
+  $("#pwForm", d.o).onsubmit = async (e) => {
+    e.preventDefault();
+    const m = $("#pwMsg", d.o), np = $("#npw", d.o).value;
+    if (np.length < 4) { m.textContent = "Use a new password with at least 4 characters."; return; }
+    if (np !== $("#npw2", d.o).value) { m.textContent = "The new passwords don't match."; return; }
+    $("#pwSave", d.o).disabled = true;
+    try {
+      const res = await api("changePassword", { username: user.key, token: user.token, oldPassword: $("#opw", d.o).value, newPassword: np });
+      if (res.ok) { d.close(); toast("Password changed. Other devices will need to log in again."); }
+      else if (res.code === "auth") { d.close(); sessionExpired(); }
+      else { m.textContent = res.error; $("#pwSave", d.o).disabled = false; }
+    } catch (err) { m.textContent = "Can't reach the class server. Try again when you're online."; $("#pwSave", d.o).disabled = false; }
+  };
+}
+
+/* ================= local-mode backup / reset ================= */
 function downloadBackup() {
-  menuOpen = false; const m = $("#menu"); if (m) m.hidden = true;
-  const payload = { app: "apcsa-midterm-map", version: 1, user: user.display, saved: new Date().toISOString(), data: user.data };
+  const payload = { app: "apcsa-midterm-map", version: 2, user: user.display, saved: new Date().toISOString(), data: user.data };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -2284,8 +2570,7 @@ $("#restoreFile").addEventListener("change", (e) => {
       const p = JSON.parse(r.result);
       if (p.app !== "apcsa-midterm-map" || !p.data || !Array.isArray(p.data.checks)) throw new Error("bad");
       showConfirm(`Replace your current results with the backup from ${p.saved ? new Date(p.saved).toLocaleString() : "that file"} (${p.data.checks.length} checks)?`, "Replace my results", () => {
-        user.data = Object.assign(blankData(), p.data); user.data.plan = Object.assign(blankData().plan, p.data.plan || {});
-        saveUser(); renderApp(); toast("Backup restored.");
+        user.data = normalizeData(p.data); saveLocalUser(); renderApp(); toast("Backup restored.");
       });
     } catch (err) { toast("That file isn't a Midterm Map backup."); }
   };
@@ -2293,27 +2578,284 @@ $("#restoreFile").addEventListener("change", (e) => {
 });
 function confirmReset() {
   showConfirm("Clear every check, star, next step and reflection in your profile? Your account stays, but this can't be undone.", "Clear my results", () => {
-    user.data = blankData(); saveUser(); renderApp(); toast("Results cleared.");
+    user.data = blankData(); saveLocalUser(); renderApp(); toast("Results cleared.");
   });
 }
-function showConfirm(msg, okLabel, onOk) {
-  const o = document.createElement("div"); o.className = "overlay";
-  o.innerHTML = `<div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfMsg" style="max-width:460px;height:auto;border-radius:18px;align-self:center;margin:16px">
-    <div class="sheet-body"><p id="cfMsg" style="font-weight:700;margin-bottom:1rem">${esc(msg)}</p>
-    <div class="actions"><button class="btn" id="cfNo">Cancel</button><button class="btn danger" id="cfYes">${esc(okLabel)}</button></div></div></div>`;
-  document.body.appendChild(o);
-  const close = () => o.remove();
-  $("#cfNo", o).onclick = close;
-  $("#cfYes", o).onclick = () => { close(); onOk(); };
-  o.addEventListener("keydown", e => { if (e.key === "Escape") close(); trapTab(e, o); });
-  $("#cfNo", o).focus();
+
+/* ================= teacher dashboard ================= */
+function renderTeacherLogin(msg) {
+  closeOverlays();
+  if (MODE !== "remote") {
+    $("#app").innerHTML = authShell(`<h2 style="font-size:1.3rem;margin-bottom:.6rem">Class sync isn't set up yet</h2>
+      <p>To see student results, deploy the Google Apps Script in <b>Code.gs</b> and paste its web app URL into <code>SYNC_URL</code> near the top of this file. The setup steps are at the top of Code.gs.</p>
+      <div class="actions" style="justify-content:flex-start"><button class="btn" id="backBtn">Back to student login</button></div>`);
+    $("#backBtn").onclick = () => renderAuth();
+    return;
+  }
+  $("#app").innerHTML = authShell(`<h2 style="font-size:1.3rem;margin-bottom:.9rem">Teacher dashboard</h2>
+    <form id="tForm" novalidate>
+      <div class="field"><label for="tpw">Teacher password</label><input id="tpw" type="password" autocomplete="current-password"></div>
+      <p class="form-msg" id="tMsg" role="alert">${msg ? esc(msg) : ""}</p>
+      <button class="btn primary" id="tGo" type="submit" style="width:100%">Open dashboard</button>
+    </form>
+    <p class="fine"><button class="linkish" id="backBtn" type="button">Back to student login</button></p>`);
+  $("#backBtn").onclick = () => renderAuth();
+  $("#tpw").focus();
+  $("#tForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const pw = $("#tpw").value, btn = $("#tGo"), m = $("#tMsg");
+    if (!pw) { m.textContent = "Enter the teacher password from Code.gs."; return; }
+    btn.disabled = true; btn.textContent = "Loading class results…";
+    try {
+      const res = await api("teacherData", { teacherPassword: pw });
+      if (!res.ok) { m.textContent = res.error; btn.disabled = false; btn.textContent = "Open dashboard"; return; }
+      teacher = { pw, data: res, loadedAt: Date.now(), filter: "", showAllTopics: false };
+      renderTeacher();
+    } catch (err) { m.textContent = "Can't reach the class server. Check SYNC_URL and your connection."; btn.disabled = false; btn.textContent = "Open dashboard"; }
+  };
+}
+async function reloadTeacher(quiet) {
+  try {
+    const res = await api("teacherData", { teacherPassword: teacher.pw });
+    if (!res.ok) { toast(res.error); return false; }
+    teacher.data = res; teacher.loadedAt = Date.now();
+    renderTeacher(); if (!quiet) toast("Dashboard refreshed.");
+    return true;
+  } catch (e) { toast("Can't reach the class server right now."); return false; }
+}
+function teacherModel() {
+  const D = teacher.data;
+  const map = {};
+  (D.students || []).forEach(s => { map[s.username] = Object.assign({}, s, { checks: [], plan: null }); });
+  (D.checks || []).forEach(c => { if (map[c.username]) map[c.username].checks.push(c); });
+  (D.plans || []).forEach(p => { if (map[p.username]) { map[p.username].plan = Object.assign(blankPlan(), p.plan || {}); map[p.username].planUpdated = p.updated; } });
+  const students = Object.values(map).sort((a, b) => a.username.localeCompare(b.username));
+  students.forEach(s => {
+    s.checks.sort((a, b) => a.ts - b.ts);
+    s.states = Object.fromEntries(TOPICS.map(t => [t.id, topicState(t.id, s.checks)]));
+    const done = TOPICS.filter(t => s.states[t.id].status !== "none");
+    s.checked = done.length;
+    s.avg = done.length ? done.reduce((a, t) => a + s.states[t.id].pct, 0) / done.length : null;
+    s.blinds = TOPICS.filter(t => s.states[t.id].blind).length;
+    s.last = Math.max(s.lastActive || 0, ...s.checks.map(c => c.ts));
+  });
+  const allChecks = students.flatMap(s => s.checks);
+  const topics = TOPICS.map(t => {
+    const ss = students.map(s => s.states[t.id]).filter(x => x.status !== "none");
+    return { t, n: ss.length, avg: ss.length ? ss.reduce((a, x) => a + x.pct, 0) / ss.length : null,
+      notyet: ss.filter(x => x.status === "notyet").length, shaky: ss.filter(x => x.status === "shaky").length, blind: ss.filter(x => x.blind).length };
+  });
+  const qstats = {};
+  allChecks.forEach(c => c.items.forEach(it => { const q = qstats[it.qid] || (qstats[it.qid] = { qid: it.qid, n: 0, miss: 0, hint: 0, tags: {} }); q.n++; if (it.hint) q.hint++; if (!it.correct) { q.miss++; if (it.tag) q.tags[it.tag] = (q.tags[it.tag] || 0) + 1; } }));
+  return { students, topics, allChecks, qstats: Object.values(qstats), class: aggregateClass(students, allChecks) };
+}
+function aggregateClass(students, allChecks) {
+  const tags = Object.fromEntries(MISS_TAGS.map(m => [m.id, 0]));
+  let misses = 0, hints = 0, answered = 0;
+  allChecks.forEach(c => c.items.forEach(it => { answered++; if (it.hint) hints++; if (!it.correct) { misses++; if (it.tag && tags[it.tag] != null) tags[it.tag]++; } }));
+  const skill = Object.fromEntries(SKILLS.map(k => [k, { pts: 0, n: 0 }]));
+  const calib = { teach: { n: 0, p: 0 }, mostly: { n: 0, p: 0 }, not: { n: 0, p: 0 } };
+  const units = Object.keys(UNITS).map(uk => ({ uk, total: 0, done: 0, sum: 0 }));
+  students.forEach(s => TOPICS.forEach(t => {
+    const st = s.states[t.id];
+    const u = units.find(x => x.uk === t.unit); u.total++;
+    if (!st.check) return;
+    u.done++; u.sum += st.pct;
+    st.check.items.forEach(it => { if (!skill[it.skill]) skill[it.skill] = { pts: 0, n: 0 }; skill[it.skill].pts += itemPoints(it); skill[it.skill].n++; });
+    if (calib[st.check.conf]) { calib[st.check.conf].n++; calib[st.check.conf].p += st.pct; }
+  }));
+  return { tags, misses, hints, answered, skill, calib,
+    units: units.filter(u => u.total).map(u => ({ uk: u.uk, total: u.total, done: u.done, avg: u.done ? u.sum / u.done : null })) };
+}
+
+function renderTeacher() {
+  closeOverlays();
+  const M = teacherModel();
+  const f = teacher.filter.trim().toLowerCase();
+  const shown = M.students.filter(s => !f || s.username.includes(f));
+  const weak = M.topics.filter(x => x.n).sort((a, b) => a.avg - b.avg || b.blind - a.blind);
+  const weakShown = teacher.showAllTopics ? weak : weak.slice(0, 8);
+  const missed = M.qstats.filter(q => q.miss).sort((a, b) => b.miss / b.n - a.miss / a.n || b.n - a.n).slice(0, 10);
+  const C = M.class;
+  const unitsOrder = Object.keys(UNITS).filter(uk => TOPICS.some(t => t.unit === uk));
+
+  $("#app").innerHTML = `
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><i aria-hidden="true"><b style="background:var(--strong)"></b><b style="background:var(--shaky-edge)"></b><b style="background:var(--strong)"></b><b style="background:var(--notyet)"></b><b style="background:var(--strong)"></b><b style="background:var(--line)"></b></i>Midterm Map</div>
+    <span class="sync saved" title="Data loaded ${esc(fmtDate(teacher.loadedAt))}">Loaded ${esc(ago(teacher.loadedAt))}</span>
+    <button class="btn" id="tRefresh">Refresh</button>
+    <button class="btn quiet" id="tExit">Exit</button>
+  </div></header>
+  <main>
+    <div class="dash-head">
+      <div><h1>Class dashboard</h1>
+        <p>${M.students.length} student${M.students.length === 1 ? "" : "s"} ${M.students.length === 1 ? "has" : "have"} completed ${M.allChecks.length} check${M.allChecks.length === 1 ? "" : "s"}. Colors show each student's most recent check on a topic.</p></div>
+      <div class="dash-tools">
+        <label class="sr-only" for="tFilter">Find a student</label>
+        <input id="tFilter" type="search" placeholder="Find a student" value="${esc(teacher.filter)}" autocomplete="off">
+      </div>
+    </div>
+
+    <section class="section" style="margin-top:1.2rem">
+      ${M.students.length ? `
+      <div class="hm-wrap">
+        <table class="hm">
+          <thead>
+            <tr class="ug"><th class="name"></th>${unitsOrder.map(uk => `<th colspan="${TOPICS.filter(t => t.unit === uk).length}">${esc(UNITS[uk].name.split(":")[0])}</th>`).join("")}<th></th><th></th></tr>
+            <tr><th class="name" scope="col">Student</th>${TOPICS.map(t => `<th scope="col" title="${esc(t.title)}">${esc(t.id)}</th>`).join("")}<th scope="col" class="m">Checked</th><th scope="col" class="m">Last active</th></tr>
+          </thead>
+          <tbody>
+            ${shown.map(s => `<tr>
+              <th class="name" scope="row"><button data-student="${esc(s.username)}">${esc(s.username)}</button></th>
+              ${TOPICS.map(t => { const st = s.states[t.id];
+                const tip = `${s.username}, ${t.id} ${t.title}: ${STATUS_LABEL[st.status]}${st.pct != null ? " " + pct(st.pct) : ""}${st.blind ? ", blind spot" : ""}${st.count ? `, ${st.count} check${st.count === 1 ? "" : "s"}` : ""}`;
+                return `<td class="c ${st.status}${st.blind ? " blind" : ""}" title="${esc(tip)}" aria-label="${esc(tip)}">${STATUS_SYM[st.status]}</td>`; }).join("")}
+              <td class="m">${s.checked}/${TOPICS.length}</td>
+              <td class="m">${esc(ago(s.last))}</td>
+            </tr>`).join("") || `<tr><td class="m" colspan="${TOPICS.length + 3}">No student matches "${esc(teacher.filter)}".</td></tr>`}
+          </tbody>
+          <tfoot><tr><th class="name m" scope="row" style="font-size:.78rem;color:var(--muted);font-weight:700">Class avg</th>${M.topics.map(x => `<td class="c" title="${esc(x.t.id)}: ${x.n} checked">${x.avg == null ? "" : Math.round(x.avg * 100)}</td>`).join("")}<td></td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="hm-key">
+        <span><i style="background:var(--strong-bg);color:var(--strong)">✓</i>Strong</span>
+        <span><i style="background:var(--shaky-bg);color:var(--shaky)">~</i>Shaky</span>
+        <span><i style="background:var(--notyet-bg);color:var(--notyet)">!</i>Not yet</span>
+        <span><i style="background:var(--surface-2)"></i>Not checked</span>
+        <span><i style="background:var(--surface-2);box-shadow:inset 0 0 0 2.5px var(--blind)"></i>Blind spot</span>
+        <span>Click a name for that student's plan, reflections and history.</span>
+      </div>` : `<p class="empty">No students yet. Once students create accounts on the site, they'll show up here.</p>`}
+    </section>
+
+    ${M.allChecks.length ? `
+    <div class="plan-grid" style="margin-top:2rem">
+      <div class="card" style="grid-column:1 / -1"><h2>Class weak spots</h2>
+        <div class="tablewrap"><table class="dtable">
+          <thead><tr><th>Topic</th><th class="num">Students checked</th><th class="num">Class avg</th><th class="num">Not yet</th><th class="num">Shaky</th><th class="num">Blind spots</th></tr></thead>
+          <tbody>${weakShown.map(x => `<tr><td><span class="tid">${esc(x.t.id)}</span> ${esc(x.t.title)}</td><td class="num">${x.n}</td><td class="num">${pct(x.avg)}</td><td class="num">${x.notyet || ""}</td><td class="num">${x.shaky || ""}</td><td class="num">${x.blind || ""}</td></tr>`).join("")}</tbody>
+        </table></div>
+        ${weak.length > 8 ? `<p class="fine"><button class="linkish" id="tAllTopics">${teacher.showAllTopics ? "Show the weakest 8" : `Show all ${weak.length} checked topics`}</button></p>` : ""}
+        ${M.topics.some(x => !x.n) ? `<p class="fine">Nobody has checked yet: ${M.topics.filter(x => !x.n).map(x => esc(x.t.id)).join(", ")}.</p>` : ""}
+      </div>
+      <div class="card" style="grid-column:1 / -1"><h2>Most-missed questions</h2>
+        ${missed.length ? `<div class="tablewrap"><table class="dtable">
+          <thead><tr><th>Topic</th><th>Question</th><th class="num">Missed</th><th>Top reason</th></tr></thead>
+          <tbody>${missed.map(q => { const b = BANK_BY_ID[q.qid]; const top = Object.entries(q.tags).sort((a, c) => c[1] - a[1])[0];
+            return `<tr><td class="tid">${esc(b ? b.topic : q.qid.split("-")[0])}</td><td>${b ? inline(b.prompt) : "<i>(question was edited or removed)</i>"}</td><td class="num">${q.miss} of ${q.n}</td><td>${top ? esc(tagLabel(top[0])) : ""}</td></tr>`; }).join("")}</tbody>
+        </table></div>` : `<p class="empty">No missed questions yet.</p>`}
+      </div>
+    </div>
+    <section class="section"><h2>Whole class</h2>
+      ${scoreCards({ units: C.units, skill: C.skill, tags: C.tags, misses: C.misses, answered: C.answered, hints: C.hints, calib: C.calib }).replace(/topics checked/g, "student-topics checked")}
+    </section>` : ""}
+  </main>`;
+
+  $("#tRefresh").onclick = () => reloadTeacher();
+  $("#tExit").onclick = () => { teacher = null; authMode = "login"; render(); };
+  const fi = $("#tFilter");
+  fi.oninput = () => { teacher.filter = fi.value; const pos = fi.selectionStart; renderTeacher(); const n = $("#tFilter"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };
+  const all = $("#tAllTopics"); if (all) all.onclick = () => { teacher.showAllTopics = !teacher.showAllTopics; renderTeacher(); };
+  document.querySelectorAll("[data-student]").forEach(b => b.onclick = () => studentDetail(b.dataset.student, M));
+}
+
+function studentDetail(username, M) {
+  const s = M.students.find(x => x.username === username);
+  if (!s) return;
+  const A = aggregate(s.checks);
+  const plan = s.plan || blankPlan();
+  const steps = Object.entries(plan.steps || {});
+  const hist = s.checks.slice().reverse();
+  const d = dialog(`
+    <div class="sheet-head">
+      <div><div class="tname" id="dlgTitle" style="font-size:1.25rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:800">${esc(s.username)}</div>
+      <div class="step">${s.checked}/${TOPICS.length} topics checked, ${s.checks.length} check${s.checks.length === 1 ? "" : "s"}. Last active ${esc(fmtDate(s.last))}.</div></div>
+      <button class="btn quiet close" id="sdClose">Close</button>
+    </div>
+    <div class="sheet-body">
+      ${Object.keys(UNITS).filter(uk => TOPICS.some(t => t.unit === uk)).map(uk => `
+        <p class="subhead" style="margin-top:.2rem">${esc(UNITS[uk].name)}${A.units.find(u => u.uk === uk).avg != null ? `: ${pct(A.units.find(u => u.uk === uk).avg)}` : ""}</p>
+        <div class="mini">${TOPICS.filter(t => t.unit === uk).map(t => { const st = s.states[t.id];
+          return `<span class="${st.status}${st.blind ? " blind" : ""}" title="${esc(`${t.id} ${t.title}: ${STATUS_LABEL[st.status]}${st.pct != null ? " " + pct(st.pct) : ""}${st.blind ? ", blind spot" : ""}`)}">${esc(t.id)}</span>`; }).join("")}</div>`).join("")}
+
+      <p class="subhead">Their review list</p>
+      ${A.review.length ? `<div class="tablewrap"><table class="dtable"><thead><tr><th></th><th>Topic</th><th>Result</th><th>Next step they chose</th></tr></thead><tbody>
+        ${A.review.map((r, i) => `<tr><td class="num">${plan.stars.includes(r.t.id) ? "★" : i + 1}</td><td><span class="tid">${esc(r.t.id)}</span> ${esc(r.t.title)}</td>
+          <td>${r.blind ? "Blind spot, " : ""}${STATUS_LABEL[r.status]} ${pct(r.pct)}${whyLine(r) ? `<br><span style="color:var(--muted);font-size:.85rem">${esc(whyLine(r))}</span>` : ""}</td>
+          <td>${esc(plan.steps[r.t.id] || "")}</td></tr>`).join("")}
+      </tbody></table></div><p class="fine" style="margin-top:.4rem">★ marks a focus topic they starred.</p>` : `<p class="empty">${s.checks.length ? "Nothing to review: every topic they checked is Strong." : "No checks yet."}</p>`}
+      ${steps.filter(([k]) => !A.review.some(r => r.t.id === k)).length ? `<p class="fine">Earlier next steps: ${steps.filter(([k]) => !A.review.some(r => r.t.id === k)).map(([k, v]) => esc(k + ": " + v)).join("; ")}</p>` : ""}
+
+      <p class="subhead">Reflections</p>
+      <p style="font-weight:700;margin-bottom:.3rem">What pattern do you notice?</p>
+      <p class="quote">${plan.pattern ? esc(plan.pattern) : '<span style="color:var(--muted)">Not written yet.</span>'}</p>
+      <p style="font-weight:700;margin:.8rem 0 .3rem">What will you do in the next 48 hours?</p>
+      <p class="quote">${plan.next48 ? esc(plan.next48) : '<span style="color:var(--muted)">Not written yet.</span>'}</p>
+
+      <p class="subhead">Check history</p>
+      ${hist.length ? `<div class="tablewrap"><table class="dtable"><thead><tr><th>When</th><th>Topic</th><th>Confidence</th><th>Q1</th><th>Q2</th><th class="num">Score</th></tr></thead><tbody>
+        ${hist.map(c => { const p = c.items.reduce((a, it) => a + itemPoints(it), 0);
+          const cell = it => !it ? "" : `${esc(it.skill)}: ${it.correct ? (it.hint ? "right, hint" : "right") : `<b style="color:var(--notyet)">missed</b>${it.tag ? " (" + esc(tagLabel(it.tag).toLowerCase()) + ")" : ""}`}`;
+          return `<tr><td style="white-space:nowrap">${esc(fmtDate(c.ts))}</td><td class="tid">${esc(c.topic)}</td><td>${esc((CONF[c.conf] || { label: c.conf }).label)}</td><td>${cell(c.items[0])}</td><td>${cell(c.items[1])}</td><td class="num">${fmtPts(p)}/${c.items.length}</td></tr>`; }).join("")}
+      </tbody></table></div>` : `<p class="empty">No checks yet.</p>`}
+
+      <p class="subhead">Account</p>
+      <form class="inline-form" id="resetForm" novalidate>
+        <label for="tmpPw" class="sr-only">Temporary password</label>
+        <input id="tmpPw" placeholder="New temporary password" autocomplete="off">
+        <button class="btn" type="submit">Reset password</button>
+      </form>
+      <p class="fine" style="margin-top:.5rem">Give the student the temporary password. They can change it from their menu after logging in.</p>
+      <div class="actions" style="justify-content:flex-start"><button class="btn danger" id="delStudent">Delete this student and all their results</button></div>
+    </div>`, { wide: true });
+  $("#sdClose", d.o).onclick = d.close;
+  $("#sdClose", d.o).focus();
+  $("#resetForm", d.o).onsubmit = async (e) => {
+    e.preventDefault();
+    const np = $("#tmpPw", d.o).value.trim();
+    if (np.length < 4) { toast("Use at least 4 characters for the temporary password."); return; }
+    try {
+      const res = await api("teacherReset", { teacherPassword: teacher.pw, username: s.username, newPassword: np });
+      toast(res.ok ? `${s.username}'s password is now "${np}".` : res.error);
+      if (res.ok) $("#tmpPw", d.o).value = "";
+    } catch (err) { toast("Can't reach the class server right now."); }
+  };
+  $("#delStudent", d.o).onclick = () => showConfirm(`Delete ${s.username}'s account and every result, plan and reflection? This can't be undone.`, "Delete student", async () => {
+    try {
+      const res = await api("teacherDelete", { teacherPassword: teacher.pw, username: s.username });
+      if (res.ok) { d.close(); toast(`Deleted ${s.username}.`); reloadTeacher(true); } else toast(res.error);
+    } catch (err) { toast("Can't reach the class server right now."); }
+  });
 }
 
 /* ================= boot ================= */
-readStore();
-const remembered = sessionGet();
-if (remembered) { const s = readStore(); if (s.users[remembered]) login(remembered, s.users[remembered]); else render(); }
-else render();
+function boot() {
+  if (MODE === "local") {
+    readStore();
+    const remembered = sessionGet();
+    const s = readStore();
+    if (remembered && s.users[remembered]) loginLocal(remembered, s.users[remembered]); else render();
+    return;
+  }
+  const st = sLoad();
+  if (!st.session || !st.session.username || !st.session.token) { render(); return; }
+  const { username, token } = st.session;
+  const cached = st.cache && st.cache[username];
+  if (cached) {
+    user = { key: username, display: username, token, data: normalizeData(cached) };
+    render();
+  } else {
+    $("#app").innerHTML = `<div class="loading">Loading your map…</div>`;
+  }
+  api("resume", { username, token }).then(res => {
+    if (res.ok) startRemoteSession(username, token, res.data, true);
+    else if (res.code === "auth") { if (user) sessionExpired(); else { const s2 = sLoad(); s2.session = null; sSave(s2); renderAuth("Please log in again."); } }
+    else if (!user) renderAuth(res.error);
+  }).catch(() => {
+    if (user) { setSync("offline"); clearTimeout(retryTimer); retryTimer = setTimeout(flush, 20000); }
+    else renderAuth("Can't reach the class server right now. Check your connection and try again.");
+  });
+}
+boot();
 
 })();
 </script>
