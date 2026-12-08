@@ -18,6 +18,7 @@
        each student's browser and you can't see them.
      - Questions, topics and unit weights: search for "QUESTION BANK".
      - Study-plan "next step" choices: search for NEXT_STEPS.
+     - FRQ practice problems and rubrics: search for "FRQ PRACTICE".
      - Class dashboard: "Teacher dashboard" link at the bottom of the
        login screen (uses the TEACHER_PASSWORD you set in Code.gs).
      - Open the browser console to see warnings about any question that
@@ -1265,6 +1266,244 @@ System.out.println(sum);`,
 ];
 
 
+/* =====================================================================
+   FRQ PRACTICE  —  edit freely
+   ---------------------------------------------------------------------
+   kind: "blanks"  auto-graded fill-in-the-blank. In `code`, write [[1]],
+                   [[2]]... where each dropdown goes. Each blank lists its
+                   choices (shuffled for students), the correct letter, and
+                   an explanation shown after checking.
+         "warmup"  one method, scored with a rubric.
+         "frq"     AP FRQ 1 style: Part A + Part B, scored with a rubric.
+   For warmup/frq: students write code, then check off the rubric points
+   they earned; you review and adjust on the class dashboard.
+   No sample solutions are stored here, so students can't find them in
+   the page source. Wrap inline code in `backticks`.
+   ===================================================================== */
+
+const FRQ_PROBLEMS = [
+
+/* ---------------- Fill in the blanks (auto-graded) ---------------- */
+{ id: "fb1", kind: "blanks", title: "Reverse the digits", topics: "2.7, 2.9",
+  intro: "Complete `reverseDigits` so it returns `num` with its digits in reverse order. For example, `reverseDigits(1234)` returns `4321` and `reverseDigits(50)` returns `5`.",
+  code: `/** Precondition: num > 0 */
+public static int reverseDigits(int num)
+{
+    int result = 0;
+    while ([[1]])
+    {
+        int digit = [[2]];
+        result = [[3]];
+        [[4]];
+    }
+    return result;
+}`,
+  blanks: [
+    { choices: ["num > 0", "num >= 0", "num > 10", "result < num"], answer: "A",
+      explain: "Keep going while digits remain. With `num >= 0` the loop never ends, because num / 10 eventually stays at 0." },
+    { choices: ["num % 10", "num / 10", "num % 100", "10 % num"], answer: "A",
+      explain: "`% 10` gives the last digit. `/ 10` removes it instead." },
+    { choices: ["result * 10 + digit", "result + digit * 10", "digit * 10 + result", "result + digit"], answer: "A",
+      explain: "Shift the digits already in result one place left (× 10), then add the new digit in the ones place." },
+    { choices: ["num /= 10", "num %= 10", "num--", "num = digit"], answer: "A",
+      explain: "Dividing by 10 drops the digit you just used, so the next pass sees the next digit." }
+  ] },
+
+{ id: "fb2", kind: "blanks", title: "Count a letter", topics: "2.8, 2.10",
+  intro: "Complete `countLetter` so it returns how many times `letter` appears in `word`. For example, `countLetter(\"banana\", \"a\")` returns `3`.",
+  code: `/** Precondition: letter.length() == 1 */
+public static int countLetter(String word, String letter)
+{
+    int count = 0;
+    for (int i = 0; [[1]]; i++)
+    {
+        if ([[2]].[[3]](letter))
+        {
+            count++;
+        }
+    }
+    return [[4]];
+}`,
+  blanks: [
+    { choices: ["i < word.length()", "i <= word.length()", "i < word.length() - 1", "i < letter.length()"], answer: "A",
+      explain: "Indexes run from 0 to length() - 1. `<=` goes one past the end; `length() - 1` skips the last letter." },
+    { choices: ["word.substring(i, i + 1)", "word.substring(i)", "word.substring(i + 1)", "letter.substring(i, i + 1)"], answer: "A",
+      explain: "`substring(i, i + 1)` is the one letter at index i. `substring(i)` is everything from i to the end." },
+    { choices: ["equals", "compareTo", "indexOf", "length"], answer: "A",
+      explain: "`equals` returns true when the two Strings have the same characters. `compareTo` returns an int, which can't be an if condition." },
+    { choices: ["count", "i", "word.length()", "count + 1"], answer: "A",
+      explain: "count holds the number of matches. i is just the loop index." }
+  ] },
+
+{ id: "fb3", kind: "blanks", title: "Leap years", topics: "2.5, 2.6", modeledOn: "2019 AP FRQ 1 (calendar methods)",
+  intro: "A year is a leap year if it is divisible by 4, except years divisible by 100, unless they are also divisible by 400. So 2024 and 2000 are leap years, but 1900 and 2023 are not. Complete the expression.",
+  code: `public static boolean isLeapYear(int year)
+{
+    return ([[1]] && [[2]]) [[3]] [[4]];
+}`,
+  blanks: [
+    { choices: ["year % 4 == 0", "year / 4 == 0", "year % 4 != 0", "year % 4 == 1"], answer: "A",
+      explain: "\"Divisible by 4\" means the remainder after dividing by 4 is 0." },
+    { choices: ["year % 100 != 0", "year % 100 == 0", "year / 100 != 0", "year % 400 != 0"], answer: "A",
+      explain: "The first group is \"divisible by 4 and NOT divisible by 100\", which covers years like 2024 but not 1900." },
+    { choices: ["||", "&&", "!", "=="], answer: "A",
+      explain: "Either rule is enough: years like 2024 match the first group, and years like 2000 match the 400 rule." },
+    { choices: ["year % 400 == 0", "year % 400 != 0", "year / 400 == 0", "year % 40 == 0"], answer: "A",
+      explain: "Century years are leap years only when divisible by 400, like 2000." }
+  ] },
+
+/* ---------------- Warm-ups (one method, rubric) ---------------- */
+{ id: "w1", kind: "warmup", title: "Count the big digits", topics: "2.7, 2.9",
+  parts: [{ id: "A", points: 3,
+    prompt: "Write the static method `countBigDigits`. It returns how many digits of `num` are greater than `k`.",
+    examples: `countBigDigits(40719, 3)   returns 3   (4, 7 and 9 are greater than 3)
+countBigDigits(5, 5)       returns 0   (5 is not greater than 5)
+countBigDigits(888, 2)     returns 3`,
+    signature: `/** Precondition: num > 0, 0 <= k <= 9 */
+public static int countBigDigits(int num, int k)`,
+    rubric: [
+      "Uses a loop that keeps going until every digit has been checked (works when num has only one digit)",
+      "Gets each digit with `% 10` and removes it with `/ 10`",
+      "Counts only digits strictly greater than `k` and returns the count"
+    ] }] },
+
+{ id: "w2", kind: "warmup", title: "Every other letter", topics: "2.8, 2.10",
+  parts: [{ id: "A", points: 3,
+    prompt: "Write the static method `everyOther`. It returns a String made of the characters at the even indexes of `str` (0, 2, 4, ...), in order.",
+    examples: `everyOther("computer")   returns "cmue"
+everyOther("java")       returns "jv"
+everyOther("a")          returns "a"
+everyOther("")           returns ""`,
+    signature: `public static String everyOther(String str)`,
+    rubric: [
+      "Visits indexes 0, 2, 4, ... with no out-of-bounds error, for both odd and even lengths",
+      "Uses `substring` to get each one-character String",
+      "Builds the result by concatenation, starting from `\"\"`, and returns it"
+    ] }] },
+
+{ id: "w3", kind: "warmup", title: "Pairs that add to a multiple of 3", topics: "2.11, 2.12",
+  parts: [{ id: "A", points: 3,
+    prompt: "Write the static method `countPairs`. It returns the number of pairs of integers `a` and `b` with `1 <= a < b <= n` where `a + b` is divisible by 3.",
+    examples: `countPairs(5)   returns 4   (1+2, 1+5, 2+4, 4+5)
+countPairs(2)   returns 1   (1+2)
+countPairs(1)   returns 0`,
+    signature: `/** Precondition: n >= 1 */
+public static int countPairs(int n)`,
+    rubric: [
+      "Uses nested loops where the inner loop starts after `a` (for example, `b = a + 1`), so each pair is counted once",
+      "Both loops stay within 1 to n, inclusive",
+      "Checks whether `(a + b) % 3 == 0`, counts those pairs, and returns the count"
+    ] }] },
+
+/* ---------------- Full FRQ 1 style (Part A + Part B, rubric) ---------------- */
+{ id: "frq1", kind: "frq", title: "StepChallenge", topics: "1.10, 2.3–2.11", modeledOn: "2019 AP FRQ 1 (APCalendar)",
+  intro: "A school runs a step challenge. The `StepChallenge` class below has two helper methods that are already written. You will write two more methods. Assume the helper methods work as described, and use them where appropriate.",
+  code: `public class StepChallenge
+{
+    /** Returns the number of steps recorded on the given day.
+     *  Precondition: 1 <= day <= 365 */
+    public static int stepsOnDay(int day)
+    { /* implementation not shown */ }
+
+    /** Returns true if the given day is a Saturday or Sunday,
+     *  false otherwise.
+     *  Precondition: 1 <= day <= 365 */
+    public static boolean isWeekend(int day)
+    { /* implementation not shown */ }
+
+    /** Returns the number of days from start to end, inclusive,
+     *  on which the goal was met, as described in part (a).
+     *  Precondition: 1 <= start <= end <= 365, goal > 0 */
+    public static int daysGoalMet(int start, int end, int goal)
+    { /* to be implemented in part (a) */ }
+
+    /** Returns the length of the longest run of "Y" in record,
+     *  as described in part (b).
+     *  Precondition: record.length() >= 1 and record contains
+     *  only the characters "Y" and "N" */
+    public static int longestStreak(String record)
+    { /* to be implemented in part (b) */ }
+}`,
+  parts: [
+    { id: "A", label: "Part (a)", points: 4,
+      prompt: "Write `daysGoalMet`. A weekday counts when its steps are greater than or equal to `goal`. A weekend day counts when its steps are greater than or equal to `goal / 2` (use integer division). Return how many days from `start` to `end`, inclusive, count.\n\nExample: suppose these are the steps for days 10 through 14.",
+      examples: `day   stepsOnDay(day)   isWeekend(day)
+10        9000            false     counts (9000 >= 8000)
+11        7999            false     doesn't count
+12        4000            true      counts (4000 >= 4000)
+13        3500            true      doesn't count
+14        8000            false     counts (8000 >= 8000)
+
+daysGoalMet(10, 14, 8000)   returns 3`,
+      signature: `public static int daysGoalMet(int start, int end, int goal)`,
+      rubric: [
+        "Loops over every day from `start` to `end`, inclusive (no missed or extra days)",
+        "Calls `stepsOnDay` and `isWeekend` with the current day as the argument",
+        "Compares the steps with the right target: `goal` on weekdays, `goal / 2` on weekend days",
+        "Counts the days that qualify (counter set before the loop) and returns the count after the loop"
+      ] },
+    { id: "B", label: "Part (b)", points: 3,
+      prompt: "Write `longestStreak`. Each character of `record` is \"Y\" (goal met) or \"N\" (not met) for one day in a row. Return the length of the longest run of consecutive \"Y\" characters.",
+      examples: `longestStreak("YYNYYYN")   returns 3
+longestStreak("NNN")       returns 0
+longestStreak("YNYYYY")    returns 4   (the streak runs to the end)`,
+      signature: `public static int longestStreak(String record)`,
+      rubric: [
+        "Accesses every character of `record` (for example, with `substring(i, i + 1)`) with no out-of-bounds error",
+        "Keeps a current streak that goes up on \"Y\" and resets to 0 on \"N\", comparing Strings with `equals`, not `==`",
+        "Tracks the longest streak seen, including one that ends at the last character, and returns it"
+      ] }
+  ] },
+
+{ id: "frq2", kind: "frq", title: "MotifFinder", topics: "1.15, 2.8–2.10", modeledOn: "2021 AP FRQ 1 (WordMatch)",
+  intro: "Biologists look for short patterns, called motifs, inside DNA strands. A strand is a String made of the letters A, C, G and T. The `MotifFinder` class below has two methods for you to write.",
+  code: `public class MotifFinder
+{
+    /** Returns a score for how often motif appears in strand,
+     *  as described in part (a).
+     *  Precondition: 0 < motif.length() <= strand.length() */
+    public static int motifScore(String strand, String motif)
+    { /* to be implemented in part (a) */ }
+
+    /** Returns whichever of m1 and m2 has the higher score in strand,
+     *  as described in part (b).
+     *  Precondition: m1 and m2 are different, and each is no longer
+     *  than strand */
+    public static String betterMotif(String strand, String m1, String m2)
+    { /* to be implemented in part (b) */ }
+}`,
+  parts: [
+    { id: "A", label: "Part (a)", points: 4,
+      prompt: "Write `motifScore`. Count how many times `motif` appears in `strand`, including occurrences that overlap. The score is that count multiplied by the length of `motif`.",
+      examples: `strand = "ATATAGAT"
+
+motifScore(strand, "AT")    returns 6   ("AT" appears 3 times: 3 * 2)
+motifScore(strand, "ATA")   returns 6   ("ATA" appears 2 times, overlapping: 2 * 3)
+motifScore(strand, "GG")    returns 0`,
+      signature: `public static int motifScore(String strand, String motif)`,
+      rubric: [
+        "Loops over every position where `motif` could start, with no out-of-bounds error (the last start index is `strand.length() - motif.length()`)",
+        "At each position, takes a substring of `strand` that is the same length as `motif`",
+        "Compares that substring to `motif` with `equals` and counts the matches, including overlapping ones",
+        "Returns the count multiplied by `motif.length()`"
+      ] },
+    { id: "B", label: "Part (b)", points: 3,
+      prompt: "Write `betterMotif`. Return whichever of `m1` and `m2` has the higher score from `motifScore`. If the scores are tied, return the one that comes first alphabetically. Assume `motifScore` works as described in part (a), no matter what you wrote there.",
+      examples: `strand = "ATATAGAT"
+
+betterMotif(strand, "GAT", "TA")   returns "TA"   (score 3 vs. score 4)
+betterMotif(strand, "ATA", "AT")   returns "AT"   (tied at 6; "AT" comes first)`,
+      signature: `public static String betterMotif(String strand, String m1, String m2)`,
+      rubric: [
+        "Calls `motifScore` for both `m1` and `m2`, passing `strand` as the first argument",
+        "Compares the two scores and returns the motif with the higher score",
+        "Breaks a tie with `compareTo`, returning the motif that comes first alphabetically"
+      ] }
+  ] }
+
+];
+
+
 /* Study-plan menu: what a student can pick as their next step for a topic. */
 const NEXT_STEPS = [
   "Redo examples from my notes",
@@ -1587,6 +1826,46 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
 .subhead { font-size: 1rem; font-weight: 800; margin: 1.3rem 0 .5rem; font-family: "Bricolage Grotesque", sans-serif; }
 .quote { background: var(--surface-2); border-radius: 10px; padding: .6rem .8rem; white-space: pre-wrap; }
 .inline-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* ---------- FRQ practice ---------- */
+.frq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.frq-card { text-align: left; display: flex; flex-direction: column; gap: .3rem; padding: 14px; border-radius: var(--radius-tile); border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 132px; }
+.frq-card:hover { border-color: var(--ink); }
+.frq-card .kind { font-size: .82rem; color: var(--muted); font-weight: 700; }
+.frq-card .t { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.25rem; line-height: 1.2; }
+.frq-card .mod { font-size: .84rem; color: var(--muted); }
+.frq-card .foot { margin-top: auto; padding-top: .4rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.frq-card .pts { font-size: .82rem; color: var(--muted); font-weight: 700; }
+.dlg-title { font-size: 1.25rem; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; }
+.frq-body > p, .frq-part > p { margin-bottom: .7rem; max-width: 75ch; }
+.frq-body p code, .frq-part p code, .rubric code, .blank-fb code { background: var(--code-bg); padding: .05rem .3rem; border-radius: 5px; font-size: .9em; }
+.frq-part { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.frq-part h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: .6rem; }
+.code-label { display: block; font-weight: 800; font-family: "Bricolage Grotesque", sans-serif; margin: .9rem 0 .4rem; }
+.codebox { width: 100%; min-height: 240px; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; line-height: 1.5; padding: .75rem .85rem; border-radius: 10px; border: 1.5px solid var(--line); background: var(--code-bg); color: var(--ink); resize: vertical; tab-size: 4; white-space: pre; overflow: auto; }
+.codebox:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+pre.code.blanks { line-height: 2.1; }
+select.blank { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .84rem; padding: .15rem .3rem; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--ink); max-width: 100%; }
+select.blank.right { border-color: var(--strong); background: var(--strong-bg); opacity: 1; }
+select.blank.wrong { border-color: var(--notyet); background: var(--notyet-bg); opacity: 1; }
+.blank-fb { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: 6px; }
+.blank-fb li { padding: .55rem .75rem; border-radius: 10px; background: var(--surface-2); }
+.rubric { list-style: none; padding: 0; margin: .3rem 0 0; display: grid; gap: 8px; }
+.rubric li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .65rem; align-items: start; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.rubric input[type=checkbox] { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.rubric label { cursor: pointer; }
+.rubric .marks { display: flex; flex-direction: column; gap: .1rem; font-size: .8rem; font-weight: 800; white-space: nowrap; min-width: 4.8rem; }
+.mark-yes { color: var(--strong); }
+.mark-no { color: var(--notyet); }
+.selfmark { font-size: .8rem; font-weight: 800; white-space: nowrap; margin-left: .3rem; }
+.callout.plain { border-color: var(--accent); background: var(--surface-2); }
+.result-tile .num small { font-size: .5em; }
+.rvc { width: 100%; min-height: 90px; padding: .6rem .75rem; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); line-height: 1.5; resize: vertical; }
+.needlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.needlist li { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: baseline; }
+.needlist li span { color: var(--muted); font-size: .88rem; }
+.frqt th.num { white-space: normal; min-width: 5.5rem; vertical-align: bottom; }
+.frqt td.needs { background: var(--shaky-bg); }
+.frqt td .linkish { font-weight: 700; font-size: .9rem; }
 .inline-form input { min-height: 44px; padding: .4rem .7rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--line); background: var(--surface); }
 
 @media (max-width: 640px) {
@@ -1602,7 +1881,7 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
   .brand { font-size: 1.1rem; }
   .usermenu { order: 2; }
   .tabs { order: 3; width: 100%; }
-  .tabs button { flex: 1; }
+  .tabs button { flex: 1; padding: 0 .4rem; font-size: .92rem; }
   .ritem { grid-template-columns: 1.8rem minmax(0, 1fr) auto; padding: 12px; }
   .ritem .rank { font-size: 1.2rem; }
   .ritem .stepsel { grid-column: 1 / -1; }
@@ -1726,12 +2005,13 @@ let teacher = null;       // { pw, data, loadedAt, filter, showAllTopics }
 let syncState = MODE === "remote" ? "saved" : "local";
 
 function blankPlan() { return { steps: {}, stars: [], pattern: "", next48: "" }; }
-function blankData() { return { created: Date.now(), checks: [], plan: blankPlan() }; }
+function blankData() { return { created: Date.now(), checks: [], plan: blankPlan(), frq: {} }; }
 function normalizeData(d) {
   const out = blankData();
   if (d) {
     out.checks = (Array.isArray(d.checks) ? d.checks : []).filter(c => c && c.topic && Array.isArray(c.items)).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
     out.plan = Object.assign(blankPlan(), d.plan || {});
+    out.frq = d.frq && typeof d.frq === "object" ? d.frq : {};
     if (d.created) out.created = d.created;
   }
   return out;
@@ -1806,6 +2086,7 @@ function enqueue(op) {
   const st = sLoad(); st.outbox = st.outbox || {};
   let box = st.outbox[user.key] || [];
   if (op.action === "savePlan") box = box.filter(o => o.action !== "savePlan");
+  if (op.action === "saveFrq") box = box.filter(o => !(o.action === "saveFrq" && o.problemId === op.problemId));
   box.push(op); st.outbox[user.key] = box;
   st.cache = st.cache || {}; st.cache[user.key] = user.data;
   sSave(st);
@@ -1823,12 +2104,18 @@ async function flush() {
       const box = outbox(); if (!box.length) break;
       const op = box[0];
       const body = { username: me, token };
-      if (op.action === "saveCheck") body.check = op.check; else body.plan = op.plan;
+      if (op.action === "saveCheck") body.check = op.check;
+      else if (op.action === "saveFrq") { body.problemId = op.problemId; body.record = op.record; }
+      else body.plan = op.plan;
       const res = await api(op.action, body);
       if (!res.ok && res.code === "auth") { setSync("error"); sessionExpired(); return; }
       const st = sLoad();
       st.outbox[me] = (st.outbox[me] || []).filter(o => o.opId !== op.opId);
       sSave(st);
+      if (res.ok && op.action === "saveFrq" && user && user.key === me && user.data.frq[op.problemId]) {
+        if (res.review) user.data.frq[op.problemId].review = res.review; else delete user.data.frq[op.problemId].review;
+        cacheUser();
+      }
       if (!res.ok) { console.warn("Midterm Map: the server didn't accept a result:", res.error); toast(res.error || "A result couldn't be saved."); }
     }
     setSync("saved");
@@ -1861,6 +2148,10 @@ function mergeServerData(server, box) {
   box.filter(o => o.action === "saveCheck" && o.check && !ids.has(o.check.id)).forEach(o => d.checks.push(o.check));
   const pendingPlan = box.filter(o => o.action === "savePlan").pop();
   if (pendingPlan) d.plan = Object.assign(blankPlan(), pendingPlan.plan);
+  box.filter(o => o.action === "saveFrq").forEach(o => {
+    const rv = d.frq[o.problemId] && d.frq[o.problemId].review;
+    d.frq[o.problemId] = Object.assign({}, o.record, rv ? { review: rv } : {});
+  });
   return d;
 }
 function startRemoteSession(username, token, serverData, keepView) {
@@ -1888,6 +2179,14 @@ function persistCheck(rec) {
 }
 function persistPlan() {
   if (MODE === "remote") enqueue({ action: "savePlan", plan: user.data.plan }); else saveLocalUser();
+}
+function persistFrq(pid) {
+  const rec = user.data.frq[pid]; if (!rec) return;
+  rec.updated = Date.now();
+  if (MODE === "remote") {
+    const copy = JSON.parse(JSON.stringify(rec)); delete copy.review;
+    enqueue({ action: "saveFrq", problemId: pid, record: copy });
+  } else saveLocalUser();
 }
 
 /* ================= scoring ================= */
@@ -2044,6 +2343,7 @@ function renderApp() {
     <div class="brand"><i aria-hidden="true"><b style="background:var(--strong)"></b><b style="background:var(--shaky-edge)"></b><b style="background:var(--strong)"></b><b style="background:var(--notyet)"></b><b style="background:var(--strong)"></b><b style="background:var(--line)"></b></i>Midterm Map</div>
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="vMap" aria-selected="${view === "map"}">Topic map</button>
+      <button role="tab" id="vFrq" aria-selected="${view === "frq"}">FRQ practice</button>
       <button role="tab" id="vPlan" aria-selected="${view === "plan"}">Study plan</button>
     </nav>
     <div class="usermenu">
@@ -2066,6 +2366,7 @@ function renderApp() {
   setSync(syncState);
   $("#vMap").onclick = () => { view = "map"; menuOpen = false; renderApp(); };
   $("#vPlan").onclick = () => { view = "plan"; menuOpen = false; renderApp(); };
+  $("#vFrq").onclick = () => { view = "frq"; menuOpen = false; renderApp(); };
   $("#userBtn").onclick = (e) => { e.stopPropagation(); menuOpen = !menuOpen; $("#menu").hidden = !menuOpen; $("#userBtn").setAttribute("aria-expanded", menuOpen); };
   const hideMenu = () => { menuOpen = false; $("#menu").hidden = true; };
   $("#mLogout").onclick = () => { hideMenu(); logout(); };
@@ -2075,7 +2376,7 @@ function renderApp() {
     $("#mRestore").onclick = () => { hideMenu(); $("#restoreFile").click(); };
     $("#mReset").onclick = () => { hideMenu(); confirmReset(); };
   }
-  if (view === "map") renderMap(); else renderPlan();
+  renderView();
   if (check) renderCheck();
 }
 document.addEventListener("click", (e) => {
@@ -2311,8 +2612,9 @@ function renderSummary(body, t) {
     </div>`;
   $("#doneBtn").onclick = closeCheck;
   $("#againBtn").onclick = () => { const id = check.topic; check = null; startCheck(id); };
-  if (view === "map") renderMap(); else renderPlan();
+  renderView();
 }
+function renderView() { if (view === "map") renderMap(); else if (view === "frq") renderFrqList(); else renderPlan(); }
 const tagLabel = id => (MISS_TAGS.find(m => m.id === id) || { label: id }).label;
 
 /* ================= study plan ================= */
@@ -2419,6 +2721,10 @@ function renderPlan() {
   </section>
   ${A.unchecked.length ? `<section class="section"><h2>Not checked yet</h2><p class="lede">Check these so your plan covers everything on the midterm.</p>
     <div class="notchecked">${A.unchecked.map(s => `<button data-recheck="${esc(s.t.id)}">${esc(s.t.id)} ${esc(s.t.title)}</button>`).join("")}</div></section>` : ""}
+  <section class="section"><h2>FRQ practice</h2>
+    <p class="lede">${FRQ_PROBLEMS.filter(p => frqState(p, (user.data.frq || {})[p.id]).key !== "new").length} of ${FRQ_PROBLEMS.length} problems started.</p>
+    <div class="notchecked">${FRQ_PROBLEMS.map(p => `<button data-gofrq="${esc(p.id)}">${esc(p.title)}: ${esc(frqState(p, (user.data.frq || {})[p.id]).label)}</button>`).join("")}</div>
+  </section>
   <section class="section">
     <h2>Reflect</h2>
     <div class="reflect">
@@ -2447,6 +2753,7 @@ function renderPlan() {
     persistPlan();
   });
   v.querySelectorAll("[data-recheck]").forEach(b => b.onclick = () => startCheck(b.dataset.recheck));
+  v.querySelectorAll("[data-gofrq]").forEach(b => b.onclick = () => openFrq(b.dataset.gofrq));
   let tmr;
   const onType = () => {
     plan.pattern = $("#rPattern").value; plan.next48 = $("#rNext").value;
@@ -2485,6 +2792,8 @@ function planText(A) {
   });
   else L.push("- None. Everything I've checked is Strong.");
   if (A.unchecked.length) L.push("", "NOT CHECKED YET", "- " + A.unchecked.map(s => s.t.id).join(", "));
+  L.push("", "FRQ PRACTICE");
+  FRQ_PROBLEMS.forEach(p => L.push(`- ${p.title} (${FRQ_KIND[p.kind]}): ${frqState(p, (user.data.frq || {})[p.id]).label}`));
   L.push("", "PATTERN I NOTICE", plan.pattern.trim() || "(not written yet)");
   L.push("", "WHAT I'LL DO IN THE NEXT 48 HOURS", plan.next48.trim() || "(not written yet)");
   return L.join("\n");
@@ -2505,6 +2814,323 @@ async function copyPlan(A) {
     $("#manualBox").innerHTML = `<textarea class="manualcopy" readonly aria-label="Your plan as text">${esc(text)}</textarea>`;
     $("#manualBox textarea").select();
   }
+}
+
+/* ================= FRQ practice ================= */
+const FRQ_KIND = { blanks: "Fill in the blanks", warmup: "Warm-up", frq: "Full FRQ" };
+const FRQ_BLURB = {
+  blanks: "Choose the code that completes each method. Checked right away.",
+  warmup: "Write one method, then score it with a 3-point rubric.",
+  frq: "AP exam Question 1 style: part (a) and part (b), 7 points total, modeled on past exam questions."
+};
+const frqMax = p => p.kind === "blanks" ? p.blanks.length : p.parts.reduce((a, x) => a + x.points, 0);
+const ansIdx = b => String(b.answer || "A").trim().toUpperCase().charCodeAt(0) - 65;
+const paras = s => String(s || "").split(/\n\n+/).map(x => `<p>${inline(x)}</p>`).join("");
+const scoreCls = (sc, max) => sc == null ? "none" : sc / max >= 0.75 ? "strong" : sc / max >= 0.5 ? "shaky" : "notyet";
+function frqRec(pid) {
+  user.data.frq = user.data.frq || {};
+  return user.data.frq[pid] || (user.data.frq[pid] = { draft: null, submissions: [], attempts: [] });
+}
+function frqState(p, rec) {
+  rec = rec || {};
+  const max = frqMax(p);
+  if (p.kind === "blanks") {
+    const at = rec.attempts || [];
+    if (!at.length) return { key: "new", label: "Not started", max };
+    const best = Math.max(...at.map(a => a.score));
+    return { key: best === max ? "done" : "partial", label: `Best ${best}/${max}`, score: best, max, tries: at.length };
+  }
+  const subs = rec.submissions || [], last = subs[subs.length - 1], rv = rec.review;
+  if (!last) return rec.draft && ((rec.draft.A || "").trim() || (rec.draft.B || "").trim()) ? { key: "draft", label: "Draft saved", max } : { key: "new", label: "Not started", max };
+  if (last.selfScore == null) return { key: "scoring", label: "Submitted: score it", max, ts: last.ts };
+  if (rv && rv.subTs === last.ts) return { key: "reviewed", label: `Teacher: ${rv.score}/${max}`, score: rv.score, self: last.selfScore, max, ts: last.ts };
+  return { key: "self", label: `Self-scored ${last.selfScore}/${max}`, score: last.selfScore, self: last.selfScore, max, ts: last.ts };
+}
+function validateFrq() {
+  const warn = [];
+  FRQ_PROBLEMS.forEach(p => {
+    if (p.kind === "blanks") {
+      const n = (p.code.match(/\[\[\d+\]\]/g) || []).length;
+      if (n !== p.blanks.length) warn.push(`${p.id}: code has ${n} blanks but ${p.blanks.length} are defined.`);
+      p.blanks.forEach((b, i) => { if (!(ansIdx(b) >= 0 && ansIdx(b) < b.choices.length)) warn.push(`${p.id} blank ${i + 1}: answer doesn't match a choice.`); });
+    } else p.parts.forEach(pt => { if (pt.rubric.length !== pt.points) warn.push(`${p.id} ${pt.id}: ${pt.points} points but ${pt.rubric.length} rubric lines (each line is worth 1 point).`); });
+  });
+  if (warn.length) console.warn("Midterm Map FRQ problems:\n- " + warn.join("\n- "));
+}
+validateFrq();
+
+function renderFrqList() {
+  const groups = ["blanks", "warmup", "frq"];
+  $("#view").innerHTML = `
+  <div class="plan-head"><h1>FRQ practice</h1>
+    <p>Practice for Question 1 on the AP exam, Methods and Control Structures. Fill-in-the-blank problems are checked right away. For warm-ups and full FRQs, write your code, then score yourself with the rubric${MODE === "remote" ? "; your teacher reviews it too" : ""}.</p></div>
+  ${groups.map(g => {
+    const ps = FRQ_PROBLEMS.filter(p => p.kind === g);
+    if (!ps.length) return "";
+    return `<section class="section"><h2>${esc(FRQ_KIND[g])}</h2><p class="lede">${esc(FRQ_BLURB[g])}</p>
+      <div class="frq-grid">${ps.map(frqCard).join("")}</div></section>`;
+  }).join("")}`;
+  document.querySelectorAll("#view [data-frq]").forEach(b => b.onclick = () => openFrq(b.dataset.frq));
+}
+function frqCard(p) {
+  const s = frqState(p, (user.data.frq || {})[p.id]);
+  const cls = s.key === "scoring" ? "shaky" : scoreCls(s.score, s.max);
+  return `<button class="frq-card" data-frq="${esc(p.id)}">
+    <span class="kind">${esc(FRQ_KIND[p.kind])}${p.topics ? `, topics ${esc(p.topics)}` : ""}</span>
+    <span class="t">${esc(p.title)}</span>
+    ${p.modeledOn ? `<span class="mod">In the style of ${esc(p.modeledOn)}</span>` : ""}
+    <span class="foot"><span class="chip ${cls}">${ICON[cls]}${esc(s.label)}</span><span class="pts">${s.max} points</span></span>
+  </button>`;
+}
+
+let frqUI = null;
+function openFrq(pid) {
+  const p = FRQ_PROBLEMS.find(x => x.id === pid);
+  if (!p) return;
+  frqUI = { pid, revising: false, checked: false, picks: [], dirty: false, saveTimer: null,
+    order: p.kind === "blanks" ? p.blanks.map(b => shuffle(b.choices.map((_, i) => i))) : null, opener: document.activeElement };
+  const o = document.createElement("div"); o.className = "overlay frqo";
+  o.innerHTML = `<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="frqTitle"></div>`;
+  document.body.appendChild(o); document.body.style.overflow = "hidden";
+  o.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); closeFrq(); } trapTab(e, o); });
+  renderFrqProblem();
+  setTimeout(() => { const c = $("#frqClose"); if (c) c.focus(); }, 0);
+}
+function closeFrq() {
+  if (!frqUI) return;
+  const pid = frqUI.pid;
+  if (frqUI.dirty) { clearTimeout(frqUI.saveTimer); persistFrq(pid); }
+  frqUI = null;
+  const o = $(".overlay.frqo"); if (o) o.remove();
+  if (!document.querySelector(".overlay")) document.body.style.overflow = "";
+  if (user) { renderView(); const b = document.querySelector(`[data-frq="${CSS.escape(pid)}"]`); if (b) b.focus(); }
+}
+function renderFrqProblem() {
+  const p = FRQ_PROBLEMS.find(x => x.id === frqUI.pid);
+  const rec = frqRec(p.id);
+  const sheet = $(".overlay.frqo .sheet");
+  const scroll = sheet.scrollTop;
+  sheet.innerHTML = `
+    <div class="sheet-head">
+      <div><div class="tname dlg-title" id="frqTitle">${esc(p.title)}</div>
+      <div class="step">${esc(FRQ_KIND[p.kind])}, ${frqMax(p)} points${p.modeledOn ? `. In the style of ${esc(p.modeledOn)}` : ""}</div></div>
+      <button class="btn quiet close" id="frqClose">Close</button>
+    </div>
+    <div class="sheet-body frq-body" id="frqBody"></div>`;
+  $("#frqClose").onclick = closeFrq;
+  const body = $("#frqBody");
+  if (p.kind === "blanks") renderBlanks(body, p, rec); else renderWrite(body, p, rec);
+  sheet.scrollTop = scroll;
+}
+
+function renderBlanks(body, p, rec) {
+  const u = frqUI, at = rec.attempts || [];
+  const isRight = i => u.picks[i] === ansIdx(p.blanks[i]);
+  const codeHTML = esc(dedent(p.code)).replace(/\[\[(\d+)\]\]/g, (m, n) => {
+    const i = +n - 1, b = p.blanks[i];
+    if (!b) return m;
+    const cls = u.checked ? (isRight(i) ? " right" : " wrong") : "";
+    return `<select class="blank${cls}" data-b="${i}" aria-label="Blank ${n}" ${u.checked ? "disabled" : ""}><option value="">[ ${n} ]</option>${u.order[i].map(ci => `<option value="${ci}" ${u.picks[i] === ci ? "selected" : ""}>${esc(b.choices[ci])}</option>`).join("")}</select>`;
+  });
+  const score = u.checked ? p.blanks.filter((b, i) => isRight(i)).length : null;
+  body.innerHTML = `${paras(p.intro)}
+    <pre class="code blanks"><code>${codeHTML}</code></pre>
+    ${u.checked ? `<div class="feedback" role="status"><p class="verdict ${score === p.blanks.length ? "ok" : "no"}">${score} of ${p.blanks.length} blanks correct</p></div>
+      <ul class="blank-fb">${p.blanks.map((b, i) => `<li><b style="color:var(${isRight(i) ? "--strong" : "--notyet"})">Blank ${i + 1}: ${isRight(i) ? "correct" : "not quite"}.</b> ${inline(b.explain || "")}</li>`).join("")}</ul>` : ""}
+    <p class="form-msg" id="blankMsg" role="alert"></p>
+    <div class="actions">${u.checked ? `<button class="btn primary" id="retryBlanks">Try again</button>` : `<button class="btn primary" id="checkBlanks">Check my answers</button>`}</div>
+    ${at.length ? `<p class="fine">${at.length} tr${at.length === 1 ? "y" : "ies"} so far. Best score: ${Math.max(...at.map(a => a.score))}/${p.blanks.length}.</p>` : ""}`;
+  body.querySelectorAll("select.blank").forEach(s => s.onchange = () => { u.picks[+s.dataset.b] = s.value === "" ? undefined : +s.value; });
+  const cb = $("#checkBlanks");
+  if (cb) cb.onclick = () => {
+    if (p.blanks.some((b, i) => u.picks[i] == null)) { $("#blankMsg").textContent = "Choose an answer for every blank first."; return; }
+    u.checked = true;
+    const sc = p.blanks.filter((b, i) => isRight(i)).length;
+    rec.attempts = (rec.attempts || []).concat([{ ts: Date.now(), picks: p.blanks.map((b, i) => b.choices[u.picks[i]]), score: sc, max: p.blanks.length }]).slice(-8);
+    persistFrq(p.id);
+    renderFrqProblem();
+    const fb = $(".overlay.frqo .feedback"); if (fb) fb.scrollIntoView({ block: "nearest" });
+    const rb = $("#retryBlanks"); if (rb) rb.focus();
+  };
+  const rb = $("#retryBlanks");
+  if (rb) rb.onclick = () => { u.checked = false; u.picks = []; u.order = p.blanks.map(b => shuffle(b.choices.map((_, i) => i))); renderFrqProblem(); const s = $(".overlay.frqo select.blank"); if (s) s.focus(); };
+}
+
+const starterCode = part => part.signature.split("\n").filter(l => !/^\s*\/\*\*|^\s*\*/.test(l)).join("\n") + "\n{\n    \n}";
+function renderWrite(body, p, rec) {
+  const u = frqUI;
+  const subs = rec.submissions || [], last = subs[subs.length - 1];
+  const editing = !last || u.revising;
+  const rv = rec.review && last && rec.review.subTs === last.ts ? rec.review : null;
+  const oldRv = rec.review && !rv ? rec.review : null;
+  if (editing && !rec.draft) rec.draft = { A: "", B: "" };
+  const scoring = !editing && last.selfScore == null;
+  const max = frqMax(p);
+  let status = "";
+  if (!editing) {
+    if (scoring) status = `<div class="callout plain"><b>Submitted.</b> Now score your own work: check each rubric point your code earns.</div>`;
+    else {
+      const sc = rv ? rv.score : last.selfScore;
+      status = `<div class="result-tile ${scoreCls(sc, max)}"><span class="num">${fmtPts(sc)}<small>/${max}</small></span>
+        <div><div class="lbl">${rv ? "Your teacher's score" : "Your self-score"}</div>
+        <div class="sc">${rv ? `You gave yourself ${last.selfScore}/${max}.` : MODE === "remote" ? "Your teacher will review it." : "Scored with the rubric."}${oldRv ? ` Your teacher scored an earlier version ${oldRv.score}/${max}.` : ""}</div></div></div>
+        ${rv && rv.comment ? `<div class="quote" style="margin-bottom:1rem"><b>Teacher comment:</b> ${esc(rv.comment)}</div>` : ""}`;
+    }
+  }
+  body.innerHTML = `${paras(p.intro)}
+    ${p.code ? `<pre class="code"><code>${esc(dedent(p.code))}</code></pre>` : ""}
+    ${status}
+    ${p.parts.map(part => `<section class="frq-part" aria-labelledby="pt-${part.id}">
+      <h3 id="pt-${part.id}">${esc(part.label || "Write the method")}: ${part.points} points</h3>
+      ${paras(part.prompt)}
+      ${part.examples ? `<pre class="code"><code>${esc(dedent(part.examples))}</code></pre>` : ""}
+      ${editing
+        ? `<label class="code-label" for="code-${part.id}">Your code</label>
+           <textarea class="codebox" id="code-${part.id}" data-part="${part.id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" rows="12">${esc(rec.draft[part.id] || starterCode(part))}</textarea>`
+        : `<p class="code-label">Your code</p><pre class="code"><code>${esc(((last.code || {})[part.id] || "").replace(/\s+$/, "") || "(nothing written)")}</code></pre>
+           <p class="code-label">Rubric</p>${rubricHTML(part, last, rv, scoring)}`}
+    </section>`).join("")}
+    ${editing
+      ? `<p class="fine">Tab adds 4 spaces. To move to the next control with the keyboard, press Esc, then Tab. Your work saves as you type.</p>
+         <div class="actions">${u.revising ? `<button class="btn" id="cancelRevise">Cancel</button>` : ""}<button class="btn primary" id="submitCode">Submit my code</button></div>`
+      : scoring
+        ? `<p class="fine">Be strict with yourself: a point counts only if your code fully does what the line says.</p>
+           <div class="actions"><button class="btn primary" id="saveSelf">Save my score</button></div>`
+        : `<div class="actions"><button class="btn" id="revise">Revise and resubmit</button></div>`}`;
+
+  body.querySelectorAll("textarea.codebox").forEach(ta => {
+    ta.addEventListener("keydown", e => {
+      if (e.key === "Escape") { ta.dataset.esc = "1"; e.stopPropagation(); return; }
+      if (e.key === "Tab" && !e.shiftKey && !ta.dataset.esc) {
+        e.preventDefault(); e.stopPropagation();
+        ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); return;
+      }
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        const s = ta.selectionStart, lineStart = ta.value.lastIndexOf("\n", s - 1) + 1;
+        const before = ta.value.slice(lineStart, s), indent = before.match(/^ */)[0];
+        e.preventDefault();
+        ta.setRangeText("\n" + indent + (/\{\s*$/.test(before) ? "    " : ""), s, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input"));
+      }
+      delete ta.dataset.esc;
+    });
+    ta.addEventListener("input", () => {
+      rec.draft[ta.dataset.part] = ta.value; u.dirty = true;
+      if (MODE === "remote") cacheUser(); else saveLocalUser();
+      clearTimeout(u.saveTimer);
+      u.saveTimer = setTimeout(() => { if (frqUI === u) u.dirty = false; persistFrq(p.id); }, 2500);
+    });
+  });
+  const sb = $("#submitCode");
+  if (sb) sb.onclick = () => {
+    const code = {};
+    p.parts.forEach(pt => { code[pt.id] = $("#code-" + pt.id).value; });
+    if (p.parts.every(pt => !code[pt.id].trim() || code[pt.id].replace(/\s/g, "") === starterCode(pt).replace(/\s/g, ""))) { toast("Write some code before you submit."); return; }
+    rec.submissions = (rec.submissions || []).concat([{ ts: Date.now(), code, self: null, selfScore: null, max }]).slice(-8);
+    rec.draft = Object.assign({}, code);
+    u.revising = false; clearTimeout(u.saveTimer); u.dirty = false;
+    persistFrq(p.id);
+    renderFrqProblem();
+    const sheet = $(".overlay.frqo .sheet"); const c = $(".overlay.frqo .callout"); if (c) c.scrollIntoView({ block: "start" }); else sheet.scrollTop = 0;
+  };
+  const ss = $("#saveSelf");
+  if (ss) ss.onclick = () => {
+    const self = {}; let total = 0;
+    p.parts.forEach(pt => { self[pt.id] = pt.rubric.map((_, i) => { const on = $(`#rb-${pt.id}-${i}`).checked; if (on) total++; return on; }); });
+    last.self = self; last.selfScore = total;
+    persistFrq(p.id);
+    renderFrqProblem();
+    $(".overlay.frqo .sheet").scrollTop = 0;
+  };
+  const rvb = $("#revise");
+  if (rvb) rvb.onclick = () => { u.revising = true; rec.draft = Object.assign({}, last.code); renderFrqProblem(); const ta = $(".overlay.frqo textarea"); if (ta) ta.focus(); };
+  const cr = $("#cancelRevise");
+  if (cr) cr.onclick = () => { u.revising = false; renderFrqProblem(); };
+}
+function rubricHTML(part, last, rv, scoring) {
+  const self = (last.self || {})[part.id] || [];
+  const tp = rv ? ((rv.points || {})[part.id] || []) : null;
+  return `<ul class="rubric">${part.rubric.map((r, i) => scoring
+    ? `<li><input type="checkbox" id="rb-${part.id}-${i}"><label for="rb-${part.id}-${i}">${inline(r)}</label></li>`
+    : `<li><span class="marks"><span class="${self[i] ? "mark-yes" : "mark-no"}">You ${self[i] ? "✓" : "✗"}</span>${tp ? `<span class="${tp[i] ? "mark-yes" : "mark-no"}">Teacher ${tp[i] ? "✓" : "✗"}</span>` : ""}</span><span>${inline(r)}</span></li>`).join("")}</ul>`;
+}
+
+/* ----- teacher side ----- */
+function frqDashHTML(M) {
+  const need = [];
+  M.students.forEach(s => FRQ_PROBLEMS.forEach(p => {
+    if (p.kind === "blanks") return;
+    const st = frqState(p, s.frq[p.id]);
+    if (st.key === "self" || st.key === "scoring") need.push({ s, p, st });
+  }));
+  need.sort((a, b) => a.st.ts - b.st.ts);
+  const any = M.students.some(s => Object.keys(s.frq).length);
+  return `<section class="section"><h2>FRQ practice</h2>
+    ${!any ? `<p class="empty">No FRQ work yet.</p>` : `
+    ${need.length ? `<div class="card" style="margin:.6rem 0 14px"><h2>Needs your review (${need.length})</h2>
+      <ul class="needlist">${need.map(n => `<li><button class="linkish" data-review="${esc(n.s.username)}|${esc(n.p.id)}">${esc(n.s.username)}: ${esc(n.p.title)}</button>
+        <span>${n.st.key === "scoring" ? "not self-scored yet" : `self-scored ${n.st.self}/${n.st.max}`}, submitted ${esc(ago(n.st.ts))}</span></li>`).join("")}</ul></div>`
+      : `<p class="fine" style="margin:.2rem 0 .8rem">Nothing is waiting for your review.</p>`}
+    <div class="card tablewrap"><table class="dtable frqt">
+      <thead><tr><th>Student</th>${FRQ_PROBLEMS.map(p => `<th class="num" title="${esc(FRQ_KIND[p.kind])}">${esc(p.title)}</th>`).join("")}</tr></thead>
+      <tbody>${M.students.map(s => `<tr><td><b>${esc(s.username)}</b></td>${FRQ_PROBLEMS.map(p => frqCellHTML(s, p)).join("")}</tr>`).join("")}</tbody>
+    </table></div>
+    <p class="fine">Fill-in-the-blank cells show the best score. For written problems, S is the student's self-score and T is yours; a highlighted cell is waiting for you. Click a score to review it.</p>`}
+  </section>`;
+}
+function frqCellHTML(s, p) {
+  const st = frqState(p, s.frq[p.id]);
+  let label = "", click = false;
+  if (st.key === "new") label = "";
+  else if (p.kind === "blanks") label = `${st.score}/${st.max}`;
+  else if (st.key === "draft") label = "draft";
+  else if (st.key === "scoring") { label = "submitted"; click = true; }
+  else if (st.key === "self") { label = `S ${st.self}/${st.max}`; click = true; }
+  else if (st.key === "reviewed") { label = `T ${st.score}/${st.max}`; click = true; }
+  const flag = st.key === "self" || st.key === "scoring";
+  return `<td class="num${flag ? " needs" : ""}">${click ? `<button class="linkish" data-review="${esc(s.username)}|${esc(p.id)}">${esc(label)}</button>` : esc(label)}</td>`;
+}
+function reviewDialog(username, pid, M) {
+  const s = M.students.find(x => x.username === username), p = FRQ_PROBLEMS.find(x => x.id === pid);
+  const rec = s && p && s.frq[pid];
+  if (!rec || !(rec.submissions || []).length) return;
+  const last = rec.submissions[rec.submissions.length - 1];
+  const cur = rec.review && rec.review.subTs === last.ts ? rec.review : null;
+  const selfOf = pt => (last.self || {})[pt.id] || [];
+  const start = pt => (cur ? (cur.points || {})[pt.id] : selfOf(pt)) || [];
+  const max = frqMax(p);
+  const d = dialog(`
+    <div class="sheet-head">
+      <div><div class="tname dlg-title" id="dlgTitle">${esc(username)}: ${esc(p.title)}</div>
+      <div class="step">Submitted ${esc(fmtDate(last.ts))}${rec.submissions.length > 1 ? ` (attempt ${rec.submissions.length})` : ""}. Self-score: ${last.selfScore == null ? "not yet" : `${last.selfScore}/${max}`}.${rec.review && !cur ? ` You scored an earlier attempt ${rec.review.score}/${max}.` : ""}</div></div>
+      <button class="btn quiet close" id="rvClose">Close</button>
+    </div>
+    <div class="sheet-body">
+      ${p.parts.map(pt => `<section class="frq-part" style="margin-top:.2rem">
+        <h3>${esc(pt.label || "The method")}: ${pt.points} points</h3>
+        <pre class="code"><code>${esc(((last.code || {})[pt.id] || "").replace(/\s+$/, "") || "(nothing written)")}</code></pre>
+        <ul class="rubric">${pt.rubric.map((r, i) => `<li><input type="checkbox" id="tv-${pt.id}-${i}" ${start(pt)[i] ? "checked" : ""}>
+          <label for="tv-${pt.id}-${i}">${inline(r)} <span class="${selfOf(pt)[i] ? "mark-yes" : "mark-no"} selfmark">Student ${last.selfScore == null ? "–" : selfOf(pt)[i] ? "✓" : "✗"}</span></label></li>`).join("")}</ul>
+      </section>`).join("")}
+      <div class="field" style="margin-top:1.2rem"><label for="rvComment">Comment for the student (optional)</label>
+        <textarea id="rvComment" class="rvc">${esc(cur ? cur.comment : "")}</textarea></div>
+      <p class="fine" style="margin-top:0">Checkboxes start from ${cur ? "your saved review" : "the student's self-score"}.</p>
+      <div class="actions"><span class="status" id="rvTotal" role="status"></span><button class="btn primary" id="rvSave">Save review</button></div>
+    </div>`, { wide: true });
+  const total = () => d.o.querySelectorAll(".rubric input:checked").length;
+  const upd = () => { $("#rvTotal", d.o).textContent = `Score: ${total()}/${max}`; };
+  d.o.querySelectorAll(".rubric input").forEach(c => c.onchange = upd); upd();
+  $("#rvClose", d.o).onclick = d.close;
+  $("#rvClose", d.o).focus();
+  $("#rvSave", d.o).onclick = async () => {
+    const btn = $("#rvSave", d.o); btn.disabled = true;
+    const points = {};
+    p.parts.forEach(pt => { points[pt.id] = pt.rubric.map((_, i) => $(`#tv-${pt.id}-${i}`, d.o).checked); });
+    try {
+      const res = await api("teacherReview", { teacherPassword: teacher.pw, username, problemId: pid, review: { points, score: total(), max, comment: $("#rvComment", d.o).value } });
+      if (res.ok) { d.close(); toast(`Saved your review of ${username}'s ${p.title}.`); reloadTeacher(true); }
+      else { toast(res.error); btn.disabled = false; }
+    } catch (e) { toast("Can't reach the class server right now."); btn.disabled = false; }
+  };
 }
 
 /* ================= small dialogs ================= */
@@ -2626,8 +3252,9 @@ async function reloadTeacher(quiet) {
 function teacherModel() {
   const D = teacher.data;
   const map = {};
-  (D.students || []).forEach(s => { map[s.username] = Object.assign({}, s, { checks: [], plan: null }); });
+  (D.students || []).forEach(s => { map[s.username] = Object.assign({}, s, { checks: [], plan: null, frq: {} }); });
   (D.checks || []).forEach(c => { if (map[c.username]) map[c.username].checks.push(c); });
+  (D.frq || []).forEach(f => { if (map[f.username] && f.record) map[f.username].frq[f.problemId] = f.record; });
   (D.plans || []).forEach(p => { if (map[p.username]) { map[p.username].plan = Object.assign(blankPlan(), p.plan || {}); map[p.username].planUpdated = p.updated; } });
   const students = Object.values(map).sort((a, b) => a.username.localeCompare(b.username));
   students.forEach(s => {
@@ -2727,6 +3354,8 @@ function renderTeacher() {
       </div>` : `<p class="empty">No students yet. Once students create accounts on the site, they'll show up here.</p>`}
     </section>
 
+    ${M.students.length ? frqDashHTML(M) : ""}
+
     ${M.allChecks.length ? `
     <div class="plan-grid" style="margin-top:2rem">
       <div class="card" style="grid-column:1 / -1"><h2>Class weak spots</h2>
@@ -2756,6 +3385,7 @@ function renderTeacher() {
   fi.oninput = () => { teacher.filter = fi.value; const pos = fi.selectionStart; renderTeacher(); const n = $("#tFilter"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };
   const all = $("#tAllTopics"); if (all) all.onclick = () => { teacher.showAllTopics = !teacher.showAllTopics; renderTeacher(); };
   document.querySelectorAll("[data-student]").forEach(b => b.onclick = () => studentDetail(b.dataset.student, M));
+  document.querySelectorAll("[data-review]").forEach(b => b.onclick = () => { const [u, pid] = b.dataset.review.split("|"); reviewDialog(u, pid, M); });
 }
 
 function studentDetail(username, M) {
@@ -2791,6 +3421,11 @@ function studentDetail(username, M) {
       <p style="font-weight:700;margin:.8rem 0 .3rem">What will you do in the next 48 hours?</p>
       <p class="quote">${plan.next48 ? esc(plan.next48) : '<span style="color:var(--muted)">Not written yet.</span>'}</p>
 
+      <p class="subhead">FRQ practice</p>
+      ${Object.keys(s.frq).length ? `<div class="tablewrap"><table class="dtable"><thead><tr><th>Problem</th><th>Status</th></tr></thead><tbody>
+        ${FRQ_PROBLEMS.map(p => { const st = frqState(p, s.frq[p.id]); return `<tr><td>${esc(p.title)} <span style="color:var(--muted);font-size:.85rem">${esc(FRQ_KIND[p.kind])}</span></td><td>${p.kind !== "blanks" && ["self", "scoring", "reviewed"].includes(st.key) ? `<button class="linkish" data-review2="${esc(p.id)}">${esc(st.label)}${st.key === "reviewed" ? ` (self ${st.self}/${st.max})` : ""}</button>` : esc(st.label)}${st.tries ? `, ${st.tries} tr${st.tries === 1 ? "y" : "ies"}` : ""}</td></tr>`; }).join("")}
+      </tbody></table></div>` : `<p class="empty">No FRQ work yet.</p>`}
+
       <p class="subhead">Check history</p>
       ${hist.length ? `<div class="tablewrap"><table class="dtable"><thead><tr><th>When</th><th>Topic</th><th>Confidence</th><th>Q1</th><th>Q2</th><th class="num">Score</th></tr></thead><tbody>
         ${hist.map(c => { const p = c.items.reduce((a, it) => a + itemPoints(it), 0);
@@ -2808,6 +3443,7 @@ function studentDetail(username, M) {
       <div class="actions" style="justify-content:flex-start"><button class="btn danger" id="delStudent">Delete this student and all their results</button></div>
     </div>`, { wide: true });
   $("#sdClose", d.o).onclick = d.close;
+  d.o.querySelectorAll("[data-review2]").forEach(b => b.onclick = () => reviewDialog(s.username, b.dataset.review2, M));
   $("#sdClose", d.o).focus();
   $("#resetForm", d.o).onsubmit = async (e) => {
     e.preventDefault();
